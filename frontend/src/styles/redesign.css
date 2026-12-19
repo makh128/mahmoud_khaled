@@ -350,14 +350,13 @@ img {
   overflow: hidden;
   color: #fff;
   /* Calm medium grey sampled from the portrait background
-     (edges #5b5f62, centre #6d7174) so the image blends in. */
+     (edges #494b4f, centre #6e7275) so the image blends in. */
   background:
-    radial-gradient(90rem 55rem at 50% 38%, #6d7174, #5b5f62 78%);
+    radial-gradient(90rem 55rem at 50% 38%, #6e7275, #4c4f53 78%);
 }
 /* Calm muted portrait as a full-bleed hero layer
-   (hero-portrait.svg embeds a 2560x1536 WebP: the near-square
-   generated portrait edge-extended with its own grey background,
-   so wide screens cover without cropping the face). Subject
+   (hero-portrait.svg embeds a wide 2016x1056 WebP, same size
+   as the previous hero image). Subject
    centered, bottom-anchored behind the name marquee; pill left
    and role right sit in the grey negative space. */
 .hero-portrait {
