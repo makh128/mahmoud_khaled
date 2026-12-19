@@ -138,3 +138,27 @@ form.addEventListener("submit", async (e) => {
 - Set environment variables on your server/host (never commit `.env`).
 - Update `CORS_ORIGIN` to your production domain.
 - Keep the backend port open or place it behind your web server/proxy.
+
+## Frontend: page-transition style (VITE_TRANSITION)
+
+Page navigation plays a code-themed transition curtain (black + orange,
+~2.3s, destination page name centered). Four visuals are built in and
+switchable at build time with the `VITE_TRANSITION` env variable:
+
+| Value | Transition |
+| --- | --- |
+| `a` | Terminal compiling (`npm run build` lines) |
+| `b` | `import` statement typing in the editor |
+| `c` | `git checkout <page>` branch switch |
+| `d` | Code rain + compile % counter (default) |
+
+To change it, copy `frontend/.env.example` to `frontend/.env`, set the
+value, then restart the dev server (or rebuild for production):
+
+```bash
+# frontend/.env
+VITE_TRANSITION=d
+```
+
+Any missing or invalid value falls back to `d`. Reduced-motion users
+always get an instant page swap with no curtain.

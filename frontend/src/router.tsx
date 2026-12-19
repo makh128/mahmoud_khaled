@@ -11,14 +11,41 @@ import {
 } from "react";
 
 /**
- * Lightweight history routing + Dennis-style page transition.
+ * Lightweight history routing + code-themed page transition.
  *
- * Clicking any internal link sweeps a curtain (rounded top edge, page name
- * centered) up over the screen, holds the page name readable for a beat,
- * swaps the page underneath at the cover point, then sweeps the curtain
- * away — Dennis-style, about 2.3s in total. Reduced-motion users get an
+ * Clicking any internal link sweeps a black curtain (rounded top edge,
+ * destination page name centered) up over the screen, holds it readable
+ * for a beat, swaps the page underneath at the cover point, then sweeps
+ * the curtain away — about 2.3s in total. Reduced-motion users get an
  * instant swap with no curtain.
+ *
+ * The curtain visual is switchable at build time via VITE_TRANSITION:
+ *   a = terminal compiling   b = import statement typing
+ *   c = git checkout branch  d = code rain + compile % (default)
+ * Set it in frontend/.env (see frontend/.env.example) and restart/rebuild.
  */
+
+type TransitionVariant = "a" | "b" | "c" | "d";
+
+const TRANSITION: TransitionVariant = ((): TransitionVariant => {
+  const raw = String(import.meta.env.VITE_TRANSITION ?? "d")
+    .trim()
+    .toLowerCase();
+  return raw === "a" || raw === "b" || raw === "c" || raw === "d"
+    ? raw
+    : "d";
+})();
+
+const RAIN_GLYPHS = "{}<>/=+*#$%&01;:()[]";
+const RAIN_COLUMNS = Array.from({ length: 30 }, (_, i) => ({
+  left: `${(i / 30) * 100 + ((i * 37) % 10) / 10}%`,
+  duration: `${0.9 + ((i * 53) % 70) / 100}s`,
+  delay: `${-((i * 29) % 100) / 100}s`,
+  text: Array.from(
+    { length: 22 },
+    (_, j) => RAIN_GLYPHS[(i * 7 + j * 11) % RAIN_GLYPHS.length]
+  ).join("\n"),
+}));
 
 export interface Route {
   path: string;
@@ -56,6 +83,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     "idle"
   );
   const [label, setLabel] = useState("");
+  const [run, setRun] = useState(0);
+  const [compilePct, setCompilePct] = useState(0);
   const busy = useRef(false);
   const timers = useRef<number[]>([]);
 
@@ -85,6 +114,8 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       }
       busy.current = true;
       setLabel(nextLabel);
+      setRun((r) => r + 1);
+      setCompilePct(0);
       setPhase("covering");
       timers.current.push(
         window.setTimeout(() => {
@@ -114,6 +145,22 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     [transitionTo]
   );
 
+  // Variant D: compile counter 0 -> 100 across cover + hold.
+  useEffect(() => {
+    if (TRANSITION !== "d" || phase !== "covering") return;
+    const start = performance.now();
+    const total = COVER_MS + HOLD_MS;
+    const id = window.setInterval(() => {
+      const pct = Math.min(
+        100,
+        Math.round(((performance.now() - start) / total) * 100)
+      );
+      setCompilePct(pct);
+      if (pct >= 100) window.clearInterval(id);
+    }, 24);
+    return () => window.clearInterval(id);
+  }, [phase, run]);
+
   useEffect(() => {
     const onPop = () => {
       const { pathname, hash } = window.location;
@@ -131,14 +178,132 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     <NavContext.Provider value={{ route, navigate }}>
       {children}
       <div
-        className={`page-curtain is-${phase}`}
+        className={`page-curtain is-${phase} curtain--${TRANSITION}`}
         aria-hidden="true"
         data-label={label}
       >
+        {phase !== "idle" && (
+          <CurtainVisual
+            key={run}
+            variant={TRANSITION}
+            label={label}
+            compilePct={compilePct}
+          />
+        )}
         <span className="curtain-label">{label}</span>
         <span className="curtain-dot" />
       </div>
     </NavContext.Provider>
+  );
+}
+
+/** Code-themed curtain visual, chosen by VITE_TRANSITION (a|b|c|d). */
+function CurtainVisual({
+  variant,
+  label,
+  compilePct,
+}: {
+  variant: TransitionVariant;
+  label: string;
+  compilePct: number;
+}) {
+  const slug = label.toLowerCase().replace(/\s+/g, "-") || "home";
+  const name = label.replace(/\s+/g, "") || "Home";
+
+  if (variant === "a") {
+    return (
+      <div className="curtain-term">
+        <div className="curtain-term-head">
+          <i />
+          <i />
+          <i />
+          <span>terminal — zsh</span>
+        </div>
+        <p className="curtain-line" style={{ animationDelay: "0.05s" }}>
+          <b>$</b> npm run build -- --page {slug}
+        </p>
+        <p className="curtain-line" style={{ animationDelay: "0.45s" }}>
+          <em>✓</em> compiling modules…
+        </p>
+        <p className="curtain-line" style={{ animationDelay: "0.85s" }}>
+          <em>✓</em> bundling assets…
+        </p>
+        <p className="curtain-line" style={{ animationDelay: "1.2s" }}>
+          <em>✓</em> built in 0.8s — rendering {slug}
+        </p>
+      </div>
+    );
+  }
+
+  if (variant === "b") {
+    return (
+      <div className="curtain-import">
+        <p className="curtain-import-line">
+          <span className="tk-kw">import</span>{" "}
+          <span className="tk-name">{name}</span>{" "}
+          <span className="tk-kw">from</span>{" "}
+          <span className="tk-str">"./pages/{slug}"</span>
+          <span className="tk-p">;</span>
+          <span className="curtain-caret" />
+        </p>
+        <p className="curtain-import-render">
+          <span className="tk-kw">export default</span>{" "}
+          <span className="tk-p">&lt;</span>
+          <span className="tk-name">{name}</span>{" "}
+          <span className="tk-p">/&gt;;</span>
+        </p>
+      </div>
+    );
+  }
+
+  if (variant === "c") {
+    return (
+      <div className="curtain-git">
+        <p className="curtain-line" style={{ animationDelay: "0.05s" }}>
+          <b>$</b> git checkout {slug}
+        </p>
+        <div className="curtain-git-graph">
+          <span className="curtain-git-node is-main" />
+          <span className="curtain-git-branch" />
+          <span className="curtain-git-node is-head" />
+          <span className="curtain-git-tag">main</span>
+          <span className="curtain-git-tag is-head-tag">
+            HEAD → {slug}
+          </span>
+        </div>
+        <p className="curtain-line" style={{ animationDelay: "0.95s" }}>
+          Switched to branch <em>'{slug}'</em>
+        </p>
+      </div>
+    );
+  }
+
+  return (
+    <>
+      <div className="curtain-rain">
+        {RAIN_COLUMNS.map((col, i) => (
+          <span
+            key={i}
+            style={{
+              left: col.left,
+              animationDuration: col.duration,
+              animationDelay: col.delay,
+            }}
+          >
+            {col.text}
+          </span>
+        ))}
+      </div>
+      <div className="curtain-compile">
+        <span className="curtain-compile-label">
+          compiling {slug}.tsx
+        </span>
+        <span className="curtain-compile-pct">{compilePct}%</span>
+        <span className="curtain-compile-bar">
+          <i style={{ width: `${compilePct}%` }} />
+        </span>
+      </div>
+    </>
   );
 }
 
