@@ -259,7 +259,7 @@ export default function ProjectPage({ project }: { project: Project }) {
         <Reveal>
           {isExpertEx ? (
             <figure className="case-feature">
-              {media("dark", "app.expertex.ai — Storyboard Studio screenshot")}
+              <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/storyboard-studio</span></div>{media("dark", "app.expertex.ai — Storyboard Studio screenshot")}</div>
               <figcaption>Storyboard Studio — one product photo into a full ad storyboard</figcaption>
             </figure>
           ) : (
@@ -271,7 +271,7 @@ export default function ProjectPage({ project }: { project: Project }) {
       <section className={isExpertEx ? "case-fullbleed case-fullbleed--inset" : "case-fullbleed"}>
         {isExpertEx ? (
           <figure className="case-feature case-feature--dark">
-            {media("fullBleed", "app.expertex.ai — Create Video screenshot")}
+            <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/video/create-video</span></div>{media("fullBleed", "app.expertex.ai — Create Video screenshot")}</div>
             <figcaption>Create Video — references, prompt and model settings</figcaption>
           </figure>
         ) : (
@@ -283,15 +283,22 @@ export default function ProjectPage({ project }: { project: Project }) {
         {isExpertEx && (
           <Reveal>
             <figure className="case-feature">
-              {media("brandDna", "app.expertex.ai — Brand DNA screenshot")}
+              <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/brand-dna</span></div>{media("brandDna", "app.expertex.ai — Brand DNA screenshot")}</div>
               <figcaption>Brand DNA — your brand in every generation</figcaption>
             </figure>
           </Reveal>
         )}
         <Reveal>
-          <Laptop label={`${m.short} campaign visual in a laptop mockup`}>
-            {media("laptop2", "app.expertex.ai — Reel & Short Studio screenshot")}
-          </Laptop>
+          {isExpertEx ? (
+            <figure className="case-feature">
+              <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/reel-studio</span></div>{media("laptop2", "app.expertex.ai — Reel & Short Studio screenshot")}</div>
+              <figcaption>Reel &amp; Short Studio — video content that stops the scroll</figcaption>
+            </figure>
+          ) : (
+            <Laptop label={`${m.short} campaign visual in a laptop mockup`}>
+              {media("laptop2", "")}
+            </Laptop>
+          )}
         </Reveal>
         <div className="case-cards">
           {[0, 1, 2].map((i) => (
