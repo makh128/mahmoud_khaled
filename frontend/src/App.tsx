@@ -10,6 +10,7 @@ import WorkPage from "./components/WorkPage.tsx";
 import { projectBySlug } from "./components/projectMeta.tsx";
 import { NavigationProvider, useNav } from "./router.tsx";
 import Preloader from "./components/Preloader.tsx";
+import IdeShell from "./components/IdeShell.tsx";
 
 function HomePage() {
   return (
@@ -29,7 +30,7 @@ function Shell() {
   const project = slug ? projectBySlug(slug) : undefined;
 
   return (
-    <>
+    <IdeShell>
       <Navbar />
       {project ? (
         <main>
@@ -52,7 +53,7 @@ function Shell() {
       )}
       {/* Contact ends with its meta row only, no big footer (Dennis). */}
       {route.path !== "/contact" && !project && <Footer />}
-    </>
+    </IdeShell>
   );
 }
 
