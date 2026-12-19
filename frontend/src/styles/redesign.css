@@ -3163,8 +3163,8 @@ html { background: #1c1d20; }
 .case-hero-media{position:relative;margin:clamp(4.5rem,11vh,6.9rem) 8.3vw 0}
 .case-hero-frame{aspect-ratio:1600/1150;overflow:hidden;background:#e9eaeb}
 .case-hero-frame img,.case-hero-frame .project-visual{width:100%;height:112%;object-fit:cover;display:block;transform:translateY(calc(var(--py)*-.04px))}
-.case-live{position:absolute;top:-6.5rem;right:6%}
-.case-live-circle{display:flex;align-items:center;justify-content:center;width:13rem;height:13rem;border-radius:50%;background:#455ce9;color:#fff;font-size:1.06rem;font-weight:400}
+.case-live{position:absolute;top:-4.7rem;right:6%}
+.case-live-circle{display:flex;align-items:center;justify-content:center;width:9.375rem;height:9.375rem;border-radius:50%;background:#455ce9;color:#fff;font-size:1.06rem;font-weight:400}
 .case-sage{background:#c9d4d2;margin-top:clamp(7rem,18vh,11.9rem);padding:clamp(6rem,18vh,12.5rem) 8.3vw;display:flex;flex-direction:column;gap:clamp(6rem,18vh,12.5rem)}
 .case-laptop{margin:0 auto;width:min(61.25rem,100%)}
 .case-laptop-screen{aspect-ratio:1160/755;background:#1c1d20;border-radius:1.5rem 1.5rem 0 0;padding:.75rem .75rem 0;overflow:hidden}
