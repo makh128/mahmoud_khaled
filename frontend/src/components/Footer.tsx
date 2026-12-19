@@ -72,12 +72,13 @@ function AboutFooter() {
           <div className="footer-about-rule">
             <div className="footer-about-cta-wrap">
               <Magnetic>
-                <a
+                <TransitionLink
+                  to="/contact"
+                  label="Contact"
                   className="footer-about-cta"
-                  href="mailto:mahmoud.mk507@gmail.com"
                 >
                   Get in touch
-                </a>
+                </TransitionLink>
               </Magnetic>
             </div>
           </div>
@@ -142,9 +143,8 @@ export default function Footer() {
         </h2>
         <Magnetic>
           <TransitionLink
-            to="/"
+            to="/contact"
             label="Contact"
-            hash="#contact"
             className="circle-cta circle-cta--gold"
           >
             <span>Get in touch</span>

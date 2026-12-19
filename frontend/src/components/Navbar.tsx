@@ -7,7 +7,7 @@ const links = [
   { label: "Work", to: "/", hash: "#work" },
   { label: "About", to: "/about", hash: undefined },
   { label: "Services", to: "/", hash: "#services" },
-  { label: "Contact", to: "/", hash: "#contact" },
+  { label: "Contact", to: "/contact", hash: undefined },
 ] as const;
 
 /**
@@ -19,6 +19,7 @@ const links = [
 export default function Navbar() {
   const { route } = useNav();
   const isAbout = route.path === "/about";
+  const isContact = route.path === "/contact";
   const [showButton, setShowButton] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -65,10 +66,16 @@ export default function Navbar() {
                 label={link.label}
                 hash={link.hash}
                 className={`nav-link ${
-                  isAbout && link.label === "About" ? "is-active" : ""
+                  (isAbout && link.label === "About") ||
+                  (isContact && link.label === "Contact")
+                    ? "is-active"
+                    : ""
                 }`}
                 aria-current={
-                  isAbout && link.label === "About" ? "page" : undefined
+                  (isAbout && link.label === "About") ||
+                  (isContact && link.label === "Contact")
+                    ? "page"
+                    : undefined
                 }
               >
                 {link.label}
