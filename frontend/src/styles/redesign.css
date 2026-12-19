@@ -351,8 +351,9 @@ img {
     radial-gradient(70rem 42rem at 50% 0%, rgba(201, 163, 92, 0.1), transparent 62%),
     var(--bg);
 }
-/* Large centered portrait — swap /images/MyPhoto5.webp in Hero.tsx
-   for the generated hero image when ready (one-line change). */
+/* Large centered portrait: generated studio shot on a near-black
+   background (hero-portrait.svg embeds the WebP). Edge-fade masks
+   blend its dark backdrop seamlessly into the charcoal hero. */
 .hero-portrait {
   position: absolute;
   left: 50%;
@@ -368,7 +369,15 @@ img {
   max-width: none;
   object-fit: contain;
   object-position: bottom center;
-  filter: saturate(0.9);
+  filter: saturate(0.95);
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 12%, #000 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0, #000 16%, #000 84%, transparent 100%),
+    linear-gradient(to bottom, transparent 0, #000 12%, #000 100%);
+  mask-composite: intersect;
 }
 @keyframes portrait-in {
   from {
