@@ -1336,3 +1336,57 @@ img {
     top: 48%;
   }
 }
+
+/* ---------- welcome preloader (Dennis-style, first load only) ---------- */
+
+.preloader {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background: #1c1d20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(0);
+  border-radius: 0;
+}
+.preloader.is-leaving {
+  transform: translateY(-105%);
+  border-radius: 0 0 50% 50% / 0 0 12vh 12vh;
+  transition:
+    transform 0.7s var(--ease),
+    border-radius 0.7s var(--ease);
+  pointer-events: none;
+}
+.preloader-word {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  animation: preloader-word-in 0.25s var(--ease) both;
+}
+.preloader-dot {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: #ffffff;
+  flex: none;
+}
+@keyframes preloader-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.6rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* Hero entrance waits until the preloader reveals it. */
+body.is-preloading .hero *,
+body.is-preloading .nav * {
+  animation-play-state: paused !important;
+}

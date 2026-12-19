@@ -10,6 +10,7 @@ import Footer from "./components/Footer.tsx";
 import ProjectPage from "./components/ProjectPage.tsx";
 import { projectBySlug } from "./components/projectMeta.tsx";
 import { NavigationProvider, useNav } from "./router.tsx";
+import Preloader from "./components/Preloader.tsx";
 
 function HomePage() {
   return (
@@ -50,6 +51,7 @@ function Shell() {
 export default function App() {
   return (
     <NavigationProvider>
+      <Preloader />
       <Shell />
     </NavigationProvider>
   );
