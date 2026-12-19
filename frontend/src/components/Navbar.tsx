@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { Magnetic } from "./ui.tsx";
 import { TransitionLink, useNav } from "../router.tsx";
 
+// Menu items open pages, never scroll to home sections.
 const links = [
-  { label: "Home", to: "/", hash: undefined },
-  { label: "Work", to: "/work", hash: undefined },
-  { label: "About", to: "/about", hash: undefined },
-  { label: "Services", to: "/", hash: "#services" },
-  { label: "Contact", to: "/contact", hash: undefined },
+  { label: "Home", to: "/" },
+  { label: "Work", to: "/work" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
 ] as const;
 
 /**
@@ -64,8 +64,7 @@ export default function Navbar() {
           © Code by Mahmoud
         </TransitionLink>
         <nav className="nav-links" aria-label="Primary">
-          {/* Dennis top bar: Work / About / Contact only.
-              Services stays in the slide-in menu and on the page. */}
+          {/* Top bar: Work / About / Contact pages only. */}
           {links
             .filter((link) => ["Work", "About", "Contact"].includes(link.label))
             .map((link) => (
@@ -73,7 +72,6 @@ export default function Navbar() {
               <TransitionLink
                 to={link.to}
                 label={link.label}
-                hash={link.hash}
                 className={`nav-link ${
                   (isAbout && link.label === "About") ||
                   (isWork && link.label === "Work") ||
@@ -125,7 +123,6 @@ export default function Navbar() {
               key={link.label}
               to={link.to}
               label={link.label}
-              hash={link.hash}
               className="menu-link"
               onNavigate={() => setOpen(false)}
             >
