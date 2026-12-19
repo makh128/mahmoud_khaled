@@ -21,7 +21,7 @@ function useCairoTime() {
   return time;
 }
 
-export default function Footer({ hideCta = false }: { hideCta?: boolean }) {
+export default function Footer() {
   const time = useCairoTime();
   const year = new Date().getFullYear();
 
@@ -36,13 +36,11 @@ export default function Footer({ hideCta = false }: { hideCta?: boolean }) {
             lines={[<>Let&apos;s work</>, <>together</>]}
           />
         </h2>
-        {!hideCta && (
-          <Magnetic>
-            <TransitionLink to="/contact" label="Contact" className="circle-cta circle-cta--gold">
-              <span>Get in touch</span>
-            </TransitionLink>
-          </Magnetic>
-        )}
+        <Magnetic>
+          <TransitionLink to="/" label="Contact" hash="#contact" className="circle-cta circle-cta--gold">
+            <span>Get in touch</span>
+          </TransitionLink>
+        </Magnetic>
       </div>
       <div className="footer-bar">
         <span>© {year} Mahmoud Khaled</span>
@@ -62,7 +60,7 @@ export default function Footer({ hideCta = false }: { hideCta?: boolean }) {
           >
             LinkedIn
           </a>
-          <TransitionLink to="/" label="Home">Home ↑</TransitionLink>
+          <TransitionLink to="/" label="Home">Back to top ↑</TransitionLink>
         </nav>
       </div>
     </footer>

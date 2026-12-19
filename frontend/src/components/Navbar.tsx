@@ -3,10 +3,11 @@ import { Magnetic } from "./ui.tsx";
 import { TransitionLink } from "../router.tsx";
 
 const links = [
-  { label: "Home", to: "/" },
-  { label: "Work", to: "/work" },
-  { label: "About", to: "/about" },
-  { label: "Contact", to: "/contact" },
+  { label: "Home", hash: undefined },
+  { label: "Work", hash: "#work" },
+  { label: "About", hash: "#about" },
+  { label: "Services", hash: "#services" },
+  { label: "Contact", hash: "#contact" },
 ] as const;
 
 /**
@@ -54,8 +55,9 @@ export default function Navbar() {
           {links.slice(1).map((link) => (
             <Magnetic key={link.label}>
               <TransitionLink
-                to={link.to}
+                to="/"
                 label={link.label}
+                hash={link.hash}
                 className="nav-link"
               >
                 {link.label}
@@ -92,8 +94,9 @@ export default function Navbar() {
           {links.map((link) => (
             <TransitionLink
               key={link.label}
-              to={link.to}
+              to="/"
               label={link.label}
+              hash={link.hash}
               className="menu-link"
               onNavigate={() => setOpen(false)}
             >

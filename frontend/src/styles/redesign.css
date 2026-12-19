@@ -322,11 +322,8 @@ img {
   font-size: 0.9rem;
 }
 
-/* ---------- hero (home = one screen, no scroll) ---------- */
+/* ---------- hero: exactly 100% of the first view, page scrolls below ---------- */
 
-body.is-home {
-  overflow: hidden;
-}
 .hero {
   height: 100dvh;
   display: flex;
@@ -494,9 +491,6 @@ body.is-home {
 
 /* ---------- sections ---------- */
 
-.page > .section:first-child {
-  padding-top: clamp(8rem, 18vh, 11rem);
-}
 
 .section {
   padding: clamp(5rem, 12vh, 9rem) var(--pad);

@@ -46,8 +46,8 @@ export default function About() {
       </div>
       <div className="intro-stripe">
         <Magnetic>
-          <TransitionLink to="/contact" label="Contact" className="circle-cta" aria-label="Contact">
-            <span>Let&apos;s talk</span>
+          <TransitionLink to="/" label="About" hash="#about" className="circle-cta" aria-label="About me">
+            <span>About me</span>
           </TransitionLink>
         </Magnetic>
       </div>

@@ -27,7 +27,7 @@ export default function ProjectPage({ project }: { project: Project }) {
     <article className="project-page">
       <header className="project-hero">
         <Reveal>
-          <TransitionLink to="/work" label="Work" className="back-link">
+          <TransitionLink to="/" label="Home" hash="#work" className="back-link">
             ← All work
           </TransitionLink>
         </Reveal>
