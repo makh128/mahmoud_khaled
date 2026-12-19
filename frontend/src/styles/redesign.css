@@ -2852,3 +2852,8 @@ body.is-preloading .work-page .line-inner {
     transition: none;
   }
 }
+
+/* Unified footer on every page incl. contact: form gets breathing
+   room, then the same full-viewport arc footer. */
+.contact-page { padding-bottom: clamp(8rem, 20vh, 14rem); }
+.footer--about { background: #ffffff; }

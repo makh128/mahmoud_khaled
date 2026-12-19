@@ -50,7 +50,7 @@ function Shell() {
       ) : (
         <HomePage />
       )}
-      {route.path !== "/contact" && <Footer />}
+      <Footer />
     </>
   );
 }

@@ -1,5 +1,4 @@
 import {
-  useEffect,
   useState,
   type CSSProperties,
   type ChangeEvent,
@@ -62,24 +61,6 @@ const fields = [
   },
 ] as const;
 
-function useCairoTime() {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const update = () =>
-      setTime(
-        new Intl.DateTimeFormat("en-GB", {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          timeZone: "Africa/Cairo",
-        }).format(new Date())
-      );
-    update();
-    const id = window.setInterval(update, 1000);
-    return () => window.clearInterval(id);
-  }, []);
-  return time;
-}
 
 /**
  * Dennis-style contact page: one dark canvas, form in the left column,
@@ -92,8 +73,6 @@ export default function ContactPage() {
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(
     null
   );
-  const time = useCairoTime();
-  const year = new Date().getFullYear();
 
   const onChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -292,33 +271,6 @@ export default function ContactPage() {
         </aside>
       </div>
 
-      <footer className="contact-footer">
-        <p>
-          <span className="contact-footer-label">Version</span>© {year}{" "}
-          Edition
-        </p>
-        <p>
-          <span className="contact-footer-label">Local time</span>
-          Cairo, Egypt — {time}
-        </p>
-        <nav className="contact-footer-socials" aria-label="Socials">
-          <span className="contact-footer-label">Socials</span>
-          <a
-            href="https://github.com/makh128"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            GitHub
-          </a>
-          <a
-            href="https://www.linkedin.com/in/mahmoud-khaled128"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            LinkedIn
-          </a>
-        </nav>
-      </footer>
     </div>
   );
 }
