@@ -2904,3 +2904,23 @@ html { background: #1c1d20; }
     padding-top: 4.5rem;
   }
 }
+
+/* Fix: About-me circle bottom half was painted over by the following
+   white Recent Work section (position:relative + background). Raise the
+   intro above it so the circle fully overlaps the divider. */
+.home-intro {
+  position: relative;
+  z-index: 2;
+  overflow: visible;
+}
+.home-intro .intro-stripe {
+  z-index: 2;
+  overflow: visible;
+}
+.home-intro .intro-stripe .magnetic {
+  z-index: 5;
+}
+.home-work {
+  position: relative;
+  z-index: 1;
+}
