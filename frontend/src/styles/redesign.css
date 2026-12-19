@@ -2857,3 +2857,32 @@ body.is-preloading .work-page .line-inner {
    room, then the same full-viewport arc footer. */
 .contact-page { padding-bottom: clamp(8rem, 20vh, 14rem); }
 .footer--about { background: #ffffff; }
+
+/* Footer fills the screen like Dennis: very shallow arc, content
+   compressed to fit exactly one viewport so at the bottom the dark
+   fills the whole view (only a tiny arc sliver at the top on entry),
+   meta pinned to the bottom edge. */
+html { background: #1c1d20; }
+.footer--about { background: #ffffff; }
+.footer-about-arc {
+  border-radius: 50% 50% 0 0 / 42px 42px 0 0;
+  min-height: 100dvh;
+  padding-top: clamp(4.5rem, 10vh, 7rem);
+  box-sizing: border-box;
+}
+.footer-about-title { font-size: clamp(3rem, 6.4vw, 6rem); }
+.footer-about-rule { margin-top: clamp(3rem, 7vh, 4.5rem); }
+.footer-about-pills {
+  margin-top: clamp(4rem, 10vh, 6rem);
+  padding-bottom: clamp(2rem, 4vh, 3rem);
+}
+.footer-about-meta {
+  margin-top: auto;
+  padding-bottom: 1.6rem;
+}
+@media (max-width: 900px) {
+  .footer-about-arc {
+    border-radius: 50% 50% 0 0 / 26px 26px 0 0;
+    padding-top: 4.5rem;
+  }
+}
