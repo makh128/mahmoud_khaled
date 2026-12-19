@@ -14,9 +14,10 @@ import {
  * Lightweight history routing + code-themed page transition.
  *
  * Clicking any internal link sweeps a black curtain (rounded top edge,
- * destination page name centered) up over the screen, holds it readable
- * for a beat, swaps the page underneath at the cover point, then sweeps
- * the curtain away — about 2.3s in total. Reduced-motion users get an
+ * code visual) up over the screen, swaps the page underneath at the cover
+ * point, finishes the loading visual (compile reaches 100% on variant d),
+ * only then reveals the destination page name for a beat, and sweeps the
+ * curtain away — about 3s in total. Reduced-motion users get an
  * instant swap with no curtain.
  *
  * The curtain visual is switchable at build time via VITE_TRANSITION:
@@ -66,6 +67,7 @@ export const useNav = () => useContext(NavContext);
 
 const COVER_MS = 750;
 const HOLD_MS = 800;
+const NAME_MS = 700;
 const REVEAL_MS = 750;
 
 function labelForPath(path: string): string {
@@ -79,7 +81,7 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
     path: window.location.pathname,
     hash: window.location.hash,
   }));
-  const [phase, setPhase] = useState<"idle" | "covering" | "revealing">(
+  const [phase, setPhase] = useState<"idle" | "covering" | "named" | "revealing">(
     "idle"
   );
   const [label, setLabel] = useState("");
@@ -119,17 +121,25 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       setPhase("covering");
       timers.current.push(
         window.setTimeout(() => {
-          // Screen fully covered: swap the page + reset scroll underneath,
-          // then hold the page name readable before revealing.
+          // Screen fully covered: swap the page + reset scroll underneath.
+          // The name stays hidden while the visual loads; only when loading
+          // completes (100% on variant d) does the name reveal, hold a beat,
+          // then the curtain lifts.
           applyRoute(path, hash);
           timers.current.push(
             window.setTimeout(() => {
+              setCompilePct(100);
+              setPhase("named");
+              timers.current.push(
+                window.setTimeout(() => {
               setPhase("revealing");
               timers.current.push(
                 window.setTimeout(() => {
                   setPhase("idle");
                   busy.current = false;
                 }, REVEAL_MS)
+              );
+                }, NAME_MS)
               );
             }, HOLD_MS)
           );

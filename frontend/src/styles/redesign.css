@@ -3889,3 +3889,10 @@ body{color:var(--cw-cream)}
   .case-next-caret{animation:none}
   .case-next-name,.case-next-thumb,.case-next-arrow{transition:none}
 }
+
+/* transition: name reveals only after loading completes */
+.page-curtain.is-named{visibility:visible;pointer-events:all;transform:translateY(0);border-radius:0;transition:transform .75s cubic-bezier(.76,0,.24,1),border-radius .75s cubic-bezier(.76,0,.24,1)}
+.page-curtain.is-covering .curtain-label,.page-curtain.is-covering .curtain-dot{opacity:0;transform:translateY(1.2rem);transition:none}
+.page-curtain.is-named .curtain-label{opacity:1;transform:translateY(0);transition:opacity .45s cubic-bezier(.76,0,.24,1) .05s,transform .55s cubic-bezier(.76,0,.24,1) .05s}
+.page-curtain.is-named .curtain-dot{opacity:1;transition:opacity .4s ease .2s}
+.page-curtain.is-named .curtain-term,.page-curtain.is-named .curtain-import,.page-curtain.is-named .curtain-git,.page-curtain.is-named .curtain-compile{opacity:.45;transform:translateY(-.6rem) scale(.98);transition:opacity .5s ease,transform .5s ease}
