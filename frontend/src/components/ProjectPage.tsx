@@ -162,10 +162,6 @@ export default function ProjectPage({ project }: { project: Project }) {
   const darkBlock = (f: CaseFrame) => (
     <figure className="case-dark-block"><img src={f.src} alt={f.alt} loading="lazy" /></figure>
   );
-  const fullBleed = (f: CaseFrame) => (
-    <section className="case-fullbleed"><img src={f.src} alt={f.alt} loading="lazy" /></section>
-  );
-
   return (
     <article className="case-page" ref={rootRef}>
       <header className="case-hero">
@@ -255,11 +251,7 @@ export default function ProjectPage({ project }: { project: Project }) {
         </Reveal>
 
         <Reveal>{darkBlock(cfg.frames[0])}</Reveal>
-      </section>
 
-      {fullBleed(cfg.frames[1])}
-
-      <section className="case-sage">
         <Reveal>
           <Laptop label={`${m.short} in a laptop mockup`}>
             <img src={cfg.frames[2].src} alt={cfg.frames[2].alt} loading="lazy" />
