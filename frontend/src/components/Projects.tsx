@@ -1,5 +1,6 @@
-import { useRef, useState, type MouseEvent } from "react";
-import { featured, projectMeta, ProjectVisual } from "./projectMeta.tsx";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { featured, projectMeta } from "./projectMeta.tsx";
+import { HoverPreview, makeCursorFollower } from "./HoverPreview.tsx";
 import { TransitionLink } from "../router.tsx";
 import { Reveal } from "./ui.tsx";
 
@@ -7,39 +8,20 @@ import { Reveal } from "./ui.tsx";
 export default function Projects() {
   const [hovered, setHovered] = useState<number | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
-  const sectionRef = useRef<HTMLElement>(null);
+  const follower = useRef(makeCursorFollower());
 
-  const onMouseMove = (e: MouseEvent) => {
-    const preview = previewRef.current;
-    const section = sectionRef.current;
-    if (!preview || !section) return;
-    const rect = section.getBoundingClientRect();
-    preview.style.transform = `translate(${e.clientX - rect.left}px, ${
-      e.clientY - rect.top
-    }px) translate(-50%, -55%) rotate(${
-      hovered !== null && hovered % 2 ? 3 : -3
-    }deg)`;
-  };
+  useEffect(() => follower.current.start(() => previewRef.current), []);
+
+  const onMouseMove = (e: MouseEvent) =>
+    follower.current.move(e.clientX, e.clientY);
 
   return (
-    <section
-      className="section work home-work"
-      id="work"
-      ref={sectionRef}
-      onMouseMove={onMouseMove}
-    >
-      <div
+    <section className="section work home-work" id="work" onMouseMove={onMouseMove}>
+      <HoverPreview
         ref={previewRef}
-        className={`hover-preview ${hovered !== null ? "is-active" : ""}`}
-        aria-hidden="true"
-      >
-        {hovered !== null && (
-          <>
-            <ProjectVisual project={featured[hovered]} />
-            <span className="hover-view">View</span>
-          </>
-        )}
-      </div>
+        projects={featured}
+        activeIndex={hovered}
+      />
 
       <ul className="work-list" onMouseLeave={() => setHovered(null)}>
         {featured.map((project, i) => {
@@ -48,7 +30,7 @@ export default function Projects() {
             <li
               key={project.name}
               className={`work-row ${hovered !== null && hovered !== i ? "is-dim" : ""}`}
-              onMouseEnter={() => setHovered(i)}
+onMouseEnter={() => setHovered(i)}
             >
               <TransitionLink
                 to={`/work/${m.slug}`}

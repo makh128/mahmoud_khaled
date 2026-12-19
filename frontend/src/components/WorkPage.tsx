@@ -3,6 +3,7 @@ import { allProjects, projectMeta } from "./projectMeta.tsx";
 import type { Project } from "./ProjectsHelper.ts";
 import { TransitionLink } from "../router.tsx";
 import { LineReveal } from "./ui.tsx";
+import { HoverPreview, makeCursorFollower } from "./HoverPreview.tsx";
 
 type Filter = "all" | "web" | "mobile";
 type View = "list" | "grid";
@@ -57,34 +58,19 @@ export default function WorkPage() {
   );
   const hoveredProject = visible.find((p) => p.name === hovered);
 
-  /* Cursor follower: fixed-position preview/disc lerped toward the
-     pointer so the View badge stays centered exactly on the cursor. */
-  const cursor = useRef({ x: 0, y: 0, tx: 0, ty: 0, init: false });
-  useEffect(() => {
-    let raf = 0;
-    const tick = () => {
-      const c = cursor.current;
-      c.x += (c.tx - c.x) * 0.16;
-      c.y += (c.ty - c.y) * 0.16;
-      const t = `translate(${c.x}px, ${c.y}px) translate(-50%, -50%)`;
-      if (previewRef.current) previewRef.current.style.transform = t;
-      if (discRef.current) discRef.current.style.transform = t;
-      raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, []);
+  /* Cursor follower: preview/disc lerped toward the pointer with a
+     subtle velocity tilt; View badge stays centered on the cursor. */
+  const follower = useRef(makeCursorFollower());
+  useEffect(
+    () =>
+      follower.current.start(() =>
+        view === "list" ? previewRef.current : discRef.current
+      ),
+    [view]
+  );
 
-  const onMouseMove = (e: MouseEvent) => {
-    const c = cursor.current;
-    c.tx = e.clientX;
-    c.ty = e.clientY;
-    if (!c.init) {
-      c.x = c.tx;
-      c.y = c.ty;
-      c.init = true;
-    }
-  };
+  const onMouseMove = (e: MouseEvent) =>
+    follower.current.move(e.clientX, e.clientY);
 
   return (
     <section
@@ -149,18 +135,15 @@ export default function WorkPage() {
 
       {view === "list" ? (
         <div className="work-table" key={`list-${filter}`}>
-          <div
+          <HoverPreview
             ref={previewRef}
-            className={`work-preview ${hoveredProject ? "is-active" : ""}`}
-            aria-hidden="true"
-          >
-            {hoveredProject && (
-              <>
-                <WorkVisual project={hoveredProject} />
-                <span className="work-view-disc">View</span>
-              </>
-            )}
-          </div>
+            projects={visible}
+            activeIndex={
+              hovered === null
+                ? null
+                : visible.findIndex((p) => p.name === hovered)
+            }
+          />
 
           <div className="work-table-head" aria-hidden="true">
             <span>Project</span>
