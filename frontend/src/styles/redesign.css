@@ -3282,3 +3282,6 @@ html { background: #1c1d20; }
 .case-next-thumb{width:min(430px,52vw);aspect-ratio:430/210}
 @media(max-width:1200px){.case-hero-media{margin-inline:8.3vw}.case-cards{grid-template-columns:repeat(3,1fr)}.case-card{width:100%}}
 @media(max-width:760px){.case-sage{margin-top:7rem;padding:7rem 6vw;gap:7rem}.case-cards{grid-template-columns:1fr;justify-items:center}.case-card{width:min(362px,100%)}.case-card--1,.case-card--2{margin-top:0}}
+/* Slot-aspect frames fill edge-to-edge, no side bars */
+.case-dark-block img,.case-fullbleed img{object-fit:cover}
+.case-laptop-screen img{object-fit:cover}
