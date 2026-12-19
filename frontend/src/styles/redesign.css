@@ -348,12 +348,11 @@ img {
   height: 100dvh;
   position: relative;
   overflow: hidden;
-  color: #fff;
-  /* Calm smooth grey lives in the hero itself (Dennis ~#999);
-     the portrait is a transparent cutout over it, so the colour
-     is one CSS value and the subject sits naturally in the scene. */
-  background:
-    radial-gradient(90rem 55rem at 50% 38%, #9a9ea2, #82868a 78%);
+  color: #ffffff;
+  /* Dennis's exact hero colour, sampled from his site: flat
+     #999d9e, no gradient. The portrait is a transparent cutout
+     over it, so the subject sits naturally in the scene. */
+  background: #999d9e;
 }
 /* Enhanced transparent cutout portrait (hero-portrait.svg wraps an
    upscaled, de-haloed, sharpened WebP of MyPhoto5) — set back a
@@ -377,7 +376,7 @@ img {
   object-position: center bottom;
   /* Calm the cutout against the grey: less saturation, a touch
      of light, and a soft shadow so he grounds into the scene. */
-  filter: saturate(0.85) brightness(1.02)
+  filter: saturate(0.9) brightness(1.02)
     drop-shadow(0 1.5rem 2.5rem rgba(28, 29, 32, 0.25));
 }
 @keyframes portrait-in {
@@ -423,7 +422,8 @@ img {
   width: clamp(3.6rem, 5.5vw, 5rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: #8f9296;
+  /* Same flat grey as the hero background, like Dennis's. */
+  background: #999d9e;
   flex: none;
 }
 .globe {
