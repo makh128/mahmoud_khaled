@@ -57,10 +57,10 @@ export default function Hero() {
             dashboards, SaaS platforms and mobile apps that ship.
           </p>
           <div className="hero-actions">
-            <TransitionLink to="/" label="Work" hash="#work" className="pill-btn pill-btn--gold">
+            <TransitionLink to="/work" label="Work" className="pill-btn pill-btn--gold">
               <span>See selected work</span>
             </TransitionLink>
-            <TransitionLink to="/" label="Contact" hash="#contact" className="pill-btn">
+            <TransitionLink to="/contact" label="Contact" className="pill-btn">
               <span>Let&apos;s talk</span>
             </TransitionLink>
           </div>

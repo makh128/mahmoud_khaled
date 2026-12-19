@@ -3,52 +3,73 @@ import { Magnetic } from "./ui.tsx";
 import { TransitionLink } from "../router.tsx";
 
 const links = [
-  { label: "Work", hash: "#work" },
-  { label: "About", hash: "#about" },
-  { label: "Services", hash: "#services" },
-  { label: "Contact", hash: "#contact" },
-];
+  { label: "Home", to: "/" },
+  { label: "Work", to: "/work" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+] as const;
 
+/**
+ * Dennis-style navigation: a minimal top bar that lives in the hero and
+ * scrolls away with the page — no navbar bar ever appears on scroll.
+ * The only thing that shows up while scrolling is the round floating
+ * hamburger button (top right), which opens a slide-in menu panel.
+ */
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [showButton, setShowButton] = useState(false);
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () =>
+      setShowButton(window.scrollY > window.innerHeight * 0.85);
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
   return (
-    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <TransitionLink
-        to="/"
-        label="Home"
-        className="nav-logo"
-        aria-label="Mahmoud Khaled — home"
-        onNavigate={() => setOpen(false)}
-      >
-        © Code by Mahmoud
-      </TransitionLink>
-      <nav className={`nav-links ${open ? "is-open" : ""}`}>
-        {links.map((link) => (
-          <Magnetic key={link.hash}>
-            <TransitionLink
-              to="/"
-              label={link.label}
-              hash={link.hash}
-              className="nav-link"
-              onNavigate={() => setOpen(false)}
-            >
-              {link.label}
-              <span className="nav-dot" aria-hidden="true" />
-            </TransitionLink>
-          </Magnetic>
-        ))}
-      </nav>
+    <>
+      <header className="nav">
+        <TransitionLink
+          to="/"
+          label="Home"
+          className="nav-logo"
+          aria-label="Mahmoud Khaled — home"
+        >
+          © Code by Mahmoud
+        </TransitionLink>
+        <nav className="nav-links" aria-label="Primary">
+          {links.slice(1).map((link) => (
+            <Magnetic key={link.label}>
+              <TransitionLink
+                to={link.to}
+                label={link.label}
+                className="nav-link"
+              >
+                {link.label}
+                <span className="nav-dot" aria-hidden="true" />
+              </TransitionLink>
+            </Magnetic>
+          ))}
+        </nav>
+      </header>
+
       <button
-        className="nav-burger"
+        className={`menu-button ${showButton || open ? "is-visible" : ""} ${
+          open ? "is-open" : ""
+        }`}
         aria-label={open ? "Close menu" : "Open menu"}
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
@@ -56,6 +77,33 @@ export default function Navbar() {
         <span />
         <span />
       </button>
-    </header>
+
+      <div
+        className={`menu-backdrop ${open ? "is-open" : ""}`}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        className={`menu-panel ${open ? "is-open" : ""}`}
+        aria-hidden={!open}
+      >
+        <p className="menu-label">Navigation</p>
+        <nav className="menu-links" aria-label="Menu">
+          {links.map((link) => (
+            <TransitionLink
+              key={link.label}
+              to={link.to}
+              label={link.label}
+              className="menu-link"
+              onNavigate={() => setOpen(false)}
+            >
+              <span className="menu-dot" aria-hidden="true" />
+              {link.label}
+            </TransitionLink>
+          ))}
+        </nav>
+        <p className="menu-foot">Mahmoud Khaled — Cairo, Egypt</p>
+      </aside>
+    </>
   );
 }
