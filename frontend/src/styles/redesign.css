@@ -3594,3 +3594,73 @@ body{background:#100d0b;color:var(--cw-cream)}
 .case-hero-frame{position:relative;z-index:1}
 .case-live{position:absolute;top:-4.7rem;right:4%;z-index:10}
 @media(max-width:760px){.case-hero{padding-top:5rem}.case-live{top:-4rem;right:4%}}
+
+/* ---------- theme #3: Black + Orange (Mo) ----------
+   Pure black #000 surfaces, burnt orange #e85d1f accent,
+   white/cream text. Same layout and experience — colors only. */
+:root{
+  --bg:#000;--bg-2:#0a0a0a;--ink:#fff7ec;--muted:rgba(255,247,236,.62);
+  --gold:#e85d1f;--gold-soft:rgba(232,93,31,.14);--line:rgba(255,255,255,.14);
+  --cw-panel:#0a0a0a;--cw-head:#111;--cw-cream:#fff7ec;--cw-orange:#e85d1f;
+  --cw-soft:#ff9a5c;--cw-line:rgba(255,255,255,.14);--cw-muted:rgba(255,247,236,.62);
+}
+html,body{background:#000}
+body{color:var(--cw-cream)}
+.hero--code,.home-intro,.home-work,.work-page,.case-page,.case-next,
+.about-page,.about-story,.contact-page,.footer,.footer.footer--about,
+.preloader{background:#000}
+.work-page{--work-ink:#fff7ec;--work-muted:rgba(255,247,236,.62);--work-line:rgba(255,255,255,.14)}
+.about-page{--about-bg:#000;--about-ink:#fff7ec;--about-muted:rgba(255,247,236,.62);--about-line:rgba(255,255,255,.14)}
+.hero--code{color:var(--cw-cream)}
+.hero--code::before{background:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:52px 52px}
+.hc-sub{color:rgba(255,247,236,.72)}
+.hc-caret{background:#fff7ec}
+.hc-cta--ghost{border-color:rgba(255,255,255,.35);color:#fff7ec}
+.hc-win{background:#0a0a0a;border-color:rgba(255,255,255,.14)}
+.hc-win-head{background:#111;border-bottom-color:rgba(255,255,255,.1)}
+.hc-win-head i{background:#2a2a2a}
+.hc-win-head i:first-child{background:#e85d1f}
+.hc-file{color:rgba(255,247,236,.75)}
+.hc-run{color:#000}
+.hc-code{color:#fff7ec}
+.hc-code .s{color:#ffd9ae}.hc-code .p{color:rgba(255,247,236,.55)}
+.hc-code .v{color:#fff7ec}.hc-code .cm{color:rgba(255,247,236,.38)}
+.hc-id{background:#111;color:#fff7ec;border:1px solid rgba(232,93,31,.45)}
+.hc-id small{color:rgba(255,247,236,.65)}
+.hc-status{border-color:rgba(255,255,255,.14);color:rgba(255,247,236,.66)}
+.menu-panel,.page-curtain,.about-services,.footer-about-arc{background:#0a0a0a}
+.menu-backdrop{background:rgba(0,0,0,.7)}
+.case-sage{background:
+  linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),#050505;
+  background-size:52px 52px,52px 52px,auto}
+.case-laptop-base{background:#1a1a1a}
+.case-browser-bar i{background:#2a2a2a}
+.case-browser-bar i:first-child{background:var(--cw-orange)}
+.case-browser-bar span{color:rgba(255,247,236,.7)}
+.home-about-cta:hover,.circle-cta--gold:hover,.contact-submit:hover:not(:disabled),
+.footer-about-cta:hover,.work-end-pill:hover{color:#000}
+.contact-field input::placeholder,.contact-field textarea::placeholder{color:rgba(255,247,236,.35)}
+.about-story-text p{color:rgba(255,247,236,.82)}
+.case-next-name{color:rgba(255,247,236,.42)}
+.home-work .work-row.is-dim .work-name,.home-work .work-row.is-dim .work-role{color:rgba(255,247,236,.32)}
+.work-title::before,.about-title::before,.contact-title::before,.case-title::before{
+  background:
+    radial-gradient(circle 6px at 1.15rem 50%,var(--cw-orange) 98%,transparent),
+    radial-gradient(circle 6px at 2.15rem 50%,#2a2a2a 98%,transparent),
+    radial-gradient(circle 6px at 3.15rem 50%,#2a2a2a 98%,transparent),
+    var(--cw-head);
+  color:rgba(255,247,236,.8)}
+.case-hero-frame,.case-dark-block,.case-fullbleed,.case-card,.case-laptop-screen,
+.work-card-panel,.preview-window,.about-photo,.case-next-thumb{background:#111}
+.case-hero-frame::before,.case-dark-block::before,.case-fullbleed::before,.case-card::before,
+.case-laptop-screen::before,.work-card-panel::before,.preview-window::before,
+.about-photo::before,.case-next-thumb::before{
+  background:
+    radial-gradient(circle 5px at 1rem 50%,var(--cw-orange) 98%,transparent),
+    radial-gradient(circle 5px at 1.9rem 50%,#2a2a2a 98%,transparent),
+    radial-gradient(circle 5px at 2.8rem 50%,#2a2a2a 98%,transparent),#111;
+  color:rgba(255,247,236,.8)}
+.case-hero-frame::after,.case-dark-block::after,.case-fullbleed::after,.case-card::after,
+.case-laptop-screen::after,.work-card-panel::after,.about-photo::after{
+  background:rgba(17,17,17,.92);color:rgba(255,247,236,.65)}

@@ -15,9 +15,9 @@ export interface ProjectMeta {
 }
 
 export const projectMeta: Record<string, ProjectMeta> = {
-  ExpertEx: { slug: "expertex", short: "ExpertEx", role: "AI Platform — Web & Mobile", hue: "linear-gradient(135deg,#2c2410,#141517 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#dfe3ea", image: "/images/expertex-hero.svg" },
-  Esos: { slug: "esos", short: "Esos", role: "AI Business Platform — Web", hue: "linear-gradient(135deg,#33200f,#141517 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#f0e2d8", image: "/images/esos-hero.svg" },
-  Zimam: { slug: "zimam", short: "Zimam", role: "Web Design Company — Web", hue: "linear-gradient(135deg,#1d2a10,#141517 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#e2ecd8", image: "/images/zimam-hero.svg" },
+  ExpertEx: { slug: "expertex", short: "ExpertEx", role: "AI Platform — Web & Mobile", hue: "linear-gradient(135deg,#2c2410,#000000 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#111111", image: "/images/expertex-hero.svg" },
+  Esos: { slug: "esos", short: "Esos", role: "AI Business Platform — Web", hue: "linear-gradient(135deg,#33200f,#000000 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#161009", image: "/images/esos-hero.svg" },
+  Zimam: { slug: "zimam", short: "Zimam", role: "Web Design Company — Web", hue: "linear-gradient(135deg,#1d2a10,#000000 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#0d120b", image: "/images/zimam-hero.svg" },
 };
 
 /** Same three projects as the CV, home + /work. */
