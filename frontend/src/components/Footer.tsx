@@ -130,7 +130,8 @@ export default function Footer() {
   const time = useCairoTime();
   const year = new Date().getFullYear();
 
-  if (route.path === "/about") return <AboutFooter />;
+  if (route.path === "/about" || route.path === "/work")
+    return <AboutFooter />;
 
   return (
     <footer className="footer">

@@ -2286,3 +2286,396 @@ body.is-preloading .contact-page .line-inner {
     padding-bottom: 3rem;
   }
 }
+
+/* ---------- work page: Dennis /work divisions ---------- */
+/* White canvas, near-black type, blue (#455ce9) only in the View discs
+   and the end-pill fill. Heading/controls at the inner inset (~16.4vw),
+   table rules and grid at the wide inset (~8.3vw). */
+.work-page {
+  --work-ink: #1c1d20;
+  --work-muted: #767676;
+  --work-line: #d8d8d4;
+  --work-blue: #455ce9;
+  position: relative;
+  background: #ffffff;
+  color: var(--work-ink);
+  padding: clamp(9rem, 26vh, 16rem) 0 clamp(10rem, 26vh, 15.5rem);
+  overflow: hidden;
+}
+body.is-preloading .work-page * {
+  animation-play-state: paused !important;
+}
+body.is-preloading .work-page .line-inner {
+  transform: translateY(115%);
+}
+.work-title {
+  padding-inline: 16.4vw;
+  font-size: clamp(2.8rem, 5.5vw, 6.6rem);
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.work-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  margin-top: clamp(3rem, 8vh, 5rem);
+  padding-inline: 16.4vw;
+  animation: work-fade-up 0.9s var(--ease) 0.25s backwards;
+}
+.work-filters {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+.work-filter {
+  height: clamp(3.6rem, 8vh, 5rem);
+  padding: 0 2.2rem;
+  border: 1px solid var(--work-line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--work-ink);
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+.work-filter sup {
+  font-size: 0.62em;
+  margin-left: 0.35em;
+  color: var(--work-muted);
+}
+.work-filter:hover {
+  border-color: var(--work-ink);
+}
+.work-filter.is-active {
+  background: var(--work-ink);
+  border-color: var(--work-ink);
+  color: #fff;
+}
+.work-filter.is-active sup {
+  color: rgba(255, 255, 255, 0.65);
+}
+.work-view-toggle {
+  display: flex;
+  gap: 0.8rem;
+}
+.work-view-btn {
+  width: clamp(3.6rem, 8vh, 5rem);
+  height: clamp(3.6rem, 8vh, 5rem);
+  border: 1px solid var(--work-line);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--work-ink);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+.work-view-btn svg {
+  width: 1.35rem;
+  height: 1.35rem;
+}
+.work-view-btn:hover {
+  border-color: var(--work-ink);
+}
+.work-view-btn.is-active {
+  background: var(--work-ink);
+  border-color: var(--work-ink);
+  color: #fff;
+}
+
+/* List view — table at the wide inset, columns landing at roughly
+   16 / 45 / 62 / 82% of the page. */
+.work-table {
+  position: relative;
+  margin-top: clamp(4.5rem, 13vh, 7.8rem);
+  padding-inline: 8.3vw;
+}
+.work-table-head,
+.work-table-link {
+  display: grid;
+  grid-template-columns: 36.7vw 17vw 20vw 1fr;
+  align-items: center;
+}
+.work-table-head {
+  padding: 0 0 1.4rem 8.1vw;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--work-muted);
+  border-bottom: 1px solid var(--work-line);
+}
+.work-rows {
+  list-style: none;
+}
+.work-table-row {
+  border-bottom: 1px solid var(--work-line);
+  animation: work-fade-up 0.8s var(--ease) var(--row-delay, 0ms) backwards;
+}
+.work-table-link {
+  min-height: clamp(6.5rem, 14vh, 8.45rem);
+  padding-left: 8.1vw;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.4s var(--ease);
+}
+.work-table-name {
+  font-size: clamp(1.9rem, 2.4vw, 2.875rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  transition: transform 0.5s var(--ease), color 0.4s var(--ease);
+}
+.work-table-cell {
+  font-size: 18px;
+  color: var(--work-ink);
+  transition: color 0.4s var(--ease);
+}
+.work-table-row:hover .work-table-name {
+  transform: translateX(0.3em);
+}
+.work-table-row.is-dim .work-table-link {
+  opacity: 0.35;
+}
+.work-preview {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(29.7rem, 34vw);
+  aspect-ratio: 4 / 3;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  transition: opacity 0.35s var(--ease), scale 0.45s var(--ease);
+  will-change: transform;
+}
+.work-preview.is-active {
+  opacity: 1;
+  scale: 1;
+}
+.work-view-disc,
+.work-grid-disc {
+  width: 5.2rem;
+  height: 5.2rem;
+  border-radius: 50%;
+  background: var(--work-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+.work-view-disc {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+}
+.work-visual {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 10rem;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  color: var(--work-ink);
+}
+.work-visual-initial {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 4.2rem;
+  line-height: 1;
+}
+.work-visual-name {
+  font-size: 1.15rem;
+  letter-spacing: 0.04em;
+}
+.work-visual-note {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: var(--work-muted);
+}
+
+/* Grid view — two columns of square panels, inset landscape visual. */
+.work-grid-wrap {
+  position: relative;
+  margin-top: clamp(4.5rem, 13vh, 7.8rem);
+  padding-inline: 8.3vw;
+}
+.work-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(2.5rem, 4.2vw, 5rem);
+  row-gap: clamp(6rem, 20vh, 12.2rem);
+}
+.work-card {
+  animation: work-fade-up 0.9s var(--ease) var(--row-delay, 0ms) backwards;
+}
+.work-card-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.work-card-panel {
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.work-card-inset {
+  width: 72%;
+  aspect-ratio: 16 / 10;
+  transition: transform 0.7s var(--ease);
+}
+.work-card-inset .work-visual {
+  min-height: 0;
+  background: rgba(255, 255, 255, 0.55) !important;
+}
+.work-card:hover .work-card-inset {
+  transform: scale(1.045);
+}
+.work-card-title {
+  margin-top: 2rem;
+  font-size: clamp(1.7rem, 2vw, 2.375rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+}
+.work-card-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.1rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--work-line);
+  font-size: 18px;
+  color: var(--work-muted);
+}
+.work-grid-disc {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.6;
+  transition: opacity 0.3s var(--ease), scale 0.4s var(--ease);
+  will-change: transform;
+}
+.work-grid-disc.is-active {
+  opacity: 1;
+  scale: 1;
+}
+
+.work-end {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(7rem, 18vh, 11rem);
+}
+.work-end-pill {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--work-ink);
+  color: #fff;
+  padding: 1.6rem 3.4rem;
+  font-size: 1.05rem;
+  text-decoration: none;
+  isolation: isolate;
+}
+.work-end-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--work-blue);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease);
+  z-index: -1;
+}
+.work-end-pill:hover::before {
+  transform: translateY(0);
+}
+
+@keyframes work-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(2.2rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .work-page {
+    padding-top: 8.5rem;
+  }
+  .work-title {
+    padding-inline: 6vw;
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
+  }
+  .work-controls {
+    padding-inline: 6vw;
+  }
+  .work-filter {
+    height: 3.4rem;
+    padding: 0 1.5rem;
+  }
+  .work-view-btn {
+    width: 3.4rem;
+    height: 3.4rem;
+  }
+  .work-table,
+  .work-grid-wrap {
+    padding-inline: 6vw;
+  }
+  .work-table-head {
+    display: none;
+  }
+  .work-table-link {
+    grid-template-columns: 1fr auto;
+    row-gap: 0.3rem;
+    min-height: 0;
+    padding: 1.8rem 0;
+  }
+  .work-table-name {
+    font-size: 1.9rem;
+  }
+  .work-table-cell:nth-child(2),
+  .work-table-cell:nth-child(4) {
+    display: none;
+  }
+  .work-preview,
+  .work-grid-disc {
+    display: none;
+  }
+  .work-grid {
+    grid-template-columns: 1fr;
+    row-gap: 5rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .work-controls,
+  .work-table-row,
+  .work-card {
+    animation: none;
+  }
+  .work-preview,
+  .work-grid-disc,
+  .work-card-inset,
+  .work-end-pill::before {
+    transition: none;
+  }
+}

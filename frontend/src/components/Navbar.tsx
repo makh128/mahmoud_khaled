@@ -4,7 +4,7 @@ import { TransitionLink, useNav } from "../router.tsx";
 
 const links = [
   { label: "Home", to: "/", hash: undefined },
-  { label: "Work", to: "/", hash: "#work" },
+  { label: "Work", to: "/work", hash: undefined },
   { label: "About", to: "/about", hash: undefined },
   { label: "Services", to: "/", hash: "#services" },
   { label: "Contact", to: "/contact", hash: undefined },
@@ -19,6 +19,8 @@ const links = [
 export default function Navbar() {
   const { route } = useNav();
   const isAbout = route.path === "/about";
+  const isWork = route.path === "/work";
+  const isLight = isAbout || isWork;
   const isContact = route.path === "/contact";
   const [showButton, setShowButton] = useState(false);
   const [open, setOpen] = useState(false);
@@ -45,7 +47,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`nav ${isAbout ? "nav--light" : ""}`}>
+      <header className={`nav ${isLight ? "nav--light" : ""}`}>
         <TransitionLink
           to="/"
           label="Home"
@@ -67,12 +69,14 @@ export default function Navbar() {
                 hash={link.hash}
                 className={`nav-link ${
                   (isAbout && link.label === "About") ||
+                  (isWork && link.label === "Work") ||
                   (isContact && link.label === "Contact")
                     ? "is-active"
                     : ""
                 }`}
                 aria-current={
                   (isAbout && link.label === "About") ||
+                  (isWork && link.label === "Work") ||
                   (isContact && link.label === "Contact")
                     ? "page"
                     : undefined
@@ -87,7 +91,7 @@ export default function Navbar() {
       </header>
 
       <button
-        className={`menu-button ${isAbout ? "menu-button--about" : ""} ${showButton || open ? "is-visible" : ""} ${
+        className={`menu-button ${isLight ? "menu-button--about" : ""} ${showButton || open ? "is-visible" : ""} ${
           open ? "is-open" : ""
         }`}
         aria-label={open ? "Close menu" : "Open menu"}

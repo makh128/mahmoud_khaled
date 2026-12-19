@@ -5,6 +5,11 @@ export interface ProjectMeta {
   short: string;
   role: string;
   hue: string;
+  category: "web" | "mobile";
+  services: string;
+  location: string;
+  /** Calm panel colour for the white /work page. */
+  panel: string;
 }
 
 export const projectMeta: Record<string, ProjectMeta> = {
@@ -13,41 +18,89 @@ export const projectMeta: Record<string, ProjectMeta> = {
     short: "Hakeem",
     role: "Mobile App — Expo",
     hue: "linear-gradient(135deg,#3a2f14,#141517 70%)",
+    category: "mobile",
+    services: "Mobile Development",
+    location: "Cairo, Egypt",
+    panel: "#dfe8dd",
   },
   ExpertEx: {
     slug: "expertex",
     short: "ExpertEx",
     role: "AI Platform — Web",
     hue: "linear-gradient(135deg,#2c2410,#141517 70%)",
+    category: "web",
+    services: "Web Development",
+    location: "Cairo, Egypt",
+    panel: "#dfe3ea",
   },
   Campanya: {
     slug: "campanya",
     short: "Campanya",
     role: "SaaS Dashboard — Web",
     hue: "linear-gradient(135deg,#33270f,#141517 70%)",
+    category: "web",
+    services: "Web Development",
+    location: "Cairo, Egypt",
+    panel: "#f0e4d8",
   },
   "ExpertEx Cut - Browser Video Editor": {
     slug: "expertex-cut",
     short: "ExpertEx Cut",
     role: "Browser Video Editor",
     hue: "linear-gradient(135deg,#26200f,#141517 70%)",
+    category: "web",
+    services: "Web Development",
+    location: "Cairo, Egypt",
+    panel: "#e8dfe3",
+  },
+  Lintari: {
+    slug: "lintari",
+    short: "Lintari",
+    role: "AI Brand Monitoring — Web",
+    hue: "linear-gradient(135deg,#14262a,#141517 70%)",
+    category: "web",
+    services: "Web Development",
+    location: "Cairo, Egypt",
+    panel: "#dde8e6",
+  },
+  "ExpertEx Admin Dashboard": {
+    slug: "expertex-admin",
+    short: "ExpertEx Admin",
+    role: "Admin Dashboard — Web",
+    hue: "linear-gradient(135deg,#232323,#141517 70%)",
+    category: "web",
+    services: "Web Development",
+    location: "Cairo, Egypt",
+    panel: "#e6e6e2",
   },
 };
 
-/** The four strongest pieces, in presentation order. */
-const featuredNames = Object.keys(projectMeta);
+/** The four strongest pieces, in presentation order (home page). */
+const featuredNames = [
+  "Hakeem (حكيم) - Mobile App",
+  "ExpertEx",
+  "Campanya",
+  "ExpertEx Cut - Browser Video Editor",
+];
+
+/** Every real project, in presentation order (/work page). */
+const allNames = [...featuredNames, "Lintari", "ExpertEx Admin Dashboard"];
 
 export const featured: Project[] = featuredNames
   .map((name) => ProjectsData.find((p) => p.name === name))
   .filter((p): p is Project => Boolean(p));
 
+export const allProjects: Project[] = allNames
+  .map((name) => ProjectsData.find((p) => p.name === name))
+  .filter((p): p is Project => Boolean(p));
+
 export function projectBySlug(slug: string): Project | undefined {
-  return featured.find((p) => projectMeta[p.name].slug === slug);
+  return allProjects.find((p) => projectMeta[p.name].slug === slug);
 }
 
 export function nextProject(project: Project): Project {
-  const i = featured.indexOf(project);
-  return featured[(i + 1) % featured.length];
+  const i = allProjects.indexOf(project);
+  return allProjects[(i + 1) % allProjects.length];
 }
 
 /** Labeled CSS placeholder until real screenshots are provided. */
