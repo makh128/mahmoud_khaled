@@ -8,6 +8,7 @@ import Skills from "./components/Skills.tsx";
 import Contact from "./components/Contact.tsx";
 import Footer from "./components/Footer.tsx";
 import ProjectPage from "./components/ProjectPage.tsx";
+import AboutPage from "./components/AboutPage.tsx";
 import { projectBySlug } from "./components/projectMeta.tsx";
 import { NavigationProvider, useNav } from "./router.tsx";
 import Preloader from "./components/Preloader.tsx";
@@ -39,6 +40,10 @@ function Shell() {
       {project ? (
         <main>
           <ProjectPage project={project} />
+        </main>
+      ) : route.path === "/about" ? (
+        <main>
+          <AboutPage />
         </main>
       ) : (
         <HomePage />

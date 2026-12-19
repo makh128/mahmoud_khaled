@@ -41,7 +41,7 @@ const REVEAL_MS = 620;
 
 function labelForPath(path: string): string {
   if (path === "/") return "Home";
-  const slug = path.replace(/^\/work\//, "").replace(/-/g, " ");
+  const slug = path.replace(/^\/(work\/)?/, "").replace(/-/g, " ");
   return slug.replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
