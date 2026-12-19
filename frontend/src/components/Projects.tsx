@@ -1,60 +1,10 @@
 import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { ProjectsData, type Project } from "./ProjectsHelper.ts";
+import { featured, projectMeta, ProjectVisual } from "./projectMeta.tsx";
+import { TransitionLink } from "../router.tsx";
 import { Reveal } from "./ui.tsx";
-
-/** The four strongest pieces, in presentation order. */
-const featuredNames = [
-  "Hakeem (حكيم) - Mobile App",
-  "ExpertEx",
-  "Campanya",
-  "ExpertEx Cut - Browser Video Editor",
-];
-
-const meta: Record<string, { short: string; role: string; hue: string }> = {
-  "Hakeem (حكيم) - Mobile App": {
-    short: "Hakeem",
-    role: "Mobile App — Expo",
-    hue: "linear-gradient(135deg,#3a2f14,#141517 70%)",
-  },
-  ExpertEx: {
-    short: "ExpertEx",
-    role: "AI Platform — Web",
-    hue: "linear-gradient(135deg,#2c2410,#141517 70%)",
-  },
-  Campanya: {
-    short: "Campanya",
-    role: "SaaS Dashboard — Web",
-    hue: "linear-gradient(135deg,#33270f,#141517 70%)",
-  },
-  "ExpertEx Cut - Browser Video Editor": {
-    short: "ExpertEx Cut",
-    role: "Browser Video Editor",
-    hue: "linear-gradient(135deg,#26200f,#141517 70%)",
-  },
-};
-
-const featured: Project[] = featuredNames
-  .map((name) => ProjectsData.find((p) => p.name === name))
-  .filter((p): p is Project => Boolean(p));
-
-function ProjectVisual({ project, large = false }: { project: Project; large?: boolean }) {
-  const m = meta[project.name];
-  return (
-    <div
-      className={`project-visual ${large ? "is-large" : ""}`}
-      style={{ background: m.hue }}
-      aria-hidden="true"
-    >
-      <span className="project-visual-initial">{m.short.charAt(0)}</span>
-      <span className="project-visual-name">{m.short}</span>
-      <span className="project-visual-note">Screenshot coming soon</span>
-    </div>
-  );
-}
 
 export default function Projects() {
   const [hovered, setHovered] = useState<number | null>(null);
-  const [expanded, setExpanded] = useState<number | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -115,50 +65,26 @@ export default function Projects() {
 
       <ul className="work-list" onMouseLeave={() => setHovered(null)}>
         {featured.map((project, i) => {
-          const m = meta[project.name];
-          const isOpen = expanded === i;
+          const m = projectMeta[project.name];
           return (
             <li
               key={project.name}
               className={`work-row ${hovered !== null && hovered !== i ? "is-dim" : ""}`}
               onMouseEnter={() => setHovered(i)}
             >
-              <button
+              <TransitionLink
+                to={`/work/${m.slug}`}
+                label={m.short}
                 className="work-row-head"
-                aria-expanded={isOpen}
-                onClick={() => setExpanded(isOpen ? null : i)}
+                aria-label={`Open ${m.short} case study`}
               >
                 <span className="work-name">{m.short}</span>
                 <span className="work-role">{m.role}</span>
                 <span className="work-year">Case study</span>
-                <span className={`work-plus ${isOpen ? "is-open" : ""}`}>+</span>
-              </button>
-              <div className={`work-story ${isOpen ? "is-open" : ""}`}>
-                <div className="work-story-inner">
-                  <ProjectVisual project={project} large />
-                  <div className="work-story-text">
-                    <p className="work-desc">{project.description}</p>
-                    {project.features.map((f) => (
-                      <div className="work-feature" key={f.title}>
-                        <h4>{f.title}</h4>
-                        {f.details.map((d) => (
-                          <p key={d}>{d}</p>
-                        ))}
-                      </div>
-                    ))}
-                    {project.url && (
-                      <a
-                        className="pill-btn pill-btn--gold"
-                        href={project.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <span>Visit live site ↗</span>
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
+                <span className="work-plus" aria-hidden="true">
+                  →
+                </span>
+              </TransitionLink>
             </li>
           );
         })}

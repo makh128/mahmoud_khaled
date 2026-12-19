@@ -185,8 +185,12 @@ app.get("/api/email-verify", async (req, res) => {
   }
 });
 
-// Root route serves index.html
-app.get("/", (req, res) => {
+// SPA fallback: project pages (/work/:slug) and any client route serve
+// index.html so direct loads and refreshes work. API routes stay JSON.
+app.get("*", (req, res) => {
+  if (req.path.startsWith("/api/")) {
+    return res.status(404).json({ success: false, error: "Not found" });
+  }
   res.sendFile(path.join(frontendDir, "index.html"));
 });
 

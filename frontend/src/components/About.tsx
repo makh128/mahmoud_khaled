@@ -1,4 +1,5 @@
 import { Counter, Magnetic, Reveal } from "./ui.tsx";
+import { TransitionLink } from "../router.tsx";
 
 export default function About() {
   return (
@@ -45,9 +46,9 @@ export default function About() {
       </div>
       <div className="intro-stripe">
         <Magnetic>
-          <a className="circle-cta" href="#about" aria-label="About me">
+          <TransitionLink to="/" label="About" hash="#about" className="circle-cta" aria-label="About me">
             <span>About me</span>
-          </a>
+          </TransitionLink>
         </Magnetic>
       </div>
     </section>

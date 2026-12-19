@@ -7,21 +7,50 @@ import Education from "./components/Education.tsx";
 import Skills from "./components/Skills.tsx";
 import Contact from "./components/Contact.tsx";
 import Footer from "./components/Footer.tsx";
+import ProjectPage from "./components/ProjectPage.tsx";
+import { projectBySlug } from "./components/projectMeta.tsx";
+import { NavigationProvider, useNav } from "./router.tsx";
 
-export default function App() {
+function HomePage() {
+  return (
+    <main>
+      <Hero />
+      <About />
+      <Projects />
+      <Services />
+      <Education />
+      <Skills />
+      <Contact />
+    </main>
+  );
+}
+
+function Shell() {
+  const { route } = useNav();
+  const slug = route.path.startsWith("/work/")
+    ? route.path.slice("/work/".length)
+    : null;
+  const project = slug ? projectBySlug(slug) : undefined;
+
   return (
     <>
       <Navbar />
-      <main>
-        <Hero />
-        <About />
-        <Projects />
-        <Services />
-        <Education />
-        <Skills />
-        <Contact />
-      </main>
+      {project ? (
+        <main>
+          <ProjectPage project={project} />
+        </main>
+      ) : (
+        <HomePage />
+      )}
       <Footer />
     </>
+  );
+}
+
+export default function App() {
+  return (
+    <NavigationProvider>
+      <Shell />
+    </NavigationProvider>
   );
 }

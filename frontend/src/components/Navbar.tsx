@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
 import { Magnetic } from "./ui.tsx";
+import { TransitionLink } from "../router.tsx";
 
 const links = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Services", href: "#services" },
-  { label: "Contact", href: "#contact" },
+  { label: "Work", hash: "#work" },
+  { label: "About", hash: "#about" },
+  { label: "Services", hash: "#services" },
+  { label: "Contact", hash: "#contact" },
 ];
 
 export default function Navbar() {
@@ -21,20 +22,28 @@ export default function Navbar() {
 
   return (
     <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
-      <a className="nav-logo" href="#top" aria-label="Mahmoud Khaled — home">
+      <TransitionLink
+        to="/"
+        label="Home"
+        className="nav-logo"
+        aria-label="Mahmoud Khaled — home"
+        onNavigate={() => setOpen(false)}
+      >
         © Code by Mahmoud
-      </a>
+      </TransitionLink>
       <nav className={`nav-links ${open ? "is-open" : ""}`}>
         {links.map((link) => (
-          <Magnetic key={link.href}>
-            <a
+          <Magnetic key={link.hash}>
+            <TransitionLink
+              to="/"
+              label={link.label}
+              hash={link.hash}
               className="nav-link"
-              href={link.href}
-              onClick={() => setOpen(false)}
+              onNavigate={() => setOpen(false)}
             >
               {link.label}
               <span className="nav-dot" aria-hidden="true" />
-            </a>
+            </TransitionLink>
           </Magnetic>
         ))}
       </nav>

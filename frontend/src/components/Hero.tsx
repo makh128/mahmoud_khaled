@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { LineReveal } from "./ui.tsx";
+import { TransitionLink } from "../router.tsx";
 
 const greetings = ["Hello", "Bonjour", "Ciao", "أهلاً", "Hola"];
 
@@ -56,12 +57,12 @@ export default function Hero() {
             dashboards, SaaS platforms and mobile apps that ship.
           </p>
           <div className="hero-actions">
-            <a className="pill-btn pill-btn--gold" href="#work">
+            <TransitionLink to="/" label="Work" hash="#work" className="pill-btn pill-btn--gold">
               <span>See selected work</span>
-            </a>
-            <a className="pill-btn" href="#contact">
+            </TransitionLink>
+            <TransitionLink to="/" label="Contact" hash="#contact" className="pill-btn">
               <span>Let&apos;s talk</span>
-            </a>
+            </TransitionLink>
           </div>
         </div>
 
@@ -80,7 +81,7 @@ export default function Hero() {
           <p className="hero-role">
             Freelance
             <br />
-            Designer &amp; Developer
+            Web &amp; Mobile Developer
             <span className="hero-role-arrow" aria-hidden="true">
               ↘
             </span>

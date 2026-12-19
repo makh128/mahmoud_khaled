@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { LineReveal, Magnetic } from "./ui.tsx";
+import { TransitionLink } from "../router.tsx";
 
 function useCairoTime() {
   const [time, setTime] = useState("");
@@ -36,9 +37,9 @@ export default function Footer() {
           />
         </h2>
         <Magnetic>
-          <a className="circle-cta circle-cta--gold" href="#contact">
+          <TransitionLink to="/" label="Contact" hash="#contact" className="circle-cta circle-cta--gold">
             <span>Get in touch</span>
-          </a>
+          </TransitionLink>
         </Magnetic>
       </div>
       <div className="footer-bar">
@@ -59,7 +60,7 @@ export default function Footer() {
           >
             LinkedIn
           </a>
-          <a href="#top">Back to top ↑</a>
+          <TransitionLink to="/" label="Home">Back to top ↑</TransitionLink>
         </nav>
       </div>
     </footer>
