@@ -127,6 +127,8 @@ export default function ProjectPage({ project }: { project: Project }) {
   const m = projectMeta[project.name];
   const next = nextProject(project);
   const nextMeta = projectMeta[next.name];
+  const index = allProjects.indexOf(project);
+  const nextIndex = allProjects.indexOf(next);
   const cfg = caseConfig[m.slug];
   const stack = project.features.find((f) => f.title === "Tech Stack");
     const liveUrl = project.url;
@@ -267,28 +269,60 @@ export default function ProjectPage({ project }: { project: Project }) {
       </section>
 
       <footer className="case-next">
-        <p className="case-next-label">Next case</p>
-        <TransitionLink
-          to={`/work/${nextMeta.slug}`}
-          label={nextMeta.short}
-          className="case-next-link"
-        >
-          <span className="case-next-name">{nextMeta.short}</span>
-          <span className="case-next-thumb">
-            {nextMeta.image ? (
-              <img src={nextMeta.image} alt="" loading="lazy" />
-            ) : (
-              <ProjectVisual project={next} />
-            )}
-          </span>
-        </TransitionLink>
+        <div className="case-next-top">
+          <p className="case-next-label">next case</p>
+          <p className="case-next-index" aria-label={`Project ${index + 1} of ${allProjects.length}, next is ${nextIndex + 1}`}>
+            <span>{String(index + 1).padStart(2, "0")}</span>
+            <span className="case-next-track" aria-hidden="true">
+              <i style={{ width: `${((index + 1) / allProjects.length) * 100}%` }} />
+            </span>
+            <span>{String(allProjects.length).padStart(2, "0")}</span>
+          </p>
+        </div>
+        <Reveal className="case-next-reveal">
+          <p className="case-next-cmd" aria-hidden="true">
+            <span>$</span> git checkout <em>{nextMeta.slug}</em>
+            <i className="case-next-caret" />
+          </p>
+          <TransitionLink
+            to={`/work/${nextMeta.slug}`}
+            label={nextMeta.short}
+            className="case-next-link"
+            aria-label={`Next case: ${nextMeta.short} — ${nextMeta.role}`}
+          >
+            <span className="case-next-name">{nextMeta.short}</span>
+            <span className="case-next-thumb">
+              {nextMeta.image ? (
+                <img src={nextMeta.image} alt="" loading="lazy" />
+              ) : (
+                <ProjectVisual project={next} />
+              )}
+              <span className="case-next-thumb-foot" aria-hidden="true">
+                ⎇ main · {nextMeta.slug}.tsx · Ln 1, Col 1
+              </span>
+            </span>
+            <span className="case-next-arrow" aria-hidden="true">↗</span>
+          </TransitionLink>
+          <p className="case-next-role">
+            {nextMeta.role}
+            <span aria-hidden="true"> · </span>
+            {nextMeta.services}
+            <span aria-hidden="true"> · </span>
+            {nextMeta.location}
+          </p>
+        </Reveal>
         <div className="case-next-rule" />
-        <TransitionLink to="/work" label="Work" className="case-all-work">
-          All work<sup>{allProjects.length}</sup>
-        </TransitionLink>
+        <div className="case-next-ctas">
+          <TransitionLink to="/work" label="Work" className="case-all-work">
+            All work<sup>{allProjects.length}</sup>
+          </TransitionLink>
+          <TransitionLink to="/contact" label="Contact" className="case-next-contact">
+            Start a project <span aria-hidden="true">↗</span>
+          </TransitionLink>
+        </div>
         <div className="case-next-meta">
-          <span>© 2026 Edition</span>
-          <span>Cairo, Egypt</span>
+          <span>© 2026 Mahmoud Khaled</span>
+          <span className="case-next-meta-mid">Web &amp; Mobile Developer — Cairo, Egypt</span>
           <span>
             <a href="https://github.com/makh128" target="_blank" rel="noopener noreferrer">
               GitHub
