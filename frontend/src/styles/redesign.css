@@ -3219,3 +3219,6 @@ html { background: #1c1d20; }
 .case-card{aspect-ratio:9/12}
 .case-card--1,.case-card--2{margin-top:0}
 }
+
+/* crisp media: high-res sources, never upscale-blur */
+.case-hero-frame img,.case-laptop-screen img,.case-laptop-screen video,.case-dark-block img,.case-fullbleed img,.case-card img{image-rendering:auto}
