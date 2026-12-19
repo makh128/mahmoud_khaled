@@ -120,17 +120,18 @@ export default function ProjectPage({ project }: { project: Project }) {
           <dl className="case-meta">
             <div>
               <dt>Role / Services</dt>
-              <dd>
-                {m.role}
-                <br />
-                {m.services}
-              </dd>
+              <dd>{m.services}</dd>
             </div>
             <div>
               <dt>Credits / Stack</dt>
               <dd>
                 {stack
-                  ? stack.details[0].replace(/\.$/, "")
+                  ? stack.details[0]
+                      .replace(/\.$/, "")
+                      .split(",")
+                      .slice(0, 3)
+                      .map((x) => x.trim())
+                      .join(", ")
                   : "Design & development"}
               </dd>
             </div>
@@ -139,11 +140,6 @@ export default function ProjectPage({ project }: { project: Project }) {
               <dd>{m.location}</dd>
             </div>
           </dl>
-        </Reveal>
-        <Reveal delay={220}>
-          <p className="case-lede">
-            {isExpertEx ? expertexInfo.lede : project.description}
-          </p>
         </Reveal>
       </header>
 
@@ -183,6 +179,9 @@ export default function ProjectPage({ project }: { project: Project }) {
         <Reveal>
           <div className="case-features">
             <h2>{isExpertEx ? "What it does" : "Highlights"}</h2>
+            <p className="case-desc">
+              {isExpertEx ? expertexInfo.lede : project.description}
+            </p>
             <ul>
               {(isExpertEx
                 ? expertexInfo.features
@@ -194,6 +193,12 @@ export default function ProjectPage({ project }: { project: Project }) {
                 </li>
               ))}
             </ul>
+            {stack && (
+              <p className="case-stack">
+                <span>Stack</span>
+                {stack.details[0].replace(/\.$/, "")}
+              </p>
+            )}
             {isExpertEx && (
               <p className="case-app-link">
                 The product lives at{" "}

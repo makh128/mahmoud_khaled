@@ -19,7 +19,7 @@ const links = [
 export default function Navbar() {
   const { route } = useNav();
   const isAbout = route.path === "/about";
-  const isWork = route.path === "/work";
+  const isWork = route.path === "/work" || route.path.startsWith("/work/");
   const isLight = isAbout || isWork;
   const isContact = route.path === "/contact";
   const [showButton, setShowButton] = useState(false);
