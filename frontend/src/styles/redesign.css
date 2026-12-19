@@ -3664,3 +3664,8 @@ body{color:var(--cw-cream)}
 .case-hero-frame::after,.case-dark-block::after,.case-fullbleed::after,.case-card::after,
 .case-laptop-screen::after,.work-card-panel::after,.about-photo::after{
   background:rgba(17,17,17,.92);color:rgba(255,247,236,.65)}
+
+/* home Recent Work: tighter spacing, no huge gap before first row */
+.home-work{padding-top:clamp(3.5rem,7vh,5rem);padding-bottom:clamp(6rem,14vh,9rem)}
+.recent-work-label{margin-bottom:.9rem}
+.home-work .work-row-head{padding:clamp(1.8rem,4vh,2.6rem) 8.1vw}
