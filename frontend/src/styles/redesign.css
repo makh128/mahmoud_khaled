@@ -3896,3 +3896,18 @@ body{color:var(--cw-cream)}
 .page-curtain.is-named .curtain-label{opacity:1;transform:translateY(0);transition:opacity .45s cubic-bezier(.76,0,.24,1) .05s,transform .55s cubic-bezier(.76,0,.24,1) .05s}
 .page-curtain.is-named .curtain-dot{opacity:1;transition:opacity .4s ease .2s}
 .page-curtain.is-named .curtain-term,.page-curtain.is-named .curtain-import,.page-curtain.is-named .curtain-git,.page-curtain.is-named .curtain-compile{opacity:.45;transform:translateY(-.6rem) scale(.98);transition:opacity .5s ease,transform .5s ease}
+
+/* recent work gap: much tighter (Mo) */
+.home-intro .intro-stripe{margin-top:clamp(3.5rem,8vh,5.5rem)}
+.home-work{padding-top:clamp(1.2rem,2.5vh,2rem)}
+.home-work .work-row-head{padding-top:clamp(1.1rem,2.5vh,1.6rem);padding-bottom:clamp(1.1rem,2.5vh,1.6rem)}
+@media(max-width:760px){.home-work{padding-top:1rem}.home-work .work-row-head{padding-top:1rem;padding-bottom:1rem}}
+
+/* cursor glow: soft orange light following the mouse */
+.cursor-glow{position:fixed;left:0;top:0;width:34rem;height:34rem;margin:-17rem 0 0 -17rem;
+  border-radius:50%;pointer-events:none;z-index:60;opacity:0;transition:opacity .6s ease;
+  background:radial-gradient(circle,rgba(232,93,31,.16) 0%,rgba(232,93,31,.07) 38%,transparent 68%);
+  mix-blend-mode:screen;will-change:transform}
+.cursor-glow.is-on{opacity:1}
+@media(pointer:coarse){.cursor-glow{display:none}}
+@media(prefers-reduced-motion:reduce){.cursor-glow{display:none}}
