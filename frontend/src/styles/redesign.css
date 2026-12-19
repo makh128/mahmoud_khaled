@@ -2446,7 +2446,7 @@ body.is-preloading .work-page .line-inner {
   position: fixed;
   top: 0;
   left: 0;
-  width: min(29.7rem, 34vw);
+  width: min(23.75rem, 30vw);
   aspect-ratio: 4 / 3;
   z-index: 90;
   pointer-events: none;
@@ -3075,7 +3075,7 @@ html { background: #1c1d20; }
   position: fixed;
   top: 0;
   left: 0;
-  width: min(29.7rem, 34vw);
+  width: min(23.75rem, 30vw);
   aspect-ratio: 1;
   overflow: hidden;
   z-index: 90;
@@ -3131,8 +3131,8 @@ html { background: #1c1d20; }
   position: absolute;
   inset: 0;
   margin: auto;
-  width: 6rem;
-  height: 6rem;
+  width: 5.625rem;
+  height: 5.625rem;
   border-radius: 50%;
   background: #455ce9;
   color: #fff;
