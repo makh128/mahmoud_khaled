@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- TODO(domain): replace YOUR-DOMAIN.example with the real domain. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://YOUR-DOMAIN.example/</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/work</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/work/expertex</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/work/esos</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/work/zimam</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/about</loc></url>
+  <url><loc>https://YOUR-DOMAIN.example/contact</loc></url>
+</urlset>

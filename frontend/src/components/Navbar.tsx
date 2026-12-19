@@ -1,79 +1,138 @@
 import { useEffect, useState } from "react";
+import { Magnetic } from "./ui.tsx";
+import { TransitionLink, useNav } from "../router.tsx";
 
-function useActiveSection() {
-  const [activeId, setActiveId] = useState<string>("home");
+// Menu items open pages, never scroll to home sections.
+const links = [
+  { label: "Home", to: "/" },
+  { label: "Work", to: "/work" },
+  { label: "About", to: "/about" },
+  { label: "Contact", to: "/contact" },
+] as const;
 
-  useEffect(() => {
-    const handler = () => {
-      const sections = Array.from(document.querySelectorAll("section"));
-      const top = window.scrollY;
-      for (const sec of sections) {
-        const offset = sec.offsetTop - 100;
-        const height = sec.offsetHeight;
-        if (top >= offset && top < offset + height) {
-          setActiveId(sec.id);
-          sec.classList.add("show-animate");
-        } else {
-          sec.classList.remove("show-animate");
-        }
-      }
-      const header = document.querySelector(".header");
-      if (header) header.classList.toggle("sticky", window.scrollY > 100);
-    };
-    window.addEventListener("scroll", handler);
-    handler();
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  return activeId;
-}
-
+/**
+ * Dennis-style navigation: a minimal top bar that lives in the hero and
+ * scrolls away with the page — no navbar bar ever appears on scroll.
+ * The only thing that shows up while scrolling is the round floating
+ * hamburger button (top right), which opens a slide-in menu panel.
+ */
 export default function Navbar() {
-  const activeId = useActiveSection();
-  const [open, setOpen] = useState<boolean>(false);
+  const { route } = useNav();
+  const isHome = route.path === "/";
+  const isAbout = route.path === "/about";
+  const isWork = route.path === "/work" || route.path.startsWith("/work/");
+  const isLight = isAbout || isWork;
+  const isContact = route.path === "/contact";
+  const [showButton, setShowButton] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    setOpen(false);
-  }, [activeId]);
+    // Home hero: old top nav items show, floating menu stays hidden
+    // until scrolled past the hero. Other pages: menu always available.
+    const onScroll = () =>
+      setShowButton(
+        !isHome || window.scrollY > window.innerHeight * 0.85,
+      );
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [isHome]);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
-    <header className="header">
-      <div className="logo">
-        <a href="#home">
-          <span className="year">Mahmoud</span> Khaled
-          <span className="animate" style={{ ["--i" as any]: 1 }}></span>
-        </a>
-      </div>
-      <div
-        className={`fa-solid ${open ? "fa-x" : "fa-bars"}`}
-        id="menu-icon"
-        onClick={() => setOpen((v: boolean) => !v)}
-      ></div>
-      <nav className={`nav-bar ${open ? "active" : ""}`}>
-        <a href="#home" className={activeId === "home" ? "active" : ""}>
-          Home
-        </a>
-        <a href="#about" className={activeId === "about" ? "active" : ""}>
-          About
-        </a>
-        <a
-          href="#education"
-          className={activeId === "education" ? "active" : ""}
+    <>
+      <header
+        className={`nav ${isHome ? "nav--home" : ""} ${isLight ? "nav--light" : ""}`}
+      >
+        <TransitionLink
+          to="/"
+          label="Home"
+          className="nav-logo"
+          aria-label="Mahmoud Khaled — home"
         >
-          Journey
-        </a>
-        <a href="#skills" className={activeId === "skills" ? "active" : ""}>
-          Skills
-        </a>
-        <a href="#projects" className={activeId === "projects" ? "active" : ""}>
-          Projects
-        </a>
-        <a href="#contact" className={activeId === "contact" ? "active" : ""}>
-          Contact
-        </a>
-        <span className="active-nav"></span>
-        <span className="animate" style={{ ["--i" as any]: 2 }}></span>
-      </nav>
-    </header>
+          © Code by Mahmoud
+        </TransitionLink>
+        <nav className="nav-links" aria-label="Primary">
+          {/* Top bar: Work / About / Contact pages only. */}
+          {links
+            .filter((link) => ["Work", "About", "Contact"].includes(link.label))
+            .map((link) => (
+            <Magnetic key={link.label}>
+              <TransitionLink
+                to={link.to}
+                label={link.label}
+                className={`nav-link ${
+                  (isAbout && link.label === "About") ||
+                  (isWork && link.label === "Work") ||
+                  (isContact && link.label === "Contact")
+                    ? "is-active"
+                    : ""
+                }`}
+                aria-current={
+                  (isAbout && link.label === "About") ||
+                  (isWork && link.label === "Work") ||
+                  (isContact && link.label === "Contact")
+                    ? "page"
+                    : undefined
+                }
+              >
+                {link.label}
+                <span className="nav-dot" aria-hidden="true" />
+              </TransitionLink>
+            </Magnetic>
+          ))}
+        </nav>
+      </header>
+
+      <button
+        className={`menu-button ${isLight ? "menu-button--about" : ""} ${showButton || open ? "is-visible" : ""} ${
+          open ? "is-open" : ""
+        }`}
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span />
+        <span />
+      </button>
+
+      <div
+        className={`menu-backdrop ${open ? "is-open" : ""}`}
+        onClick={() => setOpen(false)}
+        aria-hidden="true"
+      />
+      <aside
+        className={`menu-panel ${open ? "is-open" : ""}`}
+        aria-hidden={!open}
+      >
+        <p className="menu-label">Navigation</p>
+        <nav className="menu-links" aria-label="Menu">
+          {links.map((link) => (
+            <TransitionLink
+              key={link.label}
+              to={link.to}
+              label={link.label}
+              className="menu-link"
+              onNavigate={() => setOpen(false)}
+            >
+              <span className="menu-dot" aria-hidden="true" />
+              {link.label}
+            </TransitionLink>
+          ))}
+        </nav>
+        <p className="menu-foot">Mahmoud Khaled — Cairo, Egypt</p>
+      </aside>
+    </>
   );
 }
