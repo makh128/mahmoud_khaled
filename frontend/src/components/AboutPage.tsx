@@ -140,12 +140,13 @@ const services = [
 ];
 
 const stack = [
-  { key: "frontend", icon: "</>", note: "web UI", tone: "orange", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "MUI", "Radix UI"] },
-  { key: "mobile", icon: "▣", note: "iOS + Android", tone: "amber", items: ["Expo", "React Native"] },
-  { key: "backend", icon: "⚙", note: "APIs + realtime", tone: "cream", items: ["NestJS", "Node.js", "SignalR"] },
-  { key: "paymentsAndMonitoring", icon: "◈", note: "billing + errors", tone: "peach", items: ["Stripe", "Sentry"] },
-  { key: "toolingAndDelivery", icon: "⎇", note: "build → release", tone: "sand", items: ["Turborepo", "pnpm", "Playwright", "Docker", "Nginx", "CI/CD"] },
-  { key: "localization", icon: "Aa", note: "EN / عربي", tone: "gold", items: ["i18n", "Arabic RTL"] },
+  { key: "frontendAndFrameworks", icon: "</>", note: "web UI", tone: "orange", items: ["React 19", "Next.js (App Router)", "TypeScript", "JavaScript (ES2022+)", "HTML5", "CSS3", "Tailwind CSS", "MUI v7", "Radix UI", "Framer Motion"] },
+  { key: "mobileDevelopment", icon: "▣", note: "iOS + Android", tone: "amber", items: ["React Native", "Expo", "React Navigation", "Firebase Cloud Messaging (push)", "Secure Store", "Keychain", "i18next", "Arabic RTL", "English"] },
+  { key: "dataStateAndRealtime", icon: "⚙", note: "state + realtime", tone: "cream", items: ["TanStack React Query", "Redux Toolkit", "Zustand", "React Hook Form", "Zod", "Axios", "SignalR", "Azure SignalR", "JWT Auth", "RBAC", "Domain-Driven Design"] },
+  { key: "buildTestingAndTools", icon: "⎇", note: "build → test", tone: "sand", items: ["Vite", "pnpm", "Turborepo (monorepos)", "Vitest", "React Testing Library", "MSW", "Playwright", "Git", "GitHub", "Postman", "Swagger", "Figma", "ESLint", "Prettier", "Jira", "ClickUp"] },
+  { key: "visualization", icon: "◈", note: "charts + data", tone: "peach", items: ["Recharts", "ApexCharts", "MUI X Charts"] },
+  { key: "backendAndPayments", icon: "Aa", note: "APIs + billing", tone: "gold", items: ["NestJS", "Node.js", "Stripe", "Sentry"] },
+  { key: "devopsAndDeployment", icon: "☁", note: "ship it live", tone: "orange", items: ["Docker (multi-stage)", "Nginx", "GitHub Actions (CI/CD)", "Azure Front Door", "Azure CDN", "Azure Storage", "Vercel", "Render", "Domain & DNS", "SSL / HTTPS", "Server setup", "Production deployment"] },
 ];
 
 const stackToolCount = stack.reduce((sum, group) => sum + group.items.length, 0);
