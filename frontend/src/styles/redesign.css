@@ -2506,7 +2506,7 @@ body.is-preloading .work-page .line-inner {
   color: var(--work-muted);
 }
 
-/* Grid view — two columns of square panels, inset landscape visual. */
+/* Grid view — two columns of panels, inset landscape visual. */
 .work-grid-wrap {
   position: relative;
   margin-top: clamp(4.5rem, 13vh, 7.8rem);
@@ -2517,7 +2517,7 @@ body.is-preloading .work-page .line-inner {
   display: grid;
   grid-template-columns: 1fr 1fr;
   column-gap: clamp(2.5rem, 4.2vw, 5rem);
-  row-gap: clamp(6rem, 20vh, 12.2rem);
+  row-gap: clamp(4.5rem, 14vh, 8.5rem);
 }
 .work-card {
   animation: work-fade-up 0.9s var(--ease) var(--row-delay, 0ms) backwards;
@@ -2528,14 +2528,14 @@ body.is-preloading .work-page .line-inner {
   text-decoration: none;
 }
 .work-card-panel {
-  aspect-ratio: 1;
+  aspect-ratio: 4 / 3;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
 .work-card-inset {
-  width: 72%;
+  width: 68%;
   aspect-ratio: 16 / 10;
   transition: transform 0.7s var(--ease);
 }
