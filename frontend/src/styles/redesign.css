@@ -2187,3 +2187,50 @@ body.is-preloading .contact-page .line-inner {
   }
   .contact-submit { transition: none; }
 }
+
+/* ---------- about: section colour separators + Dennis sizes ---------- */
+/* Hero/intro off-white, services light-grey band, story white, dark
+   footer — clear colour separation between sections like Dennis. */
+.about-page {
+  padding-bottom: 0;
+}
+.about-title {
+  font-size: clamp(2.6rem, 6vw, 7.2rem);
+}
+.about-intro {
+  grid-template-columns: 8.1vw 16.5vw 4.8vw 54vw;
+}
+.about-services {
+  background: #e9eaeb;
+  padding-block: clamp(7rem, 16vh, 11rem);
+}
+.about-services-title {
+  font-size: clamp(2.2rem, 4.5vw, 5.3rem);
+}
+.about-service h3 {
+  font-size: clamp(1.7rem, 2vw, 2.375rem);
+}
+.about-service p {
+  font-size: 18px;
+  line-height: 1.55;
+}
+.about-story {
+  background: #ffffff;
+  margin-top: 0;
+  padding-block: clamp(8rem, 18vh, 13rem) clamp(9rem, 20vh, 14rem);
+  gap: clamp(3.5rem, 7.8vw, 9.375rem);
+}
+.about-story-title {
+  font-size: clamp(2.5rem, 3.75vw, 4.5rem);
+}
+.about-story-text p {
+  font-size: 21px;
+  line-height: 1.5;
+}
+.footer--about {
+  background: #ffffff;
+}
+@media (max-width: 900px) {
+  .about-services { padding-block: 5.5rem; }
+  .about-story { padding-block: 6rem 7rem; }
+}
