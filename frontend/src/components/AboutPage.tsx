@@ -139,6 +139,15 @@ const services = [
   },
 ];
 
+const stack = [
+  { key: "frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "MUI", "Radix UI"] },
+  { key: "mobile", items: ["Expo", "React Native"] },
+  { key: "backend", items: ["NestJS", "Node.js", "SignalR"] },
+  { key: "paymentsAndMonitoring", items: ["Stripe", "Sentry"] },
+  { key: "toolingAndDelivery", items: ["Turborepo", "pnpm", "Playwright", "Docker", "Nginx", "CI/CD"] },
+  { key: "localization", items: ["i18n", "Arabic RTL"] },
+];
+
 /**
  * Standalone About page rebuilt on Dennis Snellenberg's exact divisions:
  * white canvas, three nested zones (outer ~3vw, wide ~8.3vw, inner
@@ -184,7 +193,7 @@ export default function AboutPage() {
             <Reveal delay={150}>
             <p>
               I&apos;m Mahmoud Khaled, a web &amp; mobile developer based in
-              Cairo, Egypt. For the past 3.5 years I&apos;ve been helping
+              Cairo, Egypt. For the past 3 years I&apos;ve been helping
               founders and teams turn ideas into fast, reliable products.
             </p>
             </Reveal>
@@ -228,6 +237,39 @@ export default function AboutPage() {
         </div>
       </section>
 
+
+      {/* Stack — IDE editor window, grouped by area (from CV/projects). */}
+      <section className="about-stack" aria-labelledby="about-stack-h">
+        <Reveal>
+          <p className="about-stack-label">{"// stack"}</p>
+          <h2 id="about-stack-h" className="about-stack-title">Tools I ship with</h2>
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="stack-window">
+            <div className="stack-window-head" aria-hidden="true">
+              <span className="stack-dot stack-dot--on" /><span className="stack-dot" /><span className="stack-dot" />
+              <span className="stack-tab">stack.ts</span>
+            </div>
+            <div className="stack-code">
+              <p><span className="tok-kw">export const</span> <span className="tok-var">stack</span> = {"{"}</p>
+              {stack.map((group) => (
+                <div className="stack-group" key={group.key}>
+                  <p className="stack-key">{group.key}: [</p>
+                  <ul className="stack-chips">
+                    {group.items.map((item) => (
+                      <li key={item}><span className="tok-str">&quot;{item}&quot;</span>,</li>
+                    ))}
+                  </ul>
+                  <p className="stack-close">],</p>
+                </div>
+              ))}
+              <p>{"};"}</p>
+            </div>
+            <div className="stack-window-foot" aria-hidden="true">⎇ main · TypeScript · UTF-8</div>
+          </div>
+        </Reveal>
+      </section>
+
       {/* Division 4 — story block in the inner container: portrait photo
           left, badge + heading + paragraph right, white space below. */}
       <section className="about-story" aria-labelledby="about-story-h">
@@ -239,7 +281,7 @@ export default function AboutPage() {
         <div className="about-story-text">
           <Reveal>
           <span className="about-badge">
-            <strong>3.5</strong>
+            <strong>3</strong>
             <small>years building</small>
           </span>
           </Reveal>

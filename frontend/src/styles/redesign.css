@@ -3747,3 +3747,24 @@ body{color:var(--cw-cream)}
   opacity:0;transform:translateY(-2.5rem);
   transition:opacity .4s cubic-bezier(.76,0,.24,1) .3s,transform .75s cubic-bezier(.76,0,.24,1)}
 @media (prefers-reduced-motion:reduce){.page-curtain{display:none}}
+
+/* About stack — IDE editor window (black + orange) */
+.about-stack{background:#000;padding:clamp(4rem,9vh,7rem) clamp(1.5rem,8.3vw,10rem)}
+.about-stack-label{font-family:ui-monospace,Menlo,Consolas,monospace;color:#e85d1f;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin:0 0 .8rem}
+.about-stack-title{color:#fff7ec;font-size:clamp(2rem,4.5vw,4rem);font-weight:500;letter-spacing:-.02em;margin:0 0 2.5rem}
+.stack-window{background:#0a0a0a;border:1px solid rgba(255,255,255,.14);border-radius:1rem;overflow:hidden;max-width:62rem}
+.stack-window-head{display:flex;align-items:center;gap:.45rem;background:#111;padding:.8rem 1.1rem;border-bottom:1px solid rgba(255,255,255,.14)}
+.stack-dot{width:.72rem;height:.72rem;border-radius:50%;background:#2a2a2a}
+.stack-dot--on{background:#e85d1f}
+.stack-tab{font-family:ui-monospace,Menlo,Consolas,monospace;color:#fff7ec;font-size:.85rem;margin-left:.8rem;background:#000;border:1px solid rgba(255,255,255,.14);border-bottom:2px solid #e85d1f;border-radius:.45rem .45rem 0 0;padding:.3rem .8rem}
+.stack-code{font-family:ui-monospace,Menlo,Consolas,monospace;color:rgba(255,247,236,.85);font-size:clamp(.85rem,1.4vw,1rem);line-height:1.7;padding:1.6rem clamp(1.1rem,3vw,2.2rem)}
+.stack-code p{margin:0}
+.tok-kw{color:#e85d1f}.tok-var{color:#ff9a5c}.tok-str{color:#fff7ec}
+.stack-group{margin:.9rem 0 .9rem 1.4rem}
+.stack-key{color:#ff9a5c}
+.stack-chips{list-style:none;display:flex;flex-wrap:wrap;gap:.5rem;margin:.45rem 0 .45rem 1.4rem;padding:0}
+.stack-chips li{border:1px solid rgba(232,93,31,.45);background:rgba(232,93,31,.08);border-radius:999px;padding:.18rem .75rem;transition:transform .25s ease,background .25s ease}
+.stack-chips li:hover{transform:translateY(-2px);background:rgba(232,93,31,.2)}
+.stack-close{color:rgba(255,247,236,.6)}
+.stack-window-foot{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;color:rgba(255,247,236,.55);background:#111;border-top:1px solid rgba(255,255,255,.14);padding:.55rem 1.1rem}
+@media (max-width:640px){.stack-group{margin-left:.6rem}.stack-chips{margin-left:.6rem}}
