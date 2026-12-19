@@ -10,6 +10,8 @@ export interface ProjectMeta {
   location: string;
   /** Calm panel colour for the white /work page. */
   panel: string;
+  /** Real cover image (own assets) when available. */
+  image?: string;
 }
 
 export const projectMeta: Record<string, ProjectMeta> = {
@@ -32,6 +34,8 @@ export const projectMeta: Record<string, ProjectMeta> = {
     services: "Web Development",
     location: "Cairo, Egypt",
     panel: "#dfe3ea",
+    image:
+      "https://assets.expertex.ai/web-assets/landing/expertexagent/slider/01-product-grid-skincare.2d33fe8a.webp",
   },
   Campanya: {
     slug: "campanya",
@@ -112,6 +116,13 @@ export function ProjectVisual({
   large?: boolean;
 }) {
   const m = projectMeta[project.name];
+  if (m.image) {
+    return (
+      <div className={`project-visual has-image ${large ? "is-large" : ""}`}>
+        <img src={m.image} alt={`${m.short} — AI-generated product photography`} loading="lazy" />
+      </div>
+    );
+  }
   return (
     <div
       className={`project-visual ${large ? "is-large" : ""}`}

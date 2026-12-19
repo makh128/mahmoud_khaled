@@ -23,9 +23,15 @@ function WorkVisual({ project }: { project: Project }) {
   const m = projectMeta[project.name];
   return (
     <div className="work-visual" style={{ background: m.panel }} aria-hidden="true">
-      <span className="work-visual-initial">{m.short.charAt(0)}</span>
-      <span className="work-visual-name">{m.short}</span>
-      <span className="work-visual-note">Screenshot coming soon</span>
+      {m.image ? (
+        <img src={m.image} alt="" loading="lazy" />
+      ) : (
+        <>
+          <span className="work-visual-initial">{m.short.charAt(0)}</span>
+          <span className="work-visual-name">{m.short}</span>
+          <span className="work-visual-note">Screenshot coming soon</span>
+        </>
+      )}
     </div>
   );
 }

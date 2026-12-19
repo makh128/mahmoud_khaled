@@ -40,9 +40,15 @@ export const HoverPreview = forwardRef<
               style={{ background: m.panel }}
             >
               <div className="preview-inset">
-                <span className="preview-initial">{m.short.charAt(0)}</span>
-                <span className="preview-name">{m.short}</span>
-                <span className="preview-note">Screenshot coming soon</span>
+                {m.image ? (
+                  <img src={m.image} alt="" loading="lazy" />
+                ) : (
+                  <>
+                    <span className="preview-initial">{m.short.charAt(0)}</span>
+                    <span className="preview-name">{m.short}</span>
+                    <span className="preview-note">Screenshot coming soon</span>
+                  </>
+                )}
               </div>
             </div>
           );
