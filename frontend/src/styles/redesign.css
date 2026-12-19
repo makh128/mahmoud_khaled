@@ -1421,43 +1421,117 @@ body.is-preloading .nav * {
   animation-play-state: paused !important;
 }
 
-/* ---------- about page ---------- */
+/* ---------- about page: Dennis Snellenberg divisions ----------
+   White canvas, near-black type, 1px light-grey rules, no cards/shadows.
+   Blue (#455ce9) appears only in the two large circles.
+   Three nested zones: outer ~3vw (nav / footer meta), wide inset ~8.3vw,
+   inner inset ~16.4vw (content ~67vw). Sections alternate wide/inner. */
+
+.nav--light {
+  color: #1c1d20;
+  padding: 1.9rem 3vw;
+}
+.nav--light .nav-dot {
+  background: #1c1d20;
+}
+.nav--light .nav-link.is-active .nav-dot {
+  transform: translateX(-50%) scale(1);
+}
+.menu-button--about {
+  background: #1c1d20;
+  border-color: transparent;
+}
+.menu-button--about span {
+  background: #fff;
+}
+.menu-button--about:hover {
+  background: #455ce9;
+}
 
 .about-page {
-  padding-top: clamp(7rem, 16vh, 11rem);
+  --about-bg: #f7f7f5;
+  --about-ink: #1c1d20;
+  --about-muted: #767676;
+  --about-line: #d8d8d4;
+  --about-blue: #455ce9;
+  --zone-wide: 8.3vw;
+  --zone-inner: 16.4vw;
+  background: var(--about-bg);
+  color: var(--about-ink);
+  font-size: 18px;
+  line-height: 1.5;
+  padding-bottom: clamp(9rem, 22vh, 15rem);
 }
+.about-inner {
+  padding-inline: var(--zone-inner);
+}
+.about-muted {
+  color: var(--about-muted);
+}
+
+/* Division 2 — hero. Mostly whitespace in the first view: the heading
+   starts ~19vh below the nav, left-aligned in the inner container. */
 .about-hero {
-  padding: 0 var(--pad);
+  padding-top: calc(4.5rem + 19vh);
 }
 .about-title {
-  font-size: clamp(3rem, 8.5vw, 8rem);
+  font-size: clamp(2.6rem, 6vw, 6.2rem);
   font-weight: 450;
   letter-spacing: -0.03em;
-  line-height: 1.02;
-  max-width: 12em;
+  line-height: 1.08;
 }
-.about-title em {
-  font-family: var(--serif);
-  font-style: italic;
-  font-weight: 400;
-  color: var(--gold);
+.about-rule {
+  position: relative;
+  border-top: 1px solid var(--about-line);
+  margin-top: 90px;
 }
-.about-lede {
-  margin-top: clamp(2rem, 5vh, 3.5rem);
-  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
-  line-height: 1.45;
-  color: var(--muted);
-  max-width: 38rem;
+.about-blue-circle {
+  position: absolute;
+  top: 0;
+  left: 75%;
+  transform: translate(-50%, -50%);
+  width: 11vw;
+  min-width: 7.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--about-blue);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
-.about-photo-wrap {
-  padding: clamp(4rem, 10vh, 7rem) var(--pad) 0;
+.about-globe {
+  width: 42%;
+  height: 42%;
+}
+/* Intro split: arrow at the wide left edge, narrow text column at the
+   inner left (~17vw), photo from ~37.5vw to the wide right edge. */
+.about-intro {
+  display: grid;
+  grid-template-columns: 8.1vw 17vw 4.1vw 1fr;
+  align-items: start;
+  padding-inline: var(--zone-wide);
+  margin-top: clamp(4rem, 9vh, 6.5rem);
+}
+.about-arrow {
+  width: 1.4rem;
+  color: var(--about-ink);
+}
+.about-arrow svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.about-intro-text {
+  grid-column: 2;
+}
+.about-intro-text p + p {
+  margin-top: 1.6rem;
 }
 .about-photo {
   position: relative;
   overflow: hidden;
-  border-radius: 1.4rem;
-  border: 1px solid var(--line);
-  background: var(--bg-2);
+  background: #e9e9e6;
 }
 .about-photo img {
   width: 100%;
@@ -1466,39 +1540,308 @@ body.is-preloading .nav * {
   transform: scale(1.18);
   will-change: transform;
 }
-.about-photo--wide {
-  aspect-ratio: 16 / 9;
+.about-photo--hero {
+  grid-column: 4;
+  height: max(112vh, 46rem);
 }
-.about-intro {
-  padding-bottom: 0;
+
+/* Division 3 — services, wide container. */
+.about-services {
+  padding-inline: var(--zone-wide);
+  margin-top: clamp(9rem, 24vh, 15.5rem);
 }
-.about-photos {
+.about-services-title {
+  font-size: clamp(2.2rem, 4.5vw, 4.6rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+}
+.about-services-rule {
+  border-top: 1px solid var(--about-line);
+  margin-top: 60px;
+}
+.about-services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(2.5rem, 6.5vw, 6.25rem);
+  margin-top: 3.2rem;
+}
+.about-service-n {
+  display: block;
+  color: var(--about-muted);
+  font-size: 0.95rem;
+  margin-bottom: clamp(2.5rem, 7vh, 4.5rem);
+}
+.about-service h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: clamp(1.7rem, 2.6vw, 2.375rem);
+  font-weight: 450;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  margin-bottom: 1.4rem;
+}
+.about-ovals {
+  width: 2.4rem;
+  flex-shrink: 0;
+}
+.about-service p {
+  color: var(--about-muted);
+}
+
+/* Division 4 — story, inner container, two equal columns. The text is
+   shorter than the photo; the white space below it is intentional. */
+.about-story {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: clamp(3.5rem, 10vw, 9.375rem);
   align-items: start;
+  padding-inline: var(--zone-inner);
+  margin-top: clamp(9rem, 26vh, 16rem);
 }
-.about-photo-cell .about-photo {
-  aspect-ratio: 4 / 5;
+.about-photo--story {
+  aspect-ratio: 3 / 4;
 }
-.about-photo-cell--b {
-  margin-top: clamp(4rem, 14vh, 10rem);
+.about-badge {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 6.25rem;
+  height: 6.25rem;
+  border: 1px solid var(--about-ink);
+  border-radius: 50%;
+  text-align: center;
+  line-height: 1.15;
 }
-.about-caption {
-  margin-top: 1rem;
-  color: var(--muted);
-  font-size: 0.9rem;
-  letter-spacing: 0.04em;
+.about-badge strong {
+  font-size: 1.7rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
 }
+.about-badge small {
+  font-size: 0.68rem;
+  color: var(--about-muted);
+  max-width: 4.2rem;
+}
+.about-story-title {
+  font-size: clamp(2.5rem, 4.6vw, 4.5rem);
+  font-weight: 450;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  margin-top: clamp(2.5rem, 7vh, 4.5rem);
+}
+.about-story-text p {
+  font-size: 21px;
+  line-height: 1.55;
+  margin-top: 2rem;
+}
+
+/* Division 5 — dark footer with a shallow convex arc out of the white
+   page, inner-container headline, blue circle CTA on the rule, pill
+   contact buttons, meta row at the outer padding. */
+.footer--about {
+  background: #f7f7f5;
+  border-top: none;
+  padding: 0;
+  overflow: visible;
+}
+.footer-about-arc {
+  background: #1c1d20;
+  color: #f4f1ea;
+  border-radius: 50% 50% 0 0 / 90px 90px 0 0;
+  padding-top: clamp(7rem, 16vh, 10rem);
+}
+.footer-about-inner {
+  padding-inline: 16.4vw;
+}
+.footer-about-head {
+  position: relative;
+}
+.footer-about-title {
+  font-size: clamp(3rem, 7.3vw, 6.6rem);
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+.footer-about-avatar {
+  display: inline-block;
+  width: clamp(3.8rem, 7vw, 6.25rem);
+  height: clamp(3.8rem, 7vw, 6.25rem);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top;
+  vertical-align: middle;
+  margin-right: 0.28em;
+  transform: translateY(-0.06em);
+}
+.footer-about-arrow {
+  position: absolute;
+  top: 0.4rem;
+  right: 0;
+  width: clamp(2rem, 3.4vw, 3rem);
+  height: auto;
+}
+.footer-about-rule {
+  position: relative;
+  border-top: 1px solid rgba(244, 241, 234, 0.25);
+  margin-top: clamp(4.5rem, 11vh, 6.5rem);
+}
+.footer-about-cta-wrap {
+  position: absolute;
+  top: 0;
+  left: 72%;
+  transform: translate(-50%, -50%);
+}
+.footer-about-cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(8.5rem, 12.5vw, 11.25rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #455ce9;
+  color: #fff;
+  font-size: 1rem;
+  text-align: center;
+  transition: background 0.4s var(--ease);
+}
+.footer-about-cta:hover {
+  background: #3348c4;
+}
+.footer-about-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: clamp(6rem, 14vh, 8.5rem);
+  padding-bottom: clamp(8rem, 20vh, 13rem);
+}
+.footer-about-pill {
+  border: 1px solid rgba(244, 241, 234, 0.4);
+  border-radius: 999px;
+  padding: 1rem 1.9rem;
+  font-size: 1rem;
+  transition: background 0.4s var(--ease), color 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+.footer-about-pill:hover {
+  background: #f4f1ea;
+  color: #1c1d20;
+  border-color: #f4f1ea;
+}
+.footer-about-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 0 3vw 2.4rem;
+  font-size: 0.95rem;
+}
+.footer-about-meta-left {
+  display: flex;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  flex-wrap: wrap;
+}
+.footer-about-meta-label {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #999d9e;
+  margin-bottom: 0.45rem;
+}
+.footer-about-socials {
+  display: flex;
+  gap: 1.8rem;
+}
+.footer-about-socials a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* Mobile: same order and divisions, stacked. */
 @media (max-width: 900px) {
-  .about-photo--wide {
-    aspect-ratio: 4 / 3;
+  .nav--light {
+    padding: 1.4rem 6vw;
   }
-  .about-photos {
+  .about-page {
+    --zone-wide: 6vw;
+    --zone-inner: 6vw;
+    padding-bottom: 7rem;
+  }
+  .about-hero {
+    padding-top: calc(4rem + 13vh);
+  }
+  .about-title {
+    font-size: clamp(2.5rem, 11vw, 3.6rem);
+  }
+  .about-rule {
+    margin-top: 64px;
+  }
+  .about-blue-circle {
+    width: 30vw;
+    min-width: 7rem;
+    left: 72%;
+  }
+  .about-intro {
     grid-template-columns: 1fr;
+    gap: 2.2rem;
+    margin-top: 5.5rem;
   }
-  .about-photo-cell--b {
-    margin-top: 0;
+  .about-intro-text,
+  .about-photo--hero {
+    grid-column: 1;
+  }
+  .about-photo--hero {
+    height: 72vh;
+  }
+  .about-services {
+    margin-top: 8rem;
+  }
+  .about-services-title {
+    font-size: clamp(2rem, 9vw, 2.8rem);
+  }
+  .about-services-grid {
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+  }
+  .about-service-n {
+    margin-bottom: 1.6rem;
+  }
+  .about-story {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    margin-top: 8rem;
+  }
+  .footer-about-arc {
+    border-radius: 50% 50% 0 0 / 44px 44px 0 0;
+    padding-top: 6rem;
+  }
+  .footer-about-inner {
+    padding-inline: 6vw;
+  }
+  .footer-about-title {
+    font-size: clamp(2.7rem, 12.5vw, 4rem);
+  }
+  .footer-about-avatar {
+    width: 3.9rem;
+    height: 3.9rem;
+  }
+  .footer-about-arrow {
+    width: 1.8rem;
+  }
+  .footer-about-cta {
+    width: 8.5rem;
+  }
+  .footer-about-pills {
+    padding-bottom: 7rem;
+  }
+  .footer-about-meta {
+    padding-inline: 6vw;
+    align-items: flex-start;
   }
 }
 @media (prefers-reduced-motion: reduce) {

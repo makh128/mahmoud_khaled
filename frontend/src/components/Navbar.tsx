@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Magnetic } from "./ui.tsx";
-import { TransitionLink } from "../router.tsx";
+import { TransitionLink, useNav } from "../router.tsx";
 
 const links = [
   { label: "Home", to: "/", hash: undefined },
@@ -17,6 +17,8 @@ const links = [
  * hamburger button (top right), which opens a slide-in menu panel.
  */
 export default function Navbar() {
+  const { route } = useNav();
+  const isAbout = route.path === "/about";
   const [showButton, setShowButton] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -42,7 +44,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="nav">
+      <header className={`nav ${isAbout ? "nav--light" : ""}`}>
         <TransitionLink
           to="/"
           label="Home"
@@ -62,7 +64,12 @@ export default function Navbar() {
                 to={link.to}
                 label={link.label}
                 hash={link.hash}
-                className="nav-link"
+                className={`nav-link ${
+                  isAbout && link.label === "About" ? "is-active" : ""
+                }`}
+                aria-current={
+                  isAbout && link.label === "About" ? "page" : undefined
+                }
               >
                 {link.label}
                 <span className="nav-dot" aria-hidden="true" />
@@ -73,7 +80,7 @@ export default function Navbar() {
       </header>
 
       <button
-        className={`menu-button ${showButton || open ? "is-visible" : ""} ${
+        className={`menu-button ${isAbout ? "menu-button--about" : ""} ${showButton || open ? "is-visible" : ""} ${
           open ? "is-open" : ""
         }`}
         aria-label={open ? "Close menu" : "Open menu"}

@@ -1,10 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { Counter, LineReveal, Reveal } from "./ui.tsx";
-import Services from "./Services.tsx";
-import Education from "./Education.tsx";
-import Skills from "./Skills.tsx";
-
-const greetings = ["Hello", "Bonjour", "Ciao", "أهلاً", "Hola"];
+import { useEffect, useRef } from "react";
+import { LineReveal, Reveal } from "./ui.tsx";
 
 /** Editorial photo with a gentle scroll parallax inside its frame. */
 function ParallaxPhoto({
@@ -53,124 +48,171 @@ function ParallaxPhoto({
   );
 }
 
+/** White globe line-icon centred in the blue circle on the hero rule. */
+function GlobeIcon() {
+  return (
+    <svg
+      className="about-globe"
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+    >
+      <circle cx="32" cy="32" r="26" />
+      <ellipse cx="32" cy="32" rx="12" ry="26" />
+      <path d="M6 32h52M10.5 18h43M10.5 46h43" />
+    </svg>
+  );
+}
+
+/** Two overlapping ovals, before the third service title. */
+function OvalsIcon() {
+  return (
+    <svg
+      className="about-ovals"
+      viewBox="0 0 44 28"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.6"
+      aria-hidden="true"
+    >
+      <ellipse cx="15" cy="14" rx="13" ry="10" />
+      <ellipse cx="29" cy="14" rx="13" ry="10" />
+    </svg>
+  );
+}
+
+const services = [
+  {
+    n: "01",
+    title: "Web Development",
+    text: "Next.js and React dashboards, SaaS platforms and marketing sites — design systems, auth, real-time data and Arabic RTL, built to ship and scale.",
+  },
+  {
+    n: "02",
+    title: "Mobile Development",
+    text: "One Expo / React Native codebase for iOS and Android: role-based flows, push notifications, secure storage, maps and full localization.",
+  },
+  {
+    n: "03",
+    title: "The full package",
+    text: "The whole delivery in one pair of hands — NestJS APIs, Stripe payments, auth, Docker and deployment, from the first screen to a live release.",
+  },
+];
+
 /**
- * Standalone About page, Dennis-style: giant heading, a large natural
- * photo, intro, services, journey, skills, more photos — then the shared
- * dark "Let's work together" footer from the shell.
+ * Standalone About page rebuilt on Dennis Snellenberg's exact divisions:
+ * white canvas, three nested zones (outer ~3vw, wide ~8.3vw, inner
+ * ~16.4vw), 1px rules, blue only in the two large circles, three photos
+ * total (hero, story, footer avatar). Nav (division 1) and the dark
+ * footer (division 5) live in the shell components, switched to their
+ * light/Dennis variants on this route.
  */
 export default function AboutPage() {
-  const [greeting, setGreeting] = useState(0);
-
-  useEffect(() => {
-    const id = window.setInterval(
-      () => setGreeting((g) => (g + 1) % greetings.length),
-      2200
-    );
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <div className="about-page">
+      {/* Division 2 — hero: heading in the inner container, rule with the
+          blue globe circle, then arrow / narrow intro / tall photo. */}
       <header className="about-hero">
-        <Reveal>
-          <p className="section-label">About</p>
-        </Reveal>
-        <h1 className="about-title">
-          <LineReveal
-            lines={[
-              <>Building web &amp;</>,
-              <>
-                mobile products <em>that ship.</em>
-              </>,
-            ]}
-          />
-        </h1>
-        <Reveal delay={150}>
-          <p className="about-lede">
-            I&apos;m Mahmoud Khaled, a web &amp; mobile developer based in
-            Cairo, Egypt. I help founders and teams turn ideas into fast,
-            reliable products — from the first screen to a deployed release.
-          </p>
-        </Reveal>
-      </header>
+        <div className="about-inner">
+          <h1 className="about-title">
+            <LineReveal
+              lines={[
+                <>Building web &amp; mobile</>,
+                <>products that ship.</>,
+              ]}
+            />
+          </h1>
+          <div className="about-rule" aria-hidden="true">
+            <span className="about-blue-circle">
+              <GlobeIcon />
+            </span>
+          </div>
+        </div>
 
-      <div className="about-photo-wrap">
-        <ParallaxPhoto
-          src="/images/about-1.svg"
-          alt="Mahmoud Khaled walking on a modern city street"
-          className="about-photo--wide"
-        />
-      </div>
-
-      <section className="section about-intro">
-        <div className="intro-grid">
-          <Reveal>
-            <p className="intro-big">
-              No shortcuts, always on the cutting edge —{" "}
-              <em>design, code and interaction</em> in one pair of hands.
+        <div className="about-intro">
+          <span className="about-arrow" aria-hidden="true">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+            >
+              <path d="M3 12h17M14 5l7 7-7 7" />
+            </svg>
+          </span>
+          <Reveal className="about-intro-text">
+            <p>
+              I&apos;m Mahmoud Khaled, a web &amp; mobile developer based in
+              Cairo, Egypt. For the past 3.5 years I&apos;ve been helping
+              founders and teams turn ideas into fast, reliable products.
+            </p>
+            <p className="about-muted">
+              React, Next.js and Expo on the front, NestJS, Stripe and auth
+              behind it — dashboards, SaaS platforms and mobile apps that
+              make it to a real release, not just a demo.
             </p>
           </Reveal>
-          <Reveal delay={120}>
-            <div className="intro-side">
-              <p className="hero-greeting" aria-live="polite">
-                <span key={greeting} className="greeting-word">
-                  {greetings[greeting]}
-                </span>
-                <span className="greeting-comma">,</span> I build production
-                React, Next.js and Expo applications: dashboards, SaaS
-                platforms and mobile apps that ship.
-              </p>
-              <p>
-                3.5 years of hands-on experience building scalable,
-                production-grade applications with React, Next.js, React
-                Native (Expo) and TypeScript — AI tooling, brand monitoring,
-                ad management, medical booking and admin dashboards.
-              </p>
-              <p>
-                Comfortable across the full delivery: NestJS APIs, Stripe
-                payments, auth, real-time features, Arabic RTL, push
-                notifications, Docker and deployment.
-              </p>
-              <div className="intro-stats">
-                <div>
-                  <strong>
-                    <Counter value={3.5} decimals={1} />
-                  </strong>
-                  <span>years of experience</span>
-                </div>
-                <div>
-                  <strong>
-                    <Counter value={19} suffix="+" />
-                  </strong>
-                  <span>feature modules shipped on ExpertEx</span>
-                </div>
-              </div>
-            </div>
-          </Reveal>
+          <ParallaxPhoto
+            src="/images/about-1.svg"
+            alt="Mahmoud Khaled walking on a modern city street"
+            className="about-photo--hero"
+          />
+        </div>
+      </header>
+
+      {/* Division 3 — services in the wide container. */}
+      <section className="about-services" aria-labelledby="about-services-h">
+        <Reveal>
+          <h2 id="about-services-h" className="about-services-title">
+            I can help you with...
+          </h2>
+        </Reveal>
+        <div className="about-services-rule" aria-hidden="true" />
+        <div className="about-services-grid">
+          {services.map((s, i) => (
+            <Reveal key={s.n} delay={i * 110}>
+              <article className="about-service">
+                <span className="about-service-n">{s.n}</span>
+                <h3>
+                  {s.n === "03" && <OvalsIcon />}
+                  {s.title}
+                </h3>
+                <p>{s.text}</p>
+              </article>
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      <Services />
-
-      <section className="section about-photos" aria-label="Photos">
-        <Reveal className="about-photo-cell about-photo-cell--a">
-          <ParallaxPhoto
-            src="/images/about-2.svg"
-            alt="Mahmoud Khaled working on a laptop at an outdoor café"
-          />
-          <p className="about-caption">Web &amp; mobile, from Cairo</p>
-        </Reveal>
-        <Reveal delay={140} className="about-photo-cell about-photo-cell--b">
-          <ParallaxPhoto
-            src="/images/about-3.svg"
-            alt="Mahmoud Khaled standing by a modern building"
-          />
-          <p className="about-caption">Freelance web &amp; mobile developer</p>
+      {/* Division 4 — story block in the inner container: portrait photo
+          left, badge + heading + paragraph right, white space below. */}
+      <section className="about-story" aria-labelledby="about-story-h">
+        <ParallaxPhoto
+          src="/images/about-2.svg"
+          alt="Mahmoud Khaled working on a laptop at an outdoor café"
+          className="about-photo--story"
+        />
+        <Reveal className="about-story-text">
+          <span className="about-badge">
+            <strong>3.5</strong>
+            <small>years building</small>
+          </span>
+          <h2 id="about-story-h" className="about-story-title">
+            From Cairo to
+            <br />
+            the world
+          </h2>
+          <p>
+            I build production web and mobile products from Cairo, Egypt —
+            Next.js and React on the web, Expo and React Native on mobile,
+            with NestJS APIs, Stripe payments and auth tying it together.
+            Design, code and interaction in one pair of hands, with no
+            shortcuts on the way to launch.
+          </p>
         </Reveal>
       </section>
-
-      <Education />
-      <Skills />
     </div>
   );
 }
