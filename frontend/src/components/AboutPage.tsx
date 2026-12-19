@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { LineReveal, Reveal } from "./ui.tsx";
 
 /** Editorial photo with a gentle scroll parallax inside its frame. */
@@ -13,11 +13,24 @@ function ParallaxPhoto({
 }) {
   const frameRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  // Progressive enhancement: photos are visible by default. The clip
+  // reveal is only armed from JS, and the clip lives on the <img>, never
+  // on the observed <figure> — a fully clipped observed element reports
+  // zero intersection in Chrome, so the reveal would never fire.
+  const [armed, setArmed] = useState(false);
   const [visible, setVisible] = useState(false);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const frame = frameRef.current;
     if (!frame) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setVisible(true);
+      return;
+    }
+    setArmed(true);
     const io = new IntersectionObserver(
       (entries) => {
         if (entries[0].isIntersecting) {
@@ -25,10 +38,18 @@ function ParallaxPhoto({
           io.disconnect();
         }
       },
-      { threshold: 0.12 }
+      { threshold: 0.05, rootMargin: "0px 0px 12% 0px" }
     );
     io.observe(frame);
-    return () => io.disconnect();
+    // Fallback: never leave an on-screen photo hidden if IO doesn't fire.
+    const fallback = window.setTimeout(() => {
+      const rect = frame.getBoundingClientRect();
+      if (rect.top < window.innerHeight && rect.bottom > 0) setVisible(true);
+    }, 1600);
+    return () => {
+      io.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   useEffect(() => {
@@ -59,7 +80,7 @@ function ParallaxPhoto({
   }, []);
 
   return (
-    <figure ref={frameRef} className={`about-photo ${visible ? "is-visible" : ""} ${className}`}>
+    <figure ref={frameRef} className={`about-photo ${armed ? "is-armed" : ""} ${visible ? "is-visible" : ""} ${className}`}>
       <img ref={imgRef} src={src} alt={alt} loading="lazy" />
     </figure>
   );

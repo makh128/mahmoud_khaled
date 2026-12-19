@@ -1483,7 +1483,9 @@ body.is-preloading .nav * {
 .about-rule {
   position: relative;
   border-top: 1px solid var(--about-line);
-  margin-top: clamp(3.5rem, 7vh, 4.5rem);
+  /* Extra breathing room so the blue circle (half above the rule)
+     sits clear of the heading's second line. */
+  margin-top: clamp(7.5rem, 15vh, 10rem);
 }
 .about-blue-circle {
   position: absolute;
@@ -1779,7 +1781,7 @@ body.is-preloading .nav * {
     font-size: clamp(2.5rem, 11vw, 3.6rem);
   }
   .about-rule {
-    margin-top: 64px;
+    margin-top: 7.5rem;
   }
   .about-blue-circle {
     width: 30vw;
@@ -1885,12 +1887,16 @@ body.is-preloading .footer--about * {
   from { opacity: 0; transform: translateX(-14px); }
   to { opacity: 1; transform: none; }
 }
-/* Photos reveal with a clip sweep; parallax continues inside. */
-.about-photo {
+/* Photos reveal with a clip sweep; parallax continues inside.
+   Visible by default: the clip is armed only from JS (.is-armed) and
+   lives on the <img>, not the observed <figure> — clipping the observed
+   element itself makes IntersectionObserver report zero intersection,
+   so the reveal never fired and the photos stayed hidden. */
+.about-photo.is-armed img {
   clip-path: inset(0 0 100% 0);
   transition: clip-path 1.15s var(--ease);
 }
-.about-photo.is-visible {
+.about-photo.is-armed.is-visible img {
   clip-path: inset(0 0 0 0);
 }
 /* Services rule draws in when scrolled to. */
@@ -1950,6 +1956,6 @@ body.is-preloading .footer--about * {
   .about-rule, .about-blue-circle, .about-globe, .about-arrow {
     animation: none;
   }
-  .about-photo { clip-path: none; transition: none; }
+  .about-photo img { clip-path: none !important; transition: none; }
   .about-rule-reveal .about-services-rule { transform: none; transition: none; }
 }
