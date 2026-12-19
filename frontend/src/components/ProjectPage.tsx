@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Project } from "./ProjectsHelper.ts";
 import {
   allProjects,
@@ -13,20 +13,20 @@ import { LineReveal, Magnetic, Reveal } from "./ui.tsx";
  * Case-study page, Dennis /work/twice structure: giant title, meta row,
  * hero media with blue Live-site circle, pale sage media sections with
  * laptop mockups, full-bleed dark media, mobile cards, Next-case footer.
- * ExpertEx shows real screenshots of expertex.ai itself; other projects keep
+ * ExpertEx shows a scrolling video of expertex.ai plus real app.expertex.ai screenshots; other projects keep
  * labeled placeholders until screenshots are provided.
  */
 
 const expertexMedia = {
   hero: "/images/expertex-hero.svg",
   laptop: "/images/expertex-ugc.svg",
-  dark: "/images/expertex-features.svg",
+  dark: "/images/expertex-app-studio.svg",
   fullBleed: "/images/expertex-templates.svg",
-  laptop2: "/images/expertex-pricing.svg",
+  laptop2: "/images/expertex-app-agent.svg",
   cards: [
-    "/images/expertex-card-1.svg",
-    "/images/expertex-card-2.svg",
-    "/images/expertex-card-3.svg",
+    "/images/expertex-app-card-1.svg",
+    "/images/expertex-app-card-2.svg",
+    "/images/expertex-app-card-3.svg",
   ],
 };
 
@@ -42,6 +42,46 @@ const expertexInfo = {
     "Team collaboration with brand consistency",
   ],
 };
+
+/**
+ * Scrolling video of expertex.ai itself, Dennis-style inside the laptop.
+ * The mp4 ships base64-encoded as a static text file (binary files cannot
+ * go through the GitHub snapshot push); it is fetched lazily on this page
+ * only and played from a Blob URL.
+ */
+function ExpertExScrollVideo() {
+  const [src, setSrc] = useState<string>();
+  useEffect(() => {
+    let url: string | undefined;
+    let cancelled = false;
+    fetch("/videos/expertex-scroll.b64.txt")
+      .then((r) => r.text())
+      .then((b64) => {
+        if (cancelled) return;
+        const bin = atob(b64.trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        url = URL.createObjectURL(new Blob([bytes], { type: "video/mp4" }));
+        setSrc(url);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      if (url) URL.revokeObjectURL(url);
+    };
+  }, []);
+  return (
+    <video
+      src={src}
+      poster="/images/expertex-hero.svg"
+      autoPlay
+      muted
+      loop
+      playsInline
+      aria-label="Video scrolling through the expertex.ai website"
+    />
+  );
+}
 
 function Laptop({
   children,
@@ -165,11 +205,7 @@ export default function ProjectPage({ project }: { project: Project }) {
         <Reveal>
           <Laptop label={`${m.short} in a laptop mockup`}>
             {isExpertEx ? (
-              <img
-                src={expertexMedia.laptop}
-                alt="expertex.ai — UGC section screenshot"
-                loading="lazy"
-              />
+              <ExpertExScrollVideo />
             ) : (
               <ProjectVisual project={project} large />
             )}
@@ -221,7 +257,7 @@ export default function ProjectPage({ project }: { project: Project }) {
 
         <Reveal>
           <div className="case-dark-block">
-            {media("dark", "expertex.ai features section screenshot")}
+            {media("dark", "app.expertex.ai — Image Studio screenshot")}
           </div>
         </Reveal>
       </section>
@@ -233,7 +269,7 @@ export default function ProjectPage({ project }: { project: Project }) {
       <section className="case-sage">
         <Reveal>
           <Laptop label={`${m.short} campaign visual in a laptop mockup`}>
-            {media("laptop2", "expertex.ai pricing page screenshot")}
+            {media("laptop2", "app.expertex.ai — Agent home screenshot")}
           </Laptop>
         </Reveal>
         <div className="case-cards">
@@ -242,7 +278,7 @@ export default function ProjectPage({ project }: { project: Project }) {
               {isExpertEx ? (
                 <img
                   src={expertexMedia.cards[i]}
-                  alt="expertex.ai — website screenshot detail"
+                  alt="app.expertex.ai — Avatars screenshot detail"
                   loading="lazy"
                 />
               ) : (
