@@ -1,9 +1,3 @@
-import { useEffect, useState } from "react";
-import { LineReveal } from "./ui.tsx";
-import { TransitionLink } from "../router.tsx";
-
-const greetings = ["Hello", "Bonjour", "Ciao", "أهلاً", "Hola"];
-
 function Globe() {
   return (
     <svg
@@ -21,83 +15,49 @@ function Globe() {
   );
 }
 
+/**
+ * Dennis Snellenberg hero composition, exactly:
+ * full-viewport first view, giant centered portrait anchored to the
+ * bottom, "Located in" pill bleeding off the left edge, arrow + role
+ * on the right, and the huge name marquee scrolling across the bottom
+ * in front of the portrait. Nothing else in the hero.
+ */
 export default function Hero() {
-  const [greeting, setGreeting] = useState(0);
-
-  useEffect(() => {
-    const id = window.setInterval(
-      () => setGreeting((g) => (g + 1) % greetings.length),
-      2200
-    );
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <section className="hero" id="top">
-      <div className="hero-top">
-        <div className="hero-intro">
-          <p className="hero-greeting" aria-live="polite">
-            <span key={greeting} className="greeting-word">
-              {greetings[greeting]}
-            </span>
-            <span className="greeting-comma">,</span>
-          </p>
-          <h1 className="hero-title">
-            <LineReveal
-              lines={[
-                <>I&apos;m Mahmoud —</>,
-                <>
-                  web &amp; mobile <em>developer</em>
-                </>,
-              ]}
-            />
-          </h1>
-          <p className="hero-sub">
-            I build production React, Next.js and Expo applications —
-            dashboards, SaaS platforms and mobile apps that ship.
-          </p>
-          <div className="hero-actions">
-            <TransitionLink to="/" label="Work" hash="#work" className="pill-btn pill-btn--gold">
-              <span>See selected work</span>
-            </TransitionLink>
-            <TransitionLink to="/" label="Contact" hash="#contact" className="pill-btn">
-              <span>Let&apos;s talk</span>
-            </TransitionLink>
-          </div>
-        </div>
+      <figure className="hero-portrait">
+        <img src="/images/MyPhoto5.webp" alt="Mahmoud Khaled" />
+      </figure>
 
-        <div className="hero-side">
-          <div className="location-pill">
-            <span>
-              Located in
-              <br />
-              Cairo, Egypt
-            </span>
-            <Globe />
-          </div>
-          <figure className="portrait-arch">
-            <img src="/images/MyPhoto5.webp" alt="Mahmoud Khaled" />
-          </figure>
-          <p className="hero-role">
-            Freelance
-            <br />
-            Web &amp; Mobile Developer
-            <span className="hero-role-arrow" aria-hidden="true">
-              ↘
-            </span>
-          </p>
-        </div>
+      <div className="location-pill">
+        <span>
+          Located in
+          <br />
+          Cairo, Egypt
+        </span>
+        <span className="location-globe">
+          <Globe />
+        </span>
       </div>
 
-      <div className="name-marquee" aria-hidden="true">
-        <div className="name-track">
+      <p className="hero-role">
+        <span className="hero-role-arrow" aria-hidden="true">
+          ↘
+        </span>
+        Freelance
+        <br />
+        Web &amp; Mobile Developer
+      </p>
+
+      <h1 className="name-marquee" aria-label="Mahmoud Khaled">
+        <span className="name-track" aria-hidden="true">
           {[0, 1].map((copy) => (
             <span className="name-copy" key={copy}>
               Mahmoud Khaled&nbsp;—&nbsp;Mahmoud Khaled&nbsp;—&nbsp;
             </span>
           ))}
-        </div>
-      </div>
+        </span>
+      </h1>
     </section>
   );
 }

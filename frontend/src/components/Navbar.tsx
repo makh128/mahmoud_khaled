@@ -52,7 +52,11 @@ export default function Navbar() {
           © Code by Mahmoud
         </TransitionLink>
         <nav className="nav-links" aria-label="Primary">
-          {links.slice(1).map((link) => (
+          {/* Dennis top bar: Work / About / Contact only.
+              Services stays in the slide-in menu and on the page. */}
+          {links
+            .filter((link) => ["Work", "About", "Contact"].includes(link.label))
+            .map((link) => (
             <Magnetic key={link.label}>
               <TransitionLink
                 to="/"

@@ -1,7 +1,20 @@
+import { useEffect, useState } from "react";
 import { Counter, Magnetic, Reveal } from "./ui.tsx";
 import { TransitionLink } from "../router.tsx";
 
+const greetings = ["Hello", "Bonjour", "Ciao", "أهلاً", "Hola"];
+
 export default function About() {
+  const [greeting, setGreeting] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(
+      () => setGreeting((g) => (g + 1) % greetings.length),
+      2200
+    );
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <section className="section intro" id="about">
       <Reveal>
@@ -18,6 +31,14 @@ export default function About() {
         </Reveal>
         <Reveal delay={120}>
           <div className="intro-side">
+            <p className="hero-greeting" aria-live="polite">
+              <span key={greeting} className="greeting-word">
+                {greetings[greeting]}
+              </span>
+              <span className="greeting-comma">,</span> I&apos;m Mahmoud — I
+              build production React, Next.js and Expo applications:
+              dashboards, SaaS platforms and mobile apps that ship.
+            </p>
             <p>
               Web &amp; mobile developer with hands-on experience building
               scalable, production-grade applications with React, Next.js,
