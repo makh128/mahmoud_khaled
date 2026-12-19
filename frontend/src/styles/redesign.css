@@ -1159,8 +1159,8 @@ img {
   transform: translateY(0);
   border-radius: 0;
   transition:
-    transform 0.48s var(--ease),
-    border-radius 0.48s var(--ease);
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.75s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .page-curtain.is-revealing {
   visibility: visible;
@@ -1168,8 +1168,8 @@ img {
   transform: translateY(-105%);
   border-radius: 0 0 50% 50% / 0 0 12vh 12vh;
   transition:
-    transform 0.62s var(--ease),
-    border-radius 0.62s var(--ease);
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1),
+    border-radius 0.75s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .curtain-label {
   font-size: clamp(2rem, 6vw, 4.5rem);
@@ -1179,13 +1179,19 @@ img {
   opacity: 0;
   transform: translateY(1.2rem);
 }
-.page-curtain.is-covering .curtain-label,
-.page-curtain.is-revealing .curtain-label {
+.page-curtain.is-covering .curtain-label {
   opacity: 1;
   transform: translateY(0);
   transition:
-    opacity 0.35s var(--ease) 0.15s,
-    transform 0.45s var(--ease) 0.15s;
+    opacity 0.45s cubic-bezier(0.76, 0, 0.24, 1) 0.25s,
+    transform 0.55s cubic-bezier(0.76, 0, 0.24, 1) 0.25s;
+}
+.page-curtain.is-revealing .curtain-label {
+  opacity: 0;
+  transform: translateY(-2.5rem);
+  transition:
+    opacity 0.4s cubic-bezier(0.76, 0, 0.24, 1) 0.3s,
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
 }
 .curtain-dot {
   width: 0.55rem;
@@ -1196,7 +1202,14 @@ img {
 }
 .page-curtain.is-covering .curtain-dot {
   opacity: 1;
-  transition: opacity 0.3s var(--ease) 0.25s;
+  transition: opacity 0.4s cubic-bezier(0.76, 0, 0.24, 1) 0.35s;
+}
+.page-curtain.is-revealing .curtain-dot {
+  opacity: 0;
+  transform: translateY(-2.5rem);
+  transition:
+    opacity 0.4s cubic-bezier(0.76, 0, 0.24, 1) 0.3s,
+    transform 0.75s cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 /* ---------- project page ---------- */

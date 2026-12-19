@@ -14,9 +14,10 @@ import {
  * Lightweight history routing + Dennis-style page transition.
  *
  * Clicking any internal link sweeps a curtain (rounded top edge, page name
- * centered) up over the screen, swaps the page underneath, then sweeps the
- * curtain away — the whole thing takes about a second. Reduced-motion
- * users get an instant swap with no curtain.
+ * centered) up over the screen, holds the page name readable for a beat,
+ * swaps the page underneath at the cover point, then sweeps the curtain
+ * away — Dennis-style, about 2.3s in total. Reduced-motion users get an
+ * instant swap with no curtain.
  */
 
 export interface Route {
@@ -36,8 +37,9 @@ const NavContext = createContext<NavContextValue>({
 
 export const useNav = () => useContext(NavContext);
 
-const COVER_MS = 480;
-const REVEAL_MS = 620;
+const COVER_MS = 750;
+const HOLD_MS = 800;
+const REVEAL_MS = 750;
 
 function labelForPath(path: string): string {
   if (path === "/") return "Home";
@@ -86,13 +88,19 @@ export function NavigationProvider({ children }: { children: ReactNode }) {
       setPhase("covering");
       timers.current.push(
         window.setTimeout(() => {
+          // Screen fully covered: swap the page + reset scroll underneath,
+          // then hold the page name readable before revealing.
           applyRoute(path, hash);
-          setPhase("revealing");
           timers.current.push(
             window.setTimeout(() => {
-              setPhase("idle");
-              busy.current = false;
-            }, REVEAL_MS)
+              setPhase("revealing");
+              timers.current.push(
+                window.setTimeout(() => {
+                  setPhase("idle");
+                  busy.current = false;
+                }, REVEAL_MS)
+              );
+            }, HOLD_MS)
           );
         }, COVER_MS)
       );
