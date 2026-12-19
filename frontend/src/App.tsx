@@ -11,6 +11,8 @@ import { projectBySlug } from "./components/projectMeta.tsx";
 import { NavigationProvider, useNav } from "./router.tsx";
 import Preloader from "./components/Preloader.tsx";
 import IdeShell from "./components/IdeShell.tsx";
+import { useEffect } from "react";
+import { applySeo } from "./seo.ts";
 
 function HomePage() {
   return (
@@ -24,6 +26,7 @@ function HomePage() {
 
 function Shell() {
   const { route } = useNav();
+  useEffect(() => { applySeo(route.path); }, [route.path]);
   const slug = route.path.startsWith("/work/")
     ? route.path.slice("/work/".length)
     : null;

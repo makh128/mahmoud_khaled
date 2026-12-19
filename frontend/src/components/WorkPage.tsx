@@ -23,7 +23,7 @@ function WorkVisual({ project }: { project: Project }) {
   return (
     <div className="work-visual" style={{ background: m.panel }} aria-hidden="true">
       {m.image ? (
-        <img src={m.image} alt="" loading="lazy" />
+        <img src={m.image} alt={`${m.short} website screenshot`} loading="lazy" />
       ) : (
         <>
           <span className="work-visual-initial">{m.short.charAt(0)}</span>
