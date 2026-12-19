@@ -355,14 +355,16 @@ img {
   background:
     radial-gradient(90rem 55rem at 50% 38%, #9a9ea2, #82868a 78%);
 }
-/* Transparent cutout portrait (MyPhoto5.webp, RGBA) — large,
-   centered, anchored to the bottom behind the name marquee;
-   pill left and role right sit in the grey negative space. */
+/* Enhanced transparent cutout portrait (hero-portrait.svg wraps an
+   upscaled, de-haloed, sharpened WebP of MyPhoto5) — set back a
+   little so he is not too close, centered, anchored to the bottom
+   behind the name marquee; pill left and role right sit in the
+   grey negative space. */
 .hero-portrait {
   position: absolute;
   left: 50%;
   bottom: 0;
-  height: 94dvh;
+  height: 82dvh;
   z-index: 1;
   transform: translateX(-50%);
   animation: portrait-in 1.2s var(--ease) both;
@@ -1014,7 +1016,7 @@ img {
 
 @media (max-width: 900px) {
   .hero-portrait {
-    height: 82dvh;
+    height: 72dvh;
   }
   .location-pill {
     top: 47%;
