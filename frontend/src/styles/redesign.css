@@ -3749,10 +3749,10 @@ body{color:var(--cw-cream)}
 @media (prefers-reduced-motion:reduce){.page-curtain{display:none}}
 
 /* About stack — IDE editor window (black + orange), enhanced */
-.about-stack{background:#000;padding:clamp(3.5rem,8vh,6rem) clamp(1.5rem,8.3vw,10rem)}
+.about-stack{background:#000;padding:clamp(3.5rem,8vh,6rem) clamp(1.5rem,4vw,5rem)}
 .about-stack-label{font-family:ui-monospace,Menlo,Consolas,monospace;color:#e85d1f;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem;margin:0 0 .7rem}
 .about-stack-title{color:#fff7ec;font-size:clamp(2rem,4.5vw,4rem);font-weight:500;letter-spacing:-.02em;margin:0 0 1.8rem}
-.stack-window{background:linear-gradient(180deg,#0d0d0d,#070707);border:1px solid rgba(255,255,255,.16);border-radius:1rem;overflow:hidden;max-width:68rem;box-shadow:0 2rem 5rem rgba(0,0,0,.55),0 0 0 1px rgba(232,93,31,.06),0 0 4rem rgba(232,93,31,.07)}
+.stack-window{background:linear-gradient(180deg,#0d0d0d,#070707);border:1px solid rgba(255,255,255,.16);border-radius:1rem;overflow:hidden;max-width:88rem;box-shadow:0 2rem 5rem rgba(0,0,0,.55),0 0 0 1px rgba(232,93,31,.06),0 0 4rem rgba(232,93,31,.07)}
 .stack-window-head{display:flex;align-items:center;gap:.45rem;background:#111;padding:.65rem 1rem;border-bottom:1px solid rgba(255,255,255,.14);font-family:ui-monospace,Menlo,Consolas,monospace}
 .stack-dot{width:.72rem;height:.72rem;border-radius:50%;background:#2a2a2a;flex:none}
 .stack-dot--on{background:#e85d1f}
