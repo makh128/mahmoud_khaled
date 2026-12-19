@@ -2924,3 +2924,82 @@ html { background: #1c1d20; }
   position: relative;
   z-index: 1;
 }
+
+/* Footer decisively fills the screen (Mo: still not filling).
+   Root cause of the white corners at max scroll: footer was exactly
+   100dvh, so its arc top sat flush with the viewport top and the
+   white page showed through the arc corners. Fix: footer is
+   100dvh + arc depth (2rem) tall, so at the very bottom the viewport
+   top is already past the arc curve and dark fills the whole view.
+   Content is vh-sized to fit inside the 100dvh portion even at
+   768px height; meta pinned to the bottom via margin-top:auto.
+   High-specificity selectors so older .footer rules (big padding,
+   border-top) can never leak back in. */
+.footer.footer--about {
+  height: calc(100vh + 2rem);
+  height: calc(100dvh + 2rem);
+  min-height: calc(100dvh + 2rem);
+  padding: 0;
+  margin: 0;
+  border-top: none;
+  background: #ffffff;
+  overflow: hidden;
+  display: block;
+  box-sizing: border-box;
+}
+.footer.footer--about .footer-about-arc {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  border-radius: 50% 50% 0 0 / 2rem 2rem 0 0;
+  padding-top: clamp(3.5rem, 9vh, 6.5rem);
+}
+.footer.footer--about .footer-about-title {
+  font-size: min(5.2vw, 10.5vh, 5.75rem);
+  line-height: 1.08;
+}
+.footer.footer--about .footer-about-avatar {
+  width: min(5.2vw, 10.5vh, 5.75rem);
+  height: min(5.2vw, 10.5vh, 5.75rem);
+}
+.footer.footer--about .footer-about-rule {
+  margin-top: clamp(2rem, 6vh, 4rem);
+}
+.footer.footer--about .footer-about-cta {
+  width: min(11vw, 20vh, 10.5rem);
+}
+.footer.footer--about .footer-about-pills {
+  margin-top: clamp(2.5rem, 9vh, 5.5rem);
+  padding-bottom: clamp(1rem, 3vh, 2rem);
+}
+.footer.footer--about .footer-about-pill {
+  height: 4rem;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0;
+  box-sizing: border-box;
+}
+.footer.footer--about .footer-about-meta {
+  margin-top: auto;
+  padding-bottom: 1.5rem;
+}
+@media (max-width: 900px) {
+  .footer.footer--about .footer-about-arc {
+    padding-top: clamp(3rem, 8vh, 4.5rem);
+  }
+  .footer.footer--about .footer-about-title {
+    font-size: min(11vw, 9vh, 3.6rem);
+  }
+  .footer.footer--about .footer-about-avatar {
+    width: min(11vw, 9vh, 3.6rem);
+    height: min(11vw, 9vh, 3.6rem);
+  }
+  .footer.footer--about .footer-about-pills {
+    margin-top: clamp(2rem, 7vh, 3.5rem);
+  }
+  .footer.footer--about .footer-about-pill {
+    height: 3.5rem;
+  }
+}
