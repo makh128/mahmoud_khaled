@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { LineReveal, Reveal } from "./ui.tsx";
 
 /** Editorial photo with a gentle scroll parallax inside its frame. */
@@ -13,6 +13,23 @@ function ParallaxPhoto({
 }) {
   const frameRef = useRef<HTMLElement>(null);
   const imgRef = useRef<HTMLImageElement>(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const frame = frameRef.current;
+    if (!frame) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries[0].isIntersecting) {
+          setVisible(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.12 }
+    );
+    io.observe(frame);
+    return () => io.disconnect();
+  }, []);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -42,7 +59,7 @@ function ParallaxPhoto({
   }, []);
 
   return (
-    <figure ref={frameRef} className={`about-photo ${className}`}>
+    <figure ref={frameRef} className={`about-photo ${visible ? "is-visible" : ""} ${className}`}>
       <img ref={imgRef} src={src} alt={alt} loading="lazy" />
     </figure>
   );
@@ -142,18 +159,22 @@ export default function AboutPage() {
               <path d="M3 12h17M14 5l7 7-7 7" />
             </svg>
           </span>
-          <Reveal className="about-intro-text">
+          <div className="about-intro-text">
+            <Reveal delay={150}>
             <p>
               I&apos;m Mahmoud Khaled, a web &amp; mobile developer based in
               Cairo, Egypt. For the past 3.5 years I&apos;ve been helping
               founders and teams turn ideas into fast, reliable products.
             </p>
+            </Reveal>
+            <Reveal delay={300}>
             <p className="about-muted">
               React, Next.js and Expo on the front, NestJS, Stripe and auth
               behind it — dashboards, SaaS platforms and mobile apps that
               make it to a real release, not just a demo.
             </p>
-          </Reveal>
+            </Reveal>
+          </div>
           <ParallaxPhoto
             src="/images/about-1.svg"
             alt="Mahmoud Khaled walking on a modern city street"
@@ -169,7 +190,7 @@ export default function AboutPage() {
             I can help you with...
           </h2>
         </Reveal>
-        <div className="about-services-rule" aria-hidden="true" />
+        <Reveal className="about-rule-reveal"><div className="about-services-rule" aria-hidden="true" /></Reveal>
         <div className="about-services-grid">
           {services.map((s, i) => (
             <Reveal key={s.n} delay={i * 110}>
@@ -194,16 +215,21 @@ export default function AboutPage() {
           alt="Mahmoud Khaled working on a laptop at an outdoor café"
           className="about-photo--story"
         />
-        <Reveal className="about-story-text">
+        <div className="about-story-text">
+          <Reveal>
           <span className="about-badge">
             <strong>3.5</strong>
             <small>years building</small>
           </span>
+          </Reveal>
+          <Reveal delay={120}>
           <h2 id="about-story-h" className="about-story-title">
             From Cairo to
             <br />
             the world
           </h2>
+          </Reveal>
+          <Reveal delay={240}>
           <p>
             I build production web and mobile products from Cairo, Egypt —
             Next.js and React on the web, Expo and React Native on mobile,
@@ -211,7 +237,8 @@ export default function AboutPage() {
             Design, code and interaction in one pair of hands, with no
             shortcuts on the way to launch.
           </p>
-        </Reveal>
+          </Reveal>
+        </div>
       </section>
     </div>
   );

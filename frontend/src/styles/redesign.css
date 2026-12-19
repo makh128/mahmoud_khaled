@@ -1460,7 +1460,7 @@ body.is-preloading .nav * {
   color: var(--about-ink);
   font-size: 18px;
   line-height: 1.5;
-  padding-bottom: clamp(9rem, 22vh, 15rem);
+  padding-bottom: clamp(8rem, 16vh, 11rem);
 }
 .about-inner {
   padding-inline: var(--zone-inner);
@@ -1472,10 +1472,10 @@ body.is-preloading .nav * {
 /* Division 2 — hero. Mostly whitespace in the first view: the heading
    starts ~19vh below the nav, left-aligned in the inner container. */
 .about-hero {
-  padding-top: calc(4.5rem + 19vh);
+  padding-top: calc(4.5rem + 11vh);
 }
 .about-title {
-  font-size: clamp(2.6rem, 6vw, 6.2rem);
+  font-size: clamp(2.6rem, 5.7vw, 5.9rem);
   font-weight: 450;
   letter-spacing: -0.03em;
   line-height: 1.08;
@@ -1483,7 +1483,7 @@ body.is-preloading .nav * {
 .about-rule {
   position: relative;
   border-top: 1px solid var(--about-line);
-  margin-top: 90px;
+  margin-top: clamp(3.5rem, 7vh, 4.5rem);
 }
 .about-blue-circle {
   position: absolute;
@@ -1508,10 +1508,10 @@ body.is-preloading .nav * {
    inner left (~17vw), photo from ~37.5vw to the wide right edge. */
 .about-intro {
   display: grid;
-  grid-template-columns: 8.1vw 17vw 4.1vw 1fr;
+  grid-template-columns: 8.1vw 16.5vw 5.6vw 1fr;
   align-items: start;
   padding-inline: var(--zone-wide);
-  margin-top: clamp(4rem, 9vh, 6.5rem);
+  margin-top: clamp(8.5rem, 15vh, 10.5rem);
 }
 .about-arrow {
   width: 1.4rem;
@@ -1548,7 +1548,7 @@ body.is-preloading .nav * {
 /* Division 3 — services, wide container. */
 .about-services {
   padding-inline: var(--zone-wide);
-  margin-top: clamp(9rem, 24vh, 15.5rem);
+  margin-top: clamp(9.5rem, 20vh, 13rem);
 }
 .about-services-title {
   font-size: clamp(2.2rem, 4.5vw, 4.6rem);
@@ -1598,7 +1598,7 @@ body.is-preloading .nav * {
   gap: clamp(3.5rem, 10vw, 9.375rem);
   align-items: start;
   padding-inline: var(--zone-inner);
-  margin-top: clamp(9rem, 26vh, 16rem);
+  margin-top: clamp(9.5rem, 20vh, 13rem);
 }
 .about-photo--story {
   aspect-ratio: 3 / 4;
@@ -1848,4 +1848,108 @@ body.is-preloading .nav * {
   .about-photo img {
     transform: none;
   }
+}
+
+/* ---------- about page motion (Dennis-like, smooth) ---------- */
+/* Entrance waits for the preloader, like the home hero. */
+body.is-preloading .about-page *,
+body.is-preloading .footer--about * {
+  animation-play-state: paused !important;
+}
+/* Rule draws in, blue circle scales in, globe slowly rotates. */
+.about-rule {
+  transform-origin: left center;
+  animation: about-rule-draw 1.2s var(--ease) 0.55s both;
+}
+@keyframes about-rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+.about-blue-circle {
+  animation: about-circle-in 0.9s var(--ease) 0.85s both;
+}
+@keyframes about-circle-in {
+  from { transform: translate(-50%, -50%) scale(0); }
+  to { transform: translate(-50%, -50%) scale(1); }
+}
+.about-globe {
+  animation: about-globe-spin 24s linear infinite;
+}
+@keyframes about-globe-spin {
+  to { transform: rotate(360deg); }
+}
+.about-arrow {
+  animation: about-arrow-in 0.9s var(--ease) 1s both;
+}
+@keyframes about-arrow-in {
+  from { opacity: 0; transform: translateX(-14px); }
+  to { opacity: 1; transform: none; }
+}
+/* Photos reveal with a clip sweep; parallax continues inside. */
+.about-photo {
+  clip-path: inset(0 0 100% 0);
+  transition: clip-path 1.15s var(--ease);
+}
+.about-photo.is-visible {
+  clip-path: inset(0 0 0 0);
+}
+/* Services rule draws in when scrolled to. */
+.about-rule-reveal .about-services-rule {
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 1.1s var(--ease) 0.15s;
+}
+.about-rule-reveal.is-visible .about-services-rule {
+  transform: scaleX(1);
+}
+.about-rule-reveal {
+  opacity: 1;
+  transform: none;
+}
+/* Badge + avatar gentle scale on reveal; CTA/pills already magnetic/fill. */
+.about-story-text .about-badge {
+  transition: transform 0.5s var(--ease);
+}
+.about-story-text .about-badge:hover {
+  transform: rotate(-6deg) scale(1.05);
+}
+.footer-about-cta {
+  transition: background 0.4s var(--ease), transform 0.45s var(--ease);
+}
+.footer-about-cta:hover {
+  transform: scale(1.06);
+}
+.footer-about-pill {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.footer-about-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #455ce9;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease);
+  z-index: -1;
+}
+.footer-about-pill:hover {
+  background: transparent;
+  color: #fff;
+  border-color: #455ce9;
+}
+.footer-about-pill:hover::before {
+  transform: translateY(0);
+}
+@media (max-width: 900px) {
+  .about-hero { padding-top: calc(4rem + 8vh); }
+  .about-intro { margin-top: 7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-rule, .about-blue-circle, .about-globe, .about-arrow {
+    animation: none;
+  }
+  .about-photo { clip-path: none; transition: none; }
+  .about-rule-reveal .about-services-rule { transform: none; transition: none; }
 }
