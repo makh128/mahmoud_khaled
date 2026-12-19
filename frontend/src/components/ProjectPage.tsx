@@ -13,25 +13,21 @@ import { LineReveal, Magnetic, Reveal } from "./ui.tsx";
  * Case-study page, Dennis /work/twice structure: giant title, meta row,
  * hero media with blue Live-site circle, pale sage media sections with
  * laptop mockups, full-bleed dark media, mobile cards, Next-case footer.
- * ExpertEx uses its real assets from expertex.ai; other projects keep
+ * ExpertEx shows real screenshots of expertex.ai itself; other projects keep
  * labeled placeholders until screenshots are provided.
  */
 
-const A = "https://assets.expertex.ai/web-assets/landing";
 const expertexMedia = {
-  hero: `${A}/expertexagent/slider/01-product-grid-skincare.2d33fe8a.webp`,
-  laptopVideo: `${A}/reelsection/compressed/tutorial-ugc.62c99295.mp4`,
-  laptopPoster: `${A}/reelsection/tutorial-ugc.6094df2d.jpg`,
-  dark: `${A}/expertexagent/slider/03-dramatic-editorial-bags.8dca21d2.webp`,
-  fullBleed: `${A}/expertexagent/slider/07-lens-reflection-fragrance.dbf9ef0a.webp`,
-  laptop2: `${A}/expertexagent/slider/02-lens-reflection-watches.2766e079.webp`,
+  hero: "/images/expertex-hero.svg",
+  laptop: "/images/expertex-ugc.svg",
+  dark: "/images/expertex-features.svg",
+  fullBleed: "/images/expertex-templates.svg",
+  laptop2: "/images/expertex-pricing.svg",
   cards: [
-    `${A}/ugc/video2.297ed2ea.jpg`,
-    `${A}/ugc/video4.e021009c.jpg`,
-    `${A}/ugc/video6.632bd20b.jpg`,
+    "/images/expertex-card-1.svg",
+    "/images/expertex-card-2.svg",
+    "/images/expertex-card-3.svg",
   ],
-  cardVideo: `${A}/reelsection/selfie-testimonial.7c368425.mp4`,
-  cardPoster: `${A}/reelsection/selfie-testimonial.e06ba7c7.jpg`,
 };
 
 const expertexInfo = {
@@ -153,7 +149,7 @@ export default function ProjectPage({ project }: { project: Project }) {
 
       <section className="case-hero-media">
         <div className="case-hero-frame">
-          {media("hero", "ExpertEx — AI product photography grid")}
+          {media("hero", "expertex.ai homepage screenshot")}
         </div>
         {liveUrl && (
           <div className="case-live"><Magnetic>
@@ -173,13 +169,10 @@ export default function ProjectPage({ project }: { project: Project }) {
         <Reveal>
           <Laptop label={`${m.short} in a laptop mockup`}>
             {isExpertEx ? (
-              <video
-                src={expertexMedia.laptopVideo}
-                poster={expertexMedia.laptopPoster}
-                autoPlay
-                muted
-                loop
-                playsInline
+              <img
+                src={expertexMedia.laptop}
+                alt="expertex.ai — UGC section screenshot"
+                loading="lazy"
               />
             ) : (
               <ProjectVisual project={project} large />
@@ -223,41 +216,30 @@ export default function ProjectPage({ project }: { project: Project }) {
 
         <Reveal>
           <div className="case-dark-block">
-            {media("dark", "ExpertEx — editorial product shot")}
+            {media("dark", "expertex.ai features section screenshot")}
           </div>
         </Reveal>
       </section>
 
       <section className="case-fullbleed">
-        {media("fullBleed", "ExpertEx — fragrance campaign visual")}
+        {media("fullBleed", "expertex.ai templates section screenshot")}
       </section>
 
       <section className="case-sage">
         <Reveal>
           <Laptop label={`${m.short} campaign visual in a laptop mockup`}>
-            {media("laptop2", "ExpertEx — watch product photography")}
+            {media("laptop2", "expertex.ai pricing page screenshot")}
           </Laptop>
         </Reveal>
         <div className="case-cards">
           {[0, 1, 2].map((i) => (
             <Reveal key={i} delay={i * 120} className={`case-card case-card--${i}`}>
               {isExpertEx ? (
-                i === 1 ? (
-                  <video
-                    src={expertexMedia.cardVideo}
-                    poster={expertexMedia.cardPoster}
-                    autoPlay
-                    muted
-                    loop
-                    playsInline
-                  />
-                ) : (
-                  <img
-                    src={expertexMedia.cards[i]}
-                    alt="ExpertEx — UGC video still"
-                    loading="lazy"
-                  />
-                )
+                <img
+                  src={expertexMedia.cards[i]}
+                  alt="expertex.ai — website screenshot detail"
+                  loading="lazy"
+                />
               ) : (
                 <ProjectVisual project={project} />
               )}

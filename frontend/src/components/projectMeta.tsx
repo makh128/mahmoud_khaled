@@ -35,7 +35,7 @@ export const projectMeta: Record<string, ProjectMeta> = {
     location: "Cairo, Egypt",
     panel: "#dfe3ea",
     image:
-      "https://assets.expertex.ai/web-assets/landing/expertexagent/slider/01-product-grid-skincare.2d33fe8a.webp",
+      "/images/expertex-hero.svg",
   },
   Campanya: {
     slug: "campanya",
