@@ -184,6 +184,7 @@ img {
 /* Minimal top bar inside the hero — scrolls away with the page.
    No navbar bar appears on scroll (Dennis-style). */
 .nav {
+  color: #fff;
   position: absolute;
   inset: 0 0 auto 0;
   z-index: 50;
@@ -213,7 +214,7 @@ img {
   width: 5px;
   height: 5px;
   border-radius: 50%;
-  background: var(--gold);
+  background: #fff;
   transform: translateX(-50%) scale(0);
   transition: transform 0.35s var(--ease);
 }
@@ -347,16 +348,18 @@ img {
   height: 100dvh;
   position: relative;
   overflow: hidden;
+  color: #fff;
+  /* Calm medium grey sampled from the portrait background
+     (edges #5b5f62, centre #6d7174) so the image blends in. */
   background:
-    radial-gradient(70rem 42rem at 50% 0%, rgba(201, 163, 92, 0.1), transparent 62%),
-    var(--bg);
+    radial-gradient(90rem 55rem at 50% 38%, #6d7174, #5b5f62 78%);
 }
-/* Wide generated portrait as a full-bleed hero layer
-   (hero-portrait.svg embeds the 2016x1056 WebP): waist-up subject
-   centered with dark negative space around him, like Dennis's hero,
-   so the face is not close. Cover + bottom anchor keeps him grounded
-   behind the name marquee; pill left and role right sit in the
-   negative space. */
+/* Calm muted portrait as a full-bleed hero layer
+   (hero-portrait.svg embeds a 2560x1536 WebP: the near-square
+   generated portrait edge-extended with its own grey background,
+   so wide screens cover without cropping the face). Subject
+   centered, bottom-anchored behind the name marquee; pill left
+   and role right sit in the grey negative space. */
 .hero-portrait {
   position: absolute;
   inset: 0;
@@ -369,7 +372,7 @@ img {
   max-width: none;
   object-fit: cover;
   object-position: center bottom;
-  filter: saturate(0.95);
+  filter: saturate(0.92);
 }
 @keyframes portrait-in {
   from {
@@ -389,8 +392,9 @@ img {
   display: flex;
   align-items: center;
   gap: 1.6rem;
-  background: #0c0d0e;
-  border: 1px solid var(--line);
+  background: #1c1d20;
+  color: #fff;
+  border: 1px solid transparent;
   border-left: none;
   border-radius: 0 999px 999px 0;
   padding: 1.1rem 1.1rem 1.1rem clamp(1.25rem, 3.5vw, 3.5rem);
@@ -413,13 +417,13 @@ img {
   width: clamp(3.6rem, 5.5vw, 5rem);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--gold-soft);
+  background: #8f9296;
   flex: none;
 }
 .globe {
   width: 55%;
   height: 55%;
-  color: var(--gold);
+  color: #fff;
 }
 .globe-spin {
   transform-origin: center;
@@ -437,6 +441,7 @@ img {
   }
 }
 .hero-role {
+  color: #fff;
   position: absolute;
   right: clamp(1.25rem, 6vw, 7rem);
   top: 36%;
@@ -461,9 +466,10 @@ img {
   display: block;
   font-size: 0.85em;
   margin-bottom: clamp(2rem, 7vh, 4.5rem);
-  color: var(--ink);
+  color: #fff;
 }
 .name-marquee {
+  color: #fff;
   position: absolute;
   left: 0;
   right: 0;
