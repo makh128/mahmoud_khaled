@@ -3007,3 +3007,63 @@ html { background: #1c1d20; }
 /* Contact has no big footer (Mo/Dennis): meta row ends the page,
    so no extra page padding below it. */
 .contact-page { padding-bottom: 0; }
+
+/* ---------- footer scroll reveal (Dennis-style) ----------
+   --fp (0 -> 1, lerped in Footer.tsx as the footer enters) drives:
+   the arc starts deep (9rem) and flattens to the 2rem fill radius,
+   content parallaxes up + fades in staggered (bigger offsets lower
+   down), and the blue circle scales in. Default --fp: 1 keeps the
+   filled static state for no-JS / reduced motion. */
+.footer.footer--about {
+  --fp: 1;
+}
+.footer.footer--about .footer-about-arc {
+  border-radius: 50% 50% 0 0 /
+    calc(9rem - 7rem * var(--fp)) calc(9rem - 7rem * var(--fp)) 0 0;
+  will-change: border-radius;
+}
+.footer.footer--about .footer-about-head {
+  transform: translateY(calc((1 - var(--fp)) * 3.5rem));
+  opacity: calc(0.25 + 0.75 * var(--fp));
+  will-change: transform, opacity;
+}
+.footer.footer--about .footer-about-rule {
+  transform: translateY(calc((1 - var(--fp)) * 5rem));
+  opacity: calc(0.15 + 0.85 * var(--fp));
+  will-change: transform, opacity;
+}
+.footer.footer--about .footer-about-cta-wrap {
+  transform: translate(-50%, -50%) scale(calc(0.55 + 0.45 * var(--fp)));
+  will-change: transform;
+}
+.footer.footer--about .footer-about-pills {
+  transform: translateY(calc((1 - var(--fp)) * 6.5rem));
+  opacity: calc(0.1 + 0.9 * var(--fp));
+  will-change: transform, opacity;
+}
+.footer.footer--about .footer-about-meta {
+  transform: translateY(calc((1 - var(--fp)) * 2rem));
+  opacity: calc(0.3 + 0.7 * var(--fp));
+  will-change: transform, opacity;
+}
+@media (max-width: 900px) {
+  .footer.footer--about .footer-about-arc {
+    border-radius: 50% 50% 0 0 /
+      calc(4.5rem - 2.5rem * var(--fp)) calc(4.5rem - 2.5rem * var(--fp)) 0 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer.footer--about .footer-about-arc {
+    border-radius: 50% 50% 0 0 / 2rem 2rem 0 0;
+  }
+  .footer.footer--about .footer-about-head,
+  .footer.footer--about .footer-about-rule,
+  .footer.footer--about .footer-about-pills,
+  .footer.footer--about .footer-about-meta {
+    transform: none;
+    opacity: 1;
+  }
+  .footer.footer--about .footer-about-cta-wrap {
+    transform: translate(-50%, -50%);
+  }
+}
