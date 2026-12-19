@@ -12,7 +12,11 @@
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "Inter", "Helvetica Neue", Arial, sans-serif;
   --ease: cubic-bezier(0.7, 0, 0.3, 1);
-  --pad: clamp(1.25rem, 5vw, 4.5rem);
+  --pad: clamp(1.5rem, 5vw, 5rem);
+  /* Dennis-like section rhythm: very generous whitespace between sections. */
+  --section-top: clamp(7rem, 16vh, 13rem);
+  --section-bottom: clamp(4rem, 9vh, 7.5rem);
+  --title-gap: clamp(3.5rem, 8vh, 6rem);
 }
 
 * {
@@ -528,7 +532,11 @@ img {
 
 
 .section {
-  padding: clamp(5rem, 12vh, 9rem) var(--pad);
+  padding: var(--section-top) var(--pad) var(--section-bottom);
+}
+/* Intro sits right after the hero: Dennis gives it the biggest breath. */
+.intro {
+  padding-top: clamp(8rem, 20vh, 16rem);
 }
 .section-label {
   text-transform: uppercase;
@@ -542,7 +550,7 @@ img {
   font-weight: 450;
   letter-spacing: -0.02em;
   line-height: 1.05;
-  margin-bottom: clamp(2.5rem, 6vh, 4.5rem);
+  margin-bottom: var(--title-gap);
 }
 
 /* intro */
@@ -582,7 +590,7 @@ img {
   font-size: 0.85rem;
 }
 .intro-stripe {
-  margin-top: clamp(3rem, 8vh, 5rem);
+  margin-top: clamp(5rem, 12vh, 8rem);
   border-top: 1px solid var(--line);
   position: relative;
   height: 4rem;
@@ -615,7 +623,7 @@ img {
   grid-template-columns: 1.6fr 1fr auto auto;
   align-items: baseline;
   gap: 1.5rem;
-  padding: clamp(1.6rem, 4vh, 2.6rem) 0.5rem;
+  padding: clamp(2.2rem, 5.5vh, 3.6rem) 0.5rem;
   background: none;
   border: 0;
   color: var(--ink);
@@ -769,7 +777,7 @@ img {
 
 /* media strip */
 .media-strip {
-  margin: clamp(4rem, 10vh, 7rem) calc(var(--pad) * -1) 0;
+  margin: clamp(6rem, 14vh, 10rem) calc(var(--pad) * -1) 0;
   overflow: hidden;
   display: grid;
   gap: 1.2rem;
@@ -804,14 +812,14 @@ img {
 .skills-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1.2rem;
+  gap: 1.5rem;
 }
 .service-card,
 .skill-group {
   background: var(--bg-2);
   border: 1px solid var(--line);
   border-radius: 1.4rem;
-  padding: clamp(1.6rem, 3vw, 2.6rem);
+  padding: clamp(2rem, 3.5vw, 3.2rem);
   height: 100%;
   transition: border-color 0.4s var(--ease), transform 0.5s var(--ease);
 }
@@ -871,7 +879,7 @@ img {
   display: grid;
   grid-template-columns: 16rem 1fr;
   gap: clamp(1.5rem, 5vw, 5rem);
-  padding: clamp(1.8rem, 4vh, 2.8rem) 0.5rem;
+  padding: clamp(2.4rem, 5.5vh, 3.6rem) 0.5rem;
   border-bottom: 1px solid var(--line);
 }
 .journey-period {
@@ -958,7 +966,7 @@ img {
 .footer {
   background: #0e0f10;
   border-top: 1px solid var(--line);
-  padding: clamp(4rem, 10vh, 7rem) var(--pad) 2rem;
+  padding: clamp(8rem, 18vh, 14rem) var(--pad) 2.5rem;
   overflow: hidden;
 }
 .footer-main {
@@ -995,8 +1003,8 @@ img {
   align-items: center;
   gap: 1.5rem;
   flex-wrap: wrap;
-  margin-top: clamp(3rem, 8vh, 5rem);
-  padding-top: 1.6rem;
+  margin-top: clamp(5rem, 12vh, 8rem);
+  padding-top: 2rem;
   border-top: 1px solid var(--line);
   color: var(--muted);
   font-size: 0.9rem;
@@ -1015,6 +1023,28 @@ img {
 /* ---------- responsive ---------- */
 
 @media (max-width: 900px) {
+  :root {
+    --section-top: clamp(5rem, 12vh, 7rem);
+    --section-bottom: clamp(3rem, 7vh, 5rem);
+    --title-gap: clamp(2.5rem, 6vh, 4rem);
+  }
+  .intro {
+    padding-top: clamp(6rem, 15vh, 9rem);
+  }
+  .work-row-head {
+    padding-top: 1.9rem;
+    padding-bottom: 1.9rem;
+  }
+  .journey-row {
+    padding-top: 2rem;
+    padding-bottom: 2rem;
+  }
+  .media-strip {
+    margin-top: clamp(4rem, 10vh, 6rem);
+  }
+  .footer {
+    padding-top: clamp(6rem, 14vh, 9rem);
+  }
   .hero-portrait {
     height: 72dvh;
   }
