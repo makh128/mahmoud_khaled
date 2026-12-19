@@ -28,10 +28,6 @@ export default function Projects() {
       ref={sectionRef}
       onMouseMove={onMouseMove}
     >
-      <Reveal>
-        <p className="recent-work-label">Recent work</p>
-      </Reveal>
-
       <div
         ref={previewRef}
         className={`hover-preview ${hovered !== null ? "is-active" : ""}`}
