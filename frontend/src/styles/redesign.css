@@ -3538,53 +3538,14 @@ body{background:#100d0b;color:var(--cw-cream)}
 .footer-bar{border-top-color:var(--cw-line);color:var(--cw-muted);font-family:var(--mono);font-size:.88rem}
 .footer-socials a:hover{color:var(--cw-soft)}
 
-/* ---------- full IDE chrome (Mo: feel inside an editor) ----------
-   Fixed title bar, activity bar, explorer, editor tabs, breadcrumbs,
-   line-number gutter, minimap and status bar around the same pages,
-   content, animations and transitions. Routes map to files; nav
-   clicks open tabs. */
-.ide{--ide-title:40px;--ide-tabs:38px;--ide-crumbs:30px;--ide-top:108px;
-  --ide-act:48px;--ide-explorer:220px;--ide-status:26px;--ide-gutter:44px}
-.ide-titlebar{position:fixed;inset:0 0 auto 0;height:var(--ide-title);z-index:65;
-  display:flex;align-items:center;gap:1rem;padding:0 .9rem;background:#201914;
-  border-bottom:1px solid var(--cw-line);font-family:var(--mono);font-size:.8rem;color:rgba(246,236,220,.75)}
-.ide-dots{display:flex;gap:8px}
-.ide-dots i{width:12px;height:12px;border-radius:50%;background:#3a2d22}
-.ide-dots i:first-child{background:var(--cw-orange)}
-.ide-title{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ide-title span{color:var(--cw-soft)}
-.ide-search{margin:0 auto;width:min(34rem,38vw);text-align:center;padding:.32rem 1rem;
-  border:1px solid var(--cw-line);border-radius:8px;background:rgba(246,236,220,.05);color:rgba(246,236,220,.5)}
-.ide-title-right{letter-spacing:.6em;color:rgba(246,236,220,.45)}
-.ide-activity{position:fixed;left:0;top:var(--ide-title);bottom:var(--ide-status);width:var(--ide-act);z-index:64;
-  display:flex;flex-direction:column;align-items:center;padding:.6rem 0;gap:.35rem;
-  background:#17120e;border-right:1px solid var(--cw-line)}
-.ide-activity a,.ide-activity button{width:40px;height:40px;display:flex;align-items:center;justify-content:center;
-  font-size:1.25rem;color:rgba(246,236,220,.55);background:none;border:0;border-left:2px solid transparent;cursor:pointer}
-.ide-activity a:hover,.ide-activity button:hover{color:var(--cw-cream)}
-.ide-activity button.is-active{color:var(--cw-cream);border-left-color:var(--cw-orange)}
-.ide-activity-spacer{flex:1}
-.ide-explorer{position:fixed;left:var(--ide-act);top:var(--ide-title);bottom:var(--ide-status);
-  width:var(--ide-explorer);z-index:63;background:#14100d;border-right:1px solid var(--cw-line);
-  font-family:var(--mono);font-size:.86rem;color:rgba(246,236,220,.78);overflow-y:auto;padding:.9rem 0}
-.ide--no-explorer .ide-explorer{display:none}
-.ide-explorer-head{text-transform:uppercase;letter-spacing:.14em;font-size:.7rem;
-  color:rgba(246,236,220,.45);padding:0 1.1rem .8rem}
-.ide-root{padding:.35rem 1.1rem;font-weight:700;color:var(--cw-cream);font-size:.8rem;letter-spacing:.06em}
-.ide-tree{list-style:none}
-.ide-folder{display:block;padding:.32rem 1.1rem .32rem 1.7rem;color:rgba(246,236,220,.7)}
-.ide-folder i{color:var(--cw-soft);font-style:normal}
-.ide-file{display:flex;align-items:center;gap:.55rem;padding:.34rem 1rem;color:rgba(246,236,220,.78)}
-.ide-file:hover{background:rgba(246,236,220,.06)}
-.ide-file.is-active{background:rgba(232,93,31,.16);color:var(--cw-cream);box-shadow:inset 2px 0 var(--cw-orange)}
-.ide-file-icon{font-size:.62rem;font-weight:800;letter-spacing:.03em}
-.ide-outline{margin-top:1.6rem;border-top:1px solid var(--cw-line);padding:.9rem 1.1rem;
-  display:flex;flex-direction:column;gap:.45rem;color:rgba(246,236,220,.55);font-size:.8rem}
-.ide-outline p{color:rgba(246,236,220,.45);font-size:.72rem;letter-spacing:.1em}
+/* ---------- IDE chrome, no sidebar/navbar (Mo) ----------
+   Editor tabs, breadcrumbs, line-number gutter, minimap and status
+   bar around the same pages; navigation via floating menu. */
+.ide{--ide-title:0px;--ide-tabs:38px;--ide-crumbs:30px;--ide-top:68px;
+  --ide-act:0px;--ide-explorer:0px;--ide-status:26px;--ide-gutter:44px}
 .ide-tabs{position:fixed;top:var(--ide-title);left:calc(var(--ide-act) + var(--ide-explorer));right:0;
   height:var(--ide-tabs);z-index:62;display:flex;align-items:stretch;overflow-x:auto;
   background:#14100d;border-bottom:1px solid var(--cw-line);font-family:var(--mono);font-size:.84rem}
-.ide--no-explorer .ide-tabs{left:var(--ide-act)}
 .ide-tab{display:flex;align-items:center;gap:.5rem;padding:0 .6rem 0 1rem;white-space:nowrap;
   color:rgba(246,236,220,.6);border-right:1px solid var(--cw-line);background:#17120e}
 .ide-tab.is-active{background:#100d0b;color:var(--cw-cream);box-shadow:inset 0 2px var(--cw-orange)}
@@ -3595,7 +3556,6 @@ body{background:#100d0b;color:var(--cw-cream)}
   height:var(--ide-crumbs);z-index:61;display:flex;align-items:center;gap:.45rem;padding:0 1.1rem;
   background:#100d0b;border-bottom:1px solid rgba(246,236,220,.07);
   font-family:var(--mono);font-size:.8rem;color:rgba(246,236,220,.6);overflow-x:auto;white-space:nowrap}
-.ide--no-explorer .ide-crumbs{left:var(--ide-act)}
 .ide-crumbs em{font-style:normal;color:rgba(246,236,220,.35);margin-right:.45rem}
 .ide-crumb-sym{color:var(--cw-soft)}
 .ide-status{position:fixed;inset:auto 0 0 0;height:var(--ide-status);z-index:66;display:flex;align-items:center;
@@ -3611,36 +3571,27 @@ body{background:#100d0b;color:var(--cw-cream)}
   background-size:34px 100%,44px 100%,auto;background-position:8px 0,5px 6px,0 0;background-repeat:no-repeat}
 .ide-content{margin-left:calc(var(--ide-act) + var(--ide-explorer));
   padding-top:var(--ide-top);padding-bottom:var(--ide-status);padding-left:var(--ide-gutter)}
-.ide--no-explorer .ide-content{margin-left:var(--ide-act)}
 .ide-content::before{content:"1\A 2\A 3\A 4\A 5\A 6\A 7\A 8\A 9\A 10\A 11\A 12\A 13\A 14\A 15\A 16\A 17\A 18\A 19\A 20\A 21\A 22\A 23\A 24\A 25\A 26\A 27\A 28\A 29\A 30\A 31\A 32\A 33\A 34\A 35\A 36\A 37\A 38\A 39\A 40\A 41\A 42\A 43\A 44\A 45\A 46\A 47\A 48\A 49\A 50";
   position:fixed;left:calc(var(--ide-act) + var(--ide-explorer));top:var(--ide-top);bottom:var(--ide-status);
   width:var(--ide-gutter);z-index:41;overflow:hidden;white-space:pre;text-align:right;
   padding:.6rem .65rem 0 0;font-family:var(--mono);font-size:.68rem;line-height:2.1;
   color:rgba(246,236,220,.3);background:#100d0b;border-right:1px solid rgba(246,236,220,.07)}
-.ide--no-explorer .ide-content::before{left:var(--ide-act)}
 @media(min-width:1201px){.ide-content{padding-right:54px}}
 @media(max-width:1200px){.ide-minimap{display:none}}
 /* top nav becomes IDE chrome; floating menu stays */
 .ide .nav{display:none}
-.ide .menu-button{top:calc(var(--ide-top) + .9rem);right:4.4rem}
+.ide .menu-button{top:calc(var(--ide-top) + .9rem);right:4.4rem;transform:scale(1)}
 .hero--code{min-height:calc(100dvh - var(--ide-top) - var(--ide-status))}
 .footer.footer--about{height:calc(100dvh - var(--ide-top) - var(--ide-status) + 2rem);
   min-height:calc(100dvh - var(--ide-top) - var(--ide-status) + 2rem)}
 .case-next{min-height:calc(100dvh - var(--ide-top) - var(--ide-status))}
 @media(max-width:900px){
-  .ide{--ide-explorer:0px;--ide-gutter:30px}
-  .ide-explorer{display:none}
-  .ide:not(.ide--no-explorer) .ide-explorer{display:block;left:var(--ide-act);width:220px;z-index:68;box-shadow:2rem 0 4rem rgba(0,0,0,.5)}
-  .ide-tabs,.ide-crumbs{left:var(--ide-act)}
-  .ide-content{margin-left:var(--ide-act)}
-  .ide-content::before{left:var(--ide-act)}
-  .ide-search{display:none}
+  .ide{--ide-gutter:30px}
   .ide .menu-button{right:1rem}
 }
 @media(max-width:560px){
-  .ide{--ide-act:42px;--ide-gutter:24px}
+  .ide{--ide-gutter:24px}
   .ide-status-mid{display:none}
-  .ide-title{font-size:.72rem}
 }
 
 /* every media item framed as an editor window */

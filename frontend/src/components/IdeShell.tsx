@@ -28,7 +28,6 @@ export default function IdeShell({ children }: { children: ReactNode }) {
   const { route, navigate } = useNav();
   const active = fileFor(route.path);
   const [openTabs, setOpenTabs] = useState<string[]>(["/"]);
-  const [explorerOpen, setExplorerOpen] = useState(true);
   const [clock, setClock] = useState("");
   const [scrollPct, setScrollPct] = useState(0);
 
@@ -76,68 +75,9 @@ export default function IdeShell({ children }: { children: ReactNode }) {
   const crumbs = ["mahmoud", ...active.file.split("/")];
 
   return (
-    <div className={`ide ${explorerOpen ? "" : "ide--no-explorer"}`}>
-      <header className="ide-titlebar">
-        <span className="ide-dots" aria-hidden="true">
-          <i /><i /><i />
-        </span>
-        <span className="ide-title">
-          mahmoud-khaled <span>—</span> {active.file}
-        </span>
-        <span className="ide-search" aria-hidden="true">
-          ⌕&nbsp; mahmoud-khaled
-        </span>
-        <span className="ide-title-right" aria-hidden="true">— ▢ ✕</span>
-      </header>
+    <div className="ide">
 
-      <nav className="ide-activity" aria-label="Activity bar">
-        <button
-          className={explorerOpen ? "is-active" : ""}
-          aria-label="Toggle Explorer"
-          title="Explorer"
-          onClick={() => setExplorerOpen((v) => !v)}
-        >
-          ⧉
-        </button>
-        <TransitionLink to="/work" label="Work" title="Search work">⌕</TransitionLink>
-        <TransitionLink to="/about" label="About" title="Source control">⎇</TransitionLink>
-        <TransitionLink to="/contact" label="Contact" title="Extensions">▦</TransitionLink>
-        <span className="ide-activity-spacer" />
-        <TransitionLink to="/about" label="About" title="Account">◎</TransitionLink>
-        <TransitionLink to="/contact" label="Contact" title="Settings">⚙</TransitionLink>
-      </nav>
 
-      <aside className="ide-explorer" aria-label="File explorer">
-        <p className="ide-explorer-head">Explorer</p>
-        <p className="ide-root">⌄ MAHMOUD</p>
-        <ul className="ide-tree">
-          {FILES.map((f) => (
-            <li key={f.path}>
-              {f.path === "/work/expertex" && (
-                <span className="ide-folder">⌄ <i>▸</i> work</span>
-              )}
-              <TransitionLink
-                to={f.path}
-                label={f.label}
-                className={`ide-file ${f.path === route.path ? "is-active" : ""}`}
-                style={{ paddingLeft: `${0.9 + f.depth * 1.1}rem` }}
-                aria-current={f.path === route.path ? "page" : undefined}
-              >
-                <span className="ide-file-icon" style={{ color: f.color }}>
-                  {f.icon}
-                </span>
-                {f.file.split("/").pop()}
-              </TransitionLink>
-            </li>
-          ))}
-        </ul>
-        <div className="ide-outline">
-          <p>⌄ OUTLINE</p>
-          <span>ƒ {active.label}</span>
-          <span>◇ Cairo, Egypt</span>
-          <span>◇ Web &amp; Mobile</span>
-        </div>
-      </aside>
 
       <div className="ide-tabs" role="tablist" aria-label="Open files">
         {openTabs.map((path) => {
