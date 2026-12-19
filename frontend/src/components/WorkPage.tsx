@@ -1,4 +1,4 @@
-import { useRef, useState, type CSSProperties, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type MouseEvent } from "react";
 import { allProjects, projectMeta } from "./projectMeta.tsx";
 import type { Project } from "./ProjectsHelper.ts";
 import { TransitionLink } from "../router.tsx";
@@ -57,17 +57,32 @@ export default function WorkPage() {
   );
   const hoveredProject = visible.find((p) => p.name === hovered);
 
+  /* Cursor follower: fixed-position preview/disc lerped toward the
+     pointer so the View badge stays centered exactly on the cursor. */
+  const cursor = useRef({ x: 0, y: 0, tx: 0, ty: 0, init: false });
+  useEffect(() => {
+    let raf = 0;
+    const tick = () => {
+      const c = cursor.current;
+      c.x += (c.tx - c.x) * 0.16;
+      c.y += (c.ty - c.y) * 0.16;
+      const t = `translate(${c.x}px, ${c.y}px) translate(-50%, -50%)`;
+      if (previewRef.current) previewRef.current.style.transform = t;
+      if (discRef.current) discRef.current.style.transform = t;
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   const onMouseMove = (e: MouseEvent) => {
-    const section = sectionRef.current;
-    if (!section) return;
-    const rect = section.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    if (previewRef.current) {
-      previewRef.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -55%)`;
-    }
-    if (discRef.current) {
-      discRef.current.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+    const c = cursor.current;
+    c.tx = e.clientX;
+    c.ty = e.clientY;
+    if (!c.init) {
+      c.x = c.tx;
+      c.y = c.ty;
+      c.init = true;
     }
   };
 

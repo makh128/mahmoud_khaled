@@ -2443,12 +2443,12 @@ body.is-preloading .work-page .line-inner {
   opacity: 0.35;
 }
 .work-preview {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
   width: min(29.7rem, 34vw);
   aspect-ratio: 4 / 3;
-  z-index: 5;
+  z-index: 90;
   pointer-events: none;
   opacity: 0;
   scale: 0.85;
@@ -2562,10 +2562,10 @@ body.is-preloading .work-page .line-inner {
   color: var(--work-muted);
 }
 .work-grid-disc {
-  position: absolute;
+  position: fixed;
   top: 0;
   left: 0;
-  z-index: 5;
+  z-index: 90;
   pointer-events: none;
   opacity: 0;
   scale: 0.6;
@@ -2676,6 +2676,179 @@ body.is-preloading .work-page .line-inner {
   .work-grid-disc,
   .work-card-inset,
   .work-end-pill::before {
+    transition: none;
+  }
+}
+
+/* ---------- home: exactly Dennis's 4 sections ----------
+   1 Hero (grey) · 2 Introduction (white) · 3 Recent Work (white)
+   · 4 Footer (dark, full viewport). No other home sections. */
+.home-intro,
+.home-work {
+  background: #fff;
+  color: #1c1d20;
+  padding-inline: 16.4vw;
+}
+.home-intro {
+  padding-top: clamp(8rem, 20vh, 16rem);
+  padding-bottom: 0;
+}
+.home-intro .intro-grid {
+  grid-template-columns: 2fr 1fr;
+  gap: clamp(3rem, 8vw, 9rem);
+}
+.home-intro .intro-big {
+  font-size: clamp(1.9rem, 3.2vw, 3rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: #1c1d20;
+}
+.home-intro .intro-side p {
+  color: #1c1d20;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.home-intro .intro-side p + p {
+  color: #767676;
+  margin-top: 1.6rem;
+}
+.home-intro .intro-stripe {
+  margin-top: clamp(6rem, 14vh, 10rem);
+  border-top: 1px solid #d8d8d4;
+  height: 0;
+}
+.home-intro .intro-stripe .magnetic {
+  right: 18%;
+  top: calc(clamp(9rem, 12vw, 11.5rem) / -2);
+}
+.home-about-cta {
+  width: clamp(9rem, 12vw, 11.5rem);
+  background: #1c1d20;
+  border-color: #1c1d20;
+  color: #fff;
+  font-size: 1rem;
+}
+.home-about-cta:hover {
+  background: #455ce9;
+  border-color: #455ce9;
+  color: #fff;
+}
+.home-work {
+  padding-top: clamp(9rem, 20vh, 14rem);
+  padding-bottom: clamp(10rem, 22vh, 15rem);
+}
+.recent-work-label {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: #767676;
+  margin-bottom: 1.4rem;
+}
+.home-work .work-list {
+  border-top: 1px solid #d8d8d4;
+  margin-inline: -8.1vw;
+}
+.home-work .work-row {
+  border-bottom: 1px solid #d8d8d4;
+}
+.home-work .work-row.is-dim {
+  opacity: 1;
+}
+.home-work .work-row.is-dim .work-name,
+.home-work .work-row.is-dim .work-role {
+  color: #b9b9b4;
+}
+.home-work .work-row-head {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  padding: clamp(2.6rem, 6vh, 4.2rem) 8.1vw;
+}
+.home-work .work-name {
+  font-size: clamp(2.6rem, 5.4vw, 5rem);
+  color: #1c1d20;
+}
+.home-work .work-row-head:hover .work-name {
+  color: #1c1d20;
+  transform: translateX(0.18em);
+}
+.home-work .work-role {
+  color: #1c1d20;
+  font-size: 1.05rem;
+  transition: color 0.4s var(--ease);
+}
+.home-work .hover-preview {
+  width: min(29.5rem, 34vw);
+  aspect-ratio: 1;
+  z-index: 90;
+}
+.home-work .hover-view {
+  background: #455ce9;
+  color: #fff;
+  width: 6rem;
+  height: 6rem;
+}
+.more-work-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(4.5rem, 10vh, 7rem);
+}
+.more-work-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 13rem;
+  height: 5rem;
+  padding: 0 2.6rem;
+  border: 1px solid #d8d8d4;
+  border-radius: 999px;
+  color: #1c1d20;
+  font-size: 1.05rem;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.more-work-pill sup {
+  font-size: 0.65em;
+  margin-left: 0.25em;
+}
+.more-work-pill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #455ce9;
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease);
+  z-index: -1;
+}
+.more-work-pill:hover {
+  color: #fff;
+  border-color: #455ce9;
+}
+.more-work-pill:hover::before {
+  transform: none;
+}
+@media (max-width: 900px) {
+  .home-intro,
+  .home-work {
+    padding-inline: 6vw;
+  }
+  .home-intro .intro-grid {
+    grid-template-columns: 1fr;
+  }
+  .home-work .work-list {
+    margin-inline: 0;
+  }
+  .home-work .work-row-head {
+    padding-inline: 0;
+  }
+  .home-work .work-role {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .more-work-pill::before {
     transition: none;
   }
 }

@@ -1,8 +1,9 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
+import { useRef, useState, type MouseEvent } from "react";
 import { featured, projectMeta, ProjectVisual } from "./projectMeta.tsx";
 import { TransitionLink } from "../router.tsx";
 import { Reveal } from "./ui.tsx";
 
+/* Home section 3 of 4 — Dennis-style recent work on white. */
 export default function Projects() {
   const [hovered, setHovered] = useState<number | null>(null);
   const previewRef = useRef<HTMLDivElement>(null);
@@ -20,34 +21,15 @@ export default function Projects() {
     }deg)`;
   };
 
-  // Parallax media strip: rows drift opposite ways with scroll.
-  const stripRef = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const onScroll = () => {
-      const el = stripRef.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const progress =
-        (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
-      el.style.setProperty("--strip-x", `${(progress - 0.5) * 120}px`);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <section
-      className="section work"
+      className="section work home-work"
       id="work"
       ref={sectionRef}
       onMouseMove={onMouseMove}
     >
       <Reveal>
-        <p className="section-label">Selected work</p>
-        <h2 className="section-title">
-          Recent work<span className="gold">.</span>
-        </h2>
+        <p className="recent-work-label">Recent work</p>
       </Reveal>
 
       <div
@@ -79,28 +61,22 @@ export default function Projects() {
                 aria-label={`Open ${m.short} case study`}
               >
                 <span className="work-name">{m.short}</span>
-                <span className="work-role">{m.role}</span>
-                <span className="work-year">Case study</span>
-                <span className="work-plus" aria-hidden="true">
-                  →
-                </span>
+                <span className="work-role">{m.services}</span>
               </TransitionLink>
             </li>
           );
         })}
       </ul>
 
-      <div className="media-strip" ref={stripRef} aria-hidden="true">
-        {[0, 1].map((row) => (
-          <div className={`strip-row strip-row--${row}`} key={row}>
-            {[...featured, ...featured].map((p, i) => (
-              <div className="strip-card" key={`${p.name}-${i}`}>
-                <ProjectVisual project={p} />
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
+      <Reveal>
+        <div className="more-work-wrap">
+          <TransitionLink to="/work" label="Work" className="more-work-pill">
+            <span>
+              More work<sup>6</sup>
+            </span>
+          </TransitionLink>
+        </div>
+      </Reveal>
     </section>
   );
 }
