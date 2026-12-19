@@ -3587,3 +3587,10 @@ body{background:#100d0b;color:var(--cw-cream)}
 .preview-window{padding-top:36px}
 .preview-stack{height:calc(100% - 0px)}
 .about-photo img{height:100%}
+
+/* project page top spacing + live circle above preview frame */
+.case-hero{padding-top:clamp(5rem,12vh,8rem)}
+.case-hero-media{overflow:visible}
+.case-hero-frame{position:relative;z-index:1}
+.case-live{position:absolute;top:-4.7rem;right:4%;z-index:10}
+@media(max-width:760px){.case-hero{padding-top:5rem}.case-live{top:-4rem;right:4%}}
