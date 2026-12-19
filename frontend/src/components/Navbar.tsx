@@ -1,79 +1,52 @@
 import { useEffect, useState } from "react";
+import { Magnetic } from "./ui.tsx";
 
-function useActiveSection() {
-  const [activeId, setActiveId] = useState<string>("home");
-
-  useEffect(() => {
-    const handler = () => {
-      const sections = Array.from(document.querySelectorAll("section"));
-      const top = window.scrollY;
-      for (const sec of sections) {
-        const offset = sec.offsetTop - 100;
-        const height = sec.offsetHeight;
-        if (top >= offset && top < offset + height) {
-          setActiveId(sec.id);
-          sec.classList.add("show-animate");
-        } else {
-          sec.classList.remove("show-animate");
-        }
-      }
-      const header = document.querySelector(".header");
-      if (header) header.classList.toggle("sticky", window.scrollY > 100);
-    };
-    window.addEventListener("scroll", handler);
-    handler();
-    return () => window.removeEventListener("scroll", handler);
-  }, []);
-
-  return activeId;
-}
+const links = [
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Services", href: "#services" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Navbar() {
-  const activeId = useActiveSection();
-  const [open, setOpen] = useState<boolean>(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    setOpen(false);
-  }, [activeId]);
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="header">
-      <div className="logo">
-        <a href="#home">
-          <span className="year">Mahmoud</span> Khaled
-          <span className="animate" style={{ ["--i" as any]: 1 }}></span>
-        </a>
-      </div>
-      <div
-        className={`fa-solid ${open ? "fa-x" : "fa-bars"}`}
-        id="menu-icon"
-        onClick={() => setOpen((v: boolean) => !v)}
-      ></div>
-      <nav className={`nav-bar ${open ? "active" : ""}`}>
-        <a href="#home" className={activeId === "home" ? "active" : ""}>
-          Home
-        </a>
-        <a href="#about" className={activeId === "about" ? "active" : ""}>
-          About
-        </a>
-        <a
-          href="#education"
-          className={activeId === "education" ? "active" : ""}
-        >
-          Journey
-        </a>
-        <a href="#skills" className={activeId === "skills" ? "active" : ""}>
-          Skills
-        </a>
-        <a href="#projects" className={activeId === "projects" ? "active" : ""}>
-          Projects
-        </a>
-        <a href="#contact" className={activeId === "contact" ? "active" : ""}>
-          Contact
-        </a>
-        <span className="active-nav"></span>
-        <span className="animate" style={{ ["--i" as any]: 2 }}></span>
+    <header className={`nav ${scrolled ? "is-scrolled" : ""}`}>
+      <a className="nav-logo" href="#top" aria-label="Mahmoud Khaled — home">
+        © Code by Mahmoud
+      </a>
+      <nav className={`nav-links ${open ? "is-open" : ""}`}>
+        {links.map((link) => (
+          <Magnetic key={link.href}>
+            <a
+              className="nav-link"
+              href={link.href}
+              onClick={() => setOpen(false)}
+            >
+              {link.label}
+              <span className="nav-dot" aria-hidden="true" />
+            </a>
+          </Magnetic>
+        ))}
       </nav>
+      <button
+        className="nav-burger"
+        aria-label={open ? "Close menu" : "Open menu"}
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span />
+        <span />
+      </button>
     </header>
   );
 }
