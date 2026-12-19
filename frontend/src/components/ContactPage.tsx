@@ -1,4 +1,5 @@
 import {
+  useEffect,
   useState,
   type CSSProperties,
   type ChangeEvent,
@@ -67,7 +68,28 @@ const fields = [
  * details sidebar on the right, blue "Send it!" circle overlapping the
  * final divider. Wired to the existing /api/contact endpoint.
  */
+function useCairoTime() {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const update = () =>
+      setTime(
+        new Intl.DateTimeFormat("en-GB", {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          timeZone: "Africa/Cairo",
+        }).format(new Date())
+      );
+    update();
+    const id = window.setInterval(update, 1000);
+    return () => window.clearInterval(id);
+  }, []);
+  return time;
+}
+
 export default function ContactPage() {
+  const time = useCairoTime();
+  const year = new Date().getFullYear();
   const [form, setForm] = useState<ContactForm>(emptyForm);
   const [submitting, setSubmitting] = useState(false);
   const [status, setStatus] = useState<{ ok: boolean; text: string } | null>(
@@ -271,6 +293,34 @@ export default function ContactPage() {
         </aside>
       </div>
 
+      {/* Meta-only ending like Dennis /contact — no big footer here. */}
+      <div className="contact-footer">
+        <p>
+          <span className="contact-footer-label">Version</span>
+          © {year} Edition
+        </p>
+        <p>
+          <span className="contact-footer-label">Local time</span>
+          <span className="footer-time">Cairo, Egypt — {time}</span>
+        </p>
+        <div className="contact-footer-socials">
+          <span className="contact-footer-label">Socials</span>
+          <a
+            href="https://github.com/makh128"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/mahmoud-khaled128"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            LinkedIn
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

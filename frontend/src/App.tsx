@@ -50,7 +50,8 @@ function Shell() {
       ) : (
         <HomePage />
       )}
-      <Footer />
+      {/* Contact ends with its meta row only, no big footer (Dennis). */}
+      {route.path !== "/contact" && <Footer />}
     </>
   );
 }
