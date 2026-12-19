@@ -22,11 +22,11 @@ const expertexMedia = {
   laptop: "/images/expertex-ugc.svg",
   dark: "/images/expertex-app-studio.svg",
   fullBleed: "/images/expertex-templates.svg",
-  laptop2: "/images/expertex-app-agent.svg",
+  laptop2: "/images/expertex-app-reel.svg",
   cards: [
-    "/images/expertex-app-card-1.svg",
-    "/images/expertex-app-card-2.svg",
-    "/images/expertex-app-card-3.svg",
+    "/images/expertex-mobile-1.svg",
+    "/images/expertex-mobile-2.svg",
+    "/images/expertex-mobile-3.svg",
   ],
 };
 
@@ -269,7 +269,7 @@ export default function ProjectPage({ project }: { project: Project }) {
       <section className="case-sage">
         <Reveal>
           <Laptop label={`${m.short} campaign visual in a laptop mockup`}>
-            {media("laptop2", "app.expertex.ai — Agent home screenshot")}
+            {media("laptop2", "app.expertex.ai — Reel & Short Studio screenshot")}
           </Laptop>
         </Reveal>
         <div className="case-cards">
@@ -278,7 +278,7 @@ export default function ProjectPage({ project }: { project: Project }) {
               {isExpertEx ? (
                 <img
                   src={expertexMedia.cards[i]}
-                  alt="app.expertex.ai — Avatars screenshot detail"
+                  alt="expertex.ai responsive mobile view screenshot"
                   loading="lazy"
                 />
               ) : (
