@@ -140,13 +140,15 @@ const services = [
 ];
 
 const stack = [
-  { key: "frontend", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "MUI", "Radix UI"] },
-  { key: "mobile", items: ["Expo", "React Native"] },
-  { key: "backend", items: ["NestJS", "Node.js", "SignalR"] },
-  { key: "paymentsAndMonitoring", items: ["Stripe", "Sentry"] },
-  { key: "toolingAndDelivery", items: ["Turborepo", "pnpm", "Playwright", "Docker", "Nginx", "CI/CD"] },
-  { key: "localization", items: ["i18n", "Arabic RTL"] },
+  { key: "frontend", icon: "</>", note: "web UI", tone: "orange", items: ["React", "Next.js", "TypeScript", "Tailwind CSS", "MUI", "Radix UI"] },
+  { key: "mobile", icon: "▣", note: "iOS + Android", tone: "amber", items: ["Expo", "React Native"] },
+  { key: "backend", icon: "⚙", note: "APIs + realtime", tone: "cream", items: ["NestJS", "Node.js", "SignalR"] },
+  { key: "paymentsAndMonitoring", icon: "◈", note: "billing + errors", tone: "peach", items: ["Stripe", "Sentry"] },
+  { key: "toolingAndDelivery", icon: "⎇", note: "build → release", tone: "sand", items: ["Turborepo", "pnpm", "Playwright", "Docker", "Nginx", "CI/CD"] },
+  { key: "localization", icon: "Aa", note: "EN / عربي", tone: "gold", items: ["i18n", "Arabic RTL"] },
 ];
+
+const stackToolCount = stack.reduce((sum, group) => sum + group.items.length, 0);
 
 /**
  * Standalone About page rebuilt on Dennis Snellenberg's exact divisions:
@@ -248,24 +250,42 @@ export default function AboutPage() {
           <div className="stack-window">
             <div className="stack-window-head" aria-hidden="true">
               <span className="stack-dot stack-dot--on" /><span className="stack-dot" /><span className="stack-dot" />
-              <span className="stack-tab">stack.ts</span>
+              <span className="stack-tab"><span className="stack-tab-ts">TS</span>stack.ts<span className="stack-tab-x">×</span></span>
+              <span className="stack-crumb">src <i>›</i> about <i>›</i> <b>stack.ts</b></span>
+              <span className="stack-count">{stackToolCount} tools</span>
             </div>
-            <div className="stack-code">
-              <p><span className="tok-kw">export const</span> <span className="tok-var">stack</span> = {"{"}</p>
-              {stack.map((group) => (
-                <div className="stack-group" key={group.key}>
-                  <p className="stack-key">{group.key}: [</p>
-                  <ul className="stack-chips">
-                    {group.items.map((item) => (
-                      <li key={item}><span className="tok-str">&quot;{item}&quot;</span>,</li>
-                    ))}
-                  </ul>
-                  <p className="stack-close">],</p>
+            <div className="stack-body">
+              <ol className="stack-gutter" aria-hidden="true">
+                {Array.from({ length: 16 }, (_, i) => <li key={i} className={i === 1 ? "is-active" : undefined}>{i + 1}</li>)}
+              </ol>
+              <div className="stack-code">
+                <p className="stack-comment">{"// everything below is in production, not on a wishlist"}</p>
+                <p className="stack-export"><span className="tok-kw">export const</span> <span className="tok-var">stack</span> <span className="tok-punc">=</span> <span className="tok-brace">{"{"}</span></p>
+                <div className="stack-grid">
+                  {stack.map((group) => (
+                    <div className={`stack-group stack-group--${group.tone}`} key={group.key}>
+                      <p className="stack-key">
+                        <span className="stack-group-icon" aria-hidden="true">{group.icon}</span>
+                        {group.key}<span className="tok-punc">: [</span>
+                        <span className="stack-note">{"// "}{group.note}</span>
+                      </p>
+                      <ul className="stack-chips">
+                        {group.items.map((item) => (
+                          <li key={item}><span className="tok-str">&quot;{item}&quot;</span><span className="tok-punc">,</span></li>
+                        ))}
+                      </ul>
+                      <p className="stack-close">],</p>
+                    </div>
+                  ))}
                 </div>
-              ))}
-              <p>{"};"}</p>
+                <p className="stack-end"><span className="tok-brace">{"};"}</span><span className="stack-caret" aria-hidden="true" /></p>
+              </div>
             </div>
-            <div className="stack-window-foot" aria-hidden="true">⎇ main · TypeScript · UTF-8</div>
+            <div className="stack-window-foot" aria-hidden="true">
+              <span className="stack-foot-branch">⎇ main*</span>
+              <span>stack.ts</span><span>TypeScript</span><span>UTF-8</span>
+              <span className="stack-foot-right">Ln 2, Col 14 · {stackToolCount} tools · <i className="stack-ready" />ready</span>
+            </div>
           </div>
         </Reveal>
       </section>
