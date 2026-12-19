@@ -18,6 +18,7 @@ const links = [
  */
 export default function Navbar() {
   const { route } = useNav();
+  const isHome = route.path === "/";
   const isAbout = route.path === "/about";
   const isWork = route.path === "/work" || route.path.startsWith("/work/");
   const isLight = isAbout || isWork;
@@ -26,12 +27,16 @@ export default function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
+    // Home hero: old top nav items show, floating menu stays hidden
+    // until scrolled past the hero. Other pages: menu always available.
     const onScroll = () =>
-      setShowButton(window.scrollY > window.innerHeight * 0.85);
+      setShowButton(
+        !isHome || window.scrollY > window.innerHeight * 0.85,
+      );
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [isHome]);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -47,7 +52,9 @@ export default function Navbar() {
 
   return (
     <>
-      <header className={`nav ${isLight ? "nav--light" : ""}`}>
+      <header
+        className={`nav ${isHome ? "nav--home" : ""} ${isLight ? "nav--light" : ""}`}
+      >
         <TransitionLink
           to="/"
           label="Home"

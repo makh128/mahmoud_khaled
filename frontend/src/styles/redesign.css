@@ -3768,3 +3768,19 @@ body{color:var(--cw-cream)}
 .stack-close{color:rgba(255,247,236,.6)}
 .stack-window-foot{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.75rem;color:rgba(255,247,236,.55);background:#111;border-top:1px solid rgba(255,255,255,.14);padding:.55rem 1.1rem}
 @media (max-width:640px){.stack-group{margin-left:.6rem}.stack-chips{margin-left:.6rem}}
+
+/* Home hero: old top nav items (Work / About / Contact) in the hero,
+   floating menu hidden until scrolled past the hero (Mo). */
+.ide .nav--home{display:flex}
+.ide .menu-button{transform:scale(0);pointer-events:none}
+.ide .menu-button.is-visible{transform:scale(1);pointer-events:auto}
+@media (max-width:900px){
+  .ide .nav--home .nav-links{display:flex;gap:1.1rem}
+  .ide .nav--home .nav-link{font-size:.9rem}
+  .ide .nav--home .nav-logo{font-size:.82rem}
+}
+@media (max-width:480px){
+  .ide .nav--home{padding:1.1rem 1.1rem}
+  .ide .nav--home .nav-logo{display:none}
+  .ide .nav--home{justify-content:flex-end}
+}
