@@ -349,38 +349,43 @@ img {
   position: relative;
   overflow: hidden;
   color: #fff;
-  /* Calm medium grey sampled from the portrait background
-     (edges #494b4f, centre #6e7275) so the image blends in. */
+  /* Calm smooth grey lives in the hero itself (Dennis ~#999);
+     the portrait is a transparent cutout over it, so the colour
+     is one CSS value and the subject sits naturally in the scene. */
   background:
-    radial-gradient(90rem 55rem at 50% 38%, #6e7275, #4c4f53 78%);
+    radial-gradient(90rem 55rem at 50% 38%, #9a9ea2, #82868a 78%);
 }
-/* Calm muted portrait as a full-bleed hero layer
-   (hero-portrait.svg embeds a wide 2016x1056 WebP, same size
-   as the previous hero image). Subject
-   centered, bottom-anchored behind the name marquee; pill left
-   and role right sit in the grey negative space. */
+/* Transparent cutout portrait (MyPhoto5.webp, RGBA) — large,
+   centered, anchored to the bottom behind the name marquee;
+   pill left and role right sit in the grey negative space. */
 .hero-portrait {
   position: absolute;
-  inset: 0;
+  left: 50%;
+  bottom: 0;
+  height: 94dvh;
   z-index: 1;
+  transform: translateX(-50%);
   animation: portrait-in 1.2s var(--ease) both;
 }
 .hero-portrait img {
-  width: 100%;
+  width: auto;
   height: 100%;
   max-width: none;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center bottom;
-  filter: saturate(0.92);
+  /* Calm the cutout against the grey: less saturation, a touch
+     of light, and a soft shadow so he grounds into the scene. */
+  filter: saturate(0.85) brightness(1.02)
+    drop-shadow(0 1.5rem 2.5rem rgba(28, 29, 32, 0.25));
 }
 @keyframes portrait-in {
   from {
     opacity: 0;
-    transform: scale(1.04);
+    transform: translateX(-50%) translateY(2.5rem);
   }
   to {
     opacity: 1;
-    transform: scale(1);
+    transform: translateX(-50%);
   }
 }
 .location-pill {
@@ -1009,10 +1014,7 @@ img {
 
 @media (max-width: 900px) {
   .hero-portrait {
-    inset: 0;
-  }
-  .hero-portrait img {
-    object-position: center bottom;
+    height: 82dvh;
   }
   .location-pill {
     top: 47%;
@@ -1322,9 +1324,6 @@ img {
 }
 
 @media (max-height: 700px) {
-  .hero-portrait {
-    inset: 0;
-  }
   .hero-role {
     top: 30%;
   }

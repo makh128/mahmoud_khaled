@@ -26,7 +26,7 @@ export default function Hero() {
   return (
     <section className="hero" id="top">
       <figure className="hero-portrait">
-        <img src="/images/hero-portrait.svg" alt="Mahmoud Khaled" />
+        <img src="/images/MyPhoto5.webp" alt="Mahmoud Khaled" />
       </figure>
 
       <div className="location-pill">
