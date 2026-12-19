@@ -33,7 +33,6 @@ const caseConfig: Record<string, CaseConfig> = {
     frames: [
       { src: "/images/expertex-app-storyboard.svg", bar: "app.expertex.ai/storyboard-studio", caption: "Storyboard Studio — one product photo into a full ad storyboard", alt: "app.expertex.ai — Storyboard Studio screenshot" },
       { src: "/images/expertex-app-create-video.svg", bar: "app.expertex.ai/video/create-video", caption: "Create Video — references, prompt and model settings", alt: "app.expertex.ai — Create Video screenshot" },
-      { src: "/images/expertex-app-brand-dna.svg", bar: "app.expertex.ai/brand-dna", caption: "Brand DNA — your brand in every generation", alt: "app.expertex.ai — Brand DNA screenshot" },
       { src: "/images/expertex-app-reel.svg", bar: "app.expertex.ai/reel-studio", caption: "Reel & Short Studio — video content that stops the scroll", alt: "app.expertex.ai — Reel & Short Studio screenshot" },
     ],
     cards: ["/images/expertex-mobile-1.svg","/images/expertex-mobile-2.svg","/images/expertex-mobile-3.svg"],
@@ -49,7 +48,6 @@ const caseConfig: Record<string, CaseConfig> = {
       { src: "/images/esos-app-templates.svg", bar: "esos.ai — Templates", caption: "Templates — start from one, Esos builds your own copy", alt: "Esos templates screenshot" },
       { src: "/images/esos-app-plans.svg", bar: "esos.ai — Subscription plans", caption: "Subscription plans — Starter, Growth and Pro", alt: "Esos subscription plans screenshot" },
       { src: "/images/esos-app-home.svg", bar: "esos.ai — Agent", caption: "Agent home — describe a product, set a price, ask a question", alt: "Esos agent home screenshot" },
-      { src: "/images/esos-section2.svg", bar: "esos.ai — Devices", caption: "Devices — what will you build?", alt: "esos.ai devices section screenshot" },
     ],
     cards: ["/images/esos-mobile-1.svg","/images/esos-mobile-2.svg","/images/esos-mobile-3.svg"],
     cardAlt: "esos.ai responsive mobile view screenshot",
@@ -161,14 +159,11 @@ export default function ProjectPage({ project }: { project: Project }) {
     };
   }, []);
 
-  const frame = (f: CaseFrame, dark = false) => (
-    <figure className={`case-feature ${dark ? "case-feature--dark" : ""}`}>
-      <div className="case-browser">
-        <div className="case-browser-bar"><i /><i /><i /><span>{f.bar}</span></div>
-        <img src={f.src} alt={f.alt} loading="lazy" />
-      </div>
-      <figcaption>{f.caption}</figcaption>
-    </figure>
+  const darkBlock = (f: CaseFrame) => (
+    <figure className="case-dark-block"><img src={f.src} alt={f.alt} loading="lazy" /></figure>
+  );
+  const fullBleed = (f: CaseFrame) => (
+    <section className="case-fullbleed"><img src={f.src} alt={f.alt} loading="lazy" /></section>
   );
 
   return (
@@ -259,17 +254,17 @@ export default function ProjectPage({ project }: { project: Project }) {
           </div>
         </Reveal>
 
-        <Reveal>{frame(cfg.frames[0])}</Reveal>
+        <Reveal>{darkBlock(cfg.frames[0])}</Reveal>
       </section>
 
-      <section className="case-fullbleed case-fullbleed--inset">
-        {frame(cfg.frames[1], true)}
-      </section>
+      {fullBleed(cfg.frames[1])}
 
       <section className="case-sage">
-        {cfg.frames.slice(2).map((f) => (
-          <Reveal key={f.src}>{frame(f)}</Reveal>
-        ))}
+        <Reveal>
+          <Laptop label={`${m.short} in a laptop mockup`}>
+            <img src={cfg.frames[2].src} alt={cfg.frames[2].alt} loading="lazy" />
+          </Laptop>
+        </Reveal>
         <div className="case-cards">
           {[0, 1, 2].map((i) => (
             <Reveal key={i} delay={i * 120} className={`case-card case-card--${i}`}>

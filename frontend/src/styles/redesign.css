@@ -3260,3 +3260,25 @@ html { background: #1c1d20; }
 /* Feature frames: smaller, whole screenshot, no zoom (all projects) */
 .case-feature{width:min(46rem,100%)}
 .case-fullbleed--inset .case-feature{width:min(46rem,100%)}
+
+/* Dennis /work/twice exact media inventory — same 9 items, sizes, gaps, all projects */
+.case-hero-media{margin:clamp(4.5rem,11vh,6.9rem) 160px 0}
+.case-hero-frame{width:min(1600px,100%);aspect-ratio:1600/1050;margin:0 auto;background:#0b1517;overflow:hidden}
+.case-hero-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.case-sage{margin-top:200px;padding:200px 8.3vw;gap:200px}
+.case-laptop{width:min(1164px,100%);margin:0 auto}
+.case-laptop-screen{aspect-ratio:1164/760;padding:0;border-radius:1.5rem 1.5rem 0 0;background:#1c1d20}
+.case-laptop-screen img,.case-laptop-screen video{width:100%;height:100%;object-fit:contain;background:#0b1517;border-radius:1.5rem 1.5rem 0 0}
+.case-dark-block{width:min(1290px,100%);aspect-ratio:1290/725;margin:0 auto;background:#1c1d20;border-radius:1rem;overflow:hidden}
+.case-dark-block img{width:100%;height:100%;object-fit:contain;display:block}
+.case-fullbleed{width:100%;aspect-ratio:1920/1080;background:#0b1517;overflow:hidden}
+.case-fullbleed img{width:100%;height:100%;object-fit:contain;display:block}
+.case-sage+.case-fullbleed{margin-top:0}
+.case-fullbleed+.case-sage{margin-top:0}
+.case-cards{display:grid;grid-template-columns:repeat(3,362px);justify-content:center;gap:clamp(1.5rem,6vw,7rem);align-items:start;padding:0}
+.case-card{width:362px;max-width:100%;aspect-ratio:362/735;overflow:hidden;border-radius:.6rem;background:#1c1d20}
+.case-card img{width:100%;height:100%;object-fit:contain;display:block}
+.case-card--1{margin-top:6rem}.case-card--2{margin-top:3rem}
+.case-next-thumb{width:min(430px,52vw);aspect-ratio:430/210}
+@media(max-width:1200px){.case-hero-media{margin-inline:8.3vw}.case-cards{grid-template-columns:repeat(3,1fr)}.case-card{width:100%}}
+@media(max-width:760px){.case-sage{margin-top:7rem;padding:7rem 6vw;gap:7rem}.case-cards{grid-template-columns:1fr;justify-items:center}.case-card{width:min(362px,100%)}.case-card--1,.case-card--2{margin-top:0}}
