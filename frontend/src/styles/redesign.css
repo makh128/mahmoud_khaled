@@ -2247,3 +2247,42 @@ body.is-preloading .contact-page .line-inner {
   .about-services { padding-block: 5.5rem; }
   .about-story { padding-block: 6rem 7rem; }
 }
+
+/* ---------- footer: full viewport like Dennis ---------- */
+/* The dark footer takes a whole view when reached: heading near the
+   top with generous padding, rule + Get in touch circle, pills, a
+   large empty stretch, meta row pinned to the bottom. */
+.footer {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.footer-bar {
+  margin-top: auto;
+}
+/* About variant: the arc itself is the full view. */
+.footer--about {
+  min-height: 0;
+  display: block;
+}
+.footer-about-arc {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+.footer-about-pills {
+  padding-bottom: clamp(3rem, 8vh, 5rem);
+}
+.footer-about-meta {
+  margin-top: auto;
+}
+@media (max-width: 900px) {
+  .footer {
+    padding-top: clamp(6rem, 14vh, 9rem);
+  }
+  .footer-about-pills {
+    padding-bottom: 3rem;
+  }
+}
