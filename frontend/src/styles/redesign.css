@@ -3747,3 +3747,13 @@ body{color:var(--cw-cream)}
   opacity:0;transform:translateY(-2.5rem);
   transition:opacity .4s cubic-bezier(.76,0,.24,1) .3s,transform .75s cubic-bezier(.76,0,.24,1)}
 @media (prefers-reduced-motion:reduce){.page-curtain{display:none}}
+
+/* hero ASCII portrait: real code text, line-by-line draw (Mo) */
+button.hc-run{border:0;cursor:pointer;font-family:ui-monospace,Menlo,monospace;transition:transform .2s var(--ease),background .2s}
+button.hc-run:hover{background:#e85d1f;color:#fff7ec;transform:translateY(-1px)}
+.hc-ascii{margin:0;padding:20px 18px 58px;font-family:ui-monospace,"JetBrains Mono",Menlo,monospace;font-size:clamp(6.5px,1.05vw,11px);line-height:1.12;letter-spacing:0;white-space:pre;overflow:hidden;color:#ff9a5c;text-shadow:0 0 12px rgba(232,93,31,.35)}
+.hc-ascii-ln{display:block;opacity:0;animation:hc-ascii-in .3s ease both}
+@keyframes hc-ascii-in{from{opacity:0;transform:translateX(-10px);filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+.hc-ascii-done{display:block;margin-top:12px;font-size:12px;color:rgba(255,247,236,.55);opacity:0;animation:hc-ascii-in .4s ease both}
+@media(max-width:900px){.hc-ascii{font-size:clamp(5.5px,2.15vw,9px);padding-bottom:66px}}
+@media(prefers-reduced-motion:reduce){.hc-ascii-ln,.hc-ascii-done{animation:none;opacity:1}}

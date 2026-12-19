@@ -94,6 +94,8 @@ const CODE_LINES: React.ReactNode[] = [
   </>,
 ];
 
+const ASCII_PORTRAIT = "\n                                    ..··::·..\n                           ..·:;++*xxx%%%%%#%x;·\n                     .·:;+*xx%%%%%%%%%%%%####@@#%+·.\n                  ·;*xxxxxxxxxxx%%%%%%%%%####@@@@@#%+·\n                .+xxxxxxxxxxxx%%%%%%%%:.·%%;:*##%@@@@#x:.\n               .+****xxxxxxxx%%%%%%%#x.:.::·.:+;*#@@@@@@%;.\n               ;+****xxxxxxxx%%%%%%%%:·x·.+:.+·+@@@@@@@@@@#+.\n              .++****xxxxxxxx%%%%%%x++*x%%x+;x%·;#@@@@@@@@@@%·\n              .++*****xxxxxxxx%%%%%%%#####@@@#@#x*#@@@@@@@@@@#:\n              .++********xxxxx%%%%%###############@@@@@@@@@@@@#:\n              .++++++*****xxxxxx*+++;;::··...·····:;+*x%#@@@@@@*.\n              .++++++*****+;:··...                      ·:*%@@@%·\n              .++***++;:·....                               ·+##:\n              ·**+;·.                                          :;.\n              ··.                 ..............                 ·.\n                              .....·········.......               .·\n             .....         .....····::::::······.....              .·\n            ·:;;;;:··..      ...·:::;;;;;;;::::::···..              .:\n     .    ·:;+++;;;::.            .··:;+++++;;;;;;::··..             ;.\n   ·:::· .:;;+*++;;:·    ..····.      .·;;;;;+;;::··..    .··:      ··\n  ··.·:;:.·;++*+;;:······::::;;::··...··:;;;+;:·.          :*+ ·.....\n  ;···:::::++**+;;:·····...  .·:··....·:;+*x*+:::··::;;;:·.·*+..\n  :··;;:··;++*++;:···..        ;;......:;*x%*;:·....·:;+**+:xx**:\n  ·::;·...+++*++;:::········::::;::·..·:;*x%x;:.·    ;·.:*xx%%%*x.\n  .;;:.·:;;++***;;:::;;;;;;:::;;;;:::··:;+x%%*+;:·::;++;:+x%#%++*.\n   ;::··::;+;+**+;;;;;+++*******++;;::::;+x%%%%x*++++**xxx%%##*x: .\n   ·;:;+:·;+;+**++;;;;++*********+;::::;;+x%#%%%%%%%%%%%%%%%%%%* ....\n    :+;;;::;;+**++;;;;;+***xxxx*+:::;;:;;*x#@#%%%%%%%%######%#%·.....\n     ::;;:·;;;++++;;;;;++*****+;·.···.··:+*x%#%%xxx%########%#; ........\n.  .  ....·:::;+++;;::;;++++;;::···......:;+*;;x*++xx%#######x..........\n          :··::;;;:::::;;;;:::··..      .··:;+xxx+;+*x%%####@+..........\n          :·.···:··::::;;;·.   ..     .·:....·;*x*;::;*x%###x·..........\n          :· .··...··:;;+:    ..······:;;;;;;;;;;;;::;+x%%%;............\n          ::. ..  ..·::;+·...  .:;:+:++;;+;;;:···. ·;*x%%%x·............\n          ::·      ..·:::·:;::···::;;*x*x%*x*+·::·.·+xxx**;.............\n          ::·.       .....:;;:·:::;;++****xxxx%%x;·:+xx+++..............\n         .·:··           .··:::···::::;++*xx%%##x;·:;;;:··:·.···········\n         ·:::··.           ..·:::·.....··:;+x%%x+·····..  .;:···········\n         .·::··..           .·:::·......··+x%%x+:·....     .;···········\n         .······..           ..··::::::··;+*x*+::·....      ·;··········\n          ·······...            ..·:·...·:;+;;:··.....      ·+;::::::::·\n          .·······....             .    .·::···.... ..      ·;;+;:::::::".split("\n");
+
 /**
  * Hero option C — "Code window": Mahmoud's own fingerprint.
  * Warm charcoal grid canvas, typed roles, mahmoud.ts editor window
@@ -101,6 +103,13 @@ const CODE_LINES: React.ReactNode[] = [
  */
 export default function Hero() {
   const typed = useTypedRole();
+  const [drawing, setDrawing] = useState(false);
+  const [touched, setTouched] = useState(false);
+  useEffect(() => {
+    if (touched || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const t = window.setTimeout(() => setDrawing(true), 3000);
+    return () => window.clearTimeout(t);
+  }, [touched]);
   return (
     <section className="hero hero--code" id="top">
       <div className="hc-grid">
@@ -142,20 +151,44 @@ export default function Hero() {
               <i />
               <i />
               <i />
-              <span className="hc-file">mahmoud.ts</span>
-              <span className="hc-run">▶ run</span>
+              <span className="hc-file">{drawing ? "mahmoud.ascii" : "mahmoud.ts"}</span>
+              <button
+                type="button"
+                className="hc-run"
+                aria-pressed={drawing}
+                onClick={() => { setTouched(true); setDrawing((d) => !d); }}
+              >
+                {drawing ? "↺ code" : "▶ run"}
+              </button>
             </div>
-            <div className="hc-code" aria-label="Code describing Mahmoud Khaled">
-              {CODE_LINES.map((line, i) => (
-                <span
-                  className="hc-ln"
-                  key={i}
-                  style={{ animationDelay: `${0.35 + i * 0.13}s` }}
-                >
-                  {line}
+            {drawing ? (
+              <pre className="hc-ascii" aria-label="ASCII portrait of Mahmoud Khaled drawn with code characters">
+                {ASCII_PORTRAIT.map((line, i) => (
+                  <span
+                    className="hc-ascii-ln"
+                    key={i}
+                    style={{ animationDelay: `${i * 0.045}s` }}
+                  >
+                    {line || " "}
+                  </span>
+                ))}
+                <span className="hc-ascii-done" style={{ animationDelay: `${ASCII_PORTRAIT.length * 0.045 + 0.2}s` }}>
+                  {"// mahmoud.khaled — drawn with code"}
                 </span>
-              ))}
-            </div>
+              </pre>
+            ) : (
+              <div className="hc-code" aria-label="Code describing Mahmoud Khaled">
+                {CODE_LINES.map((line, i) => (
+                  <span
+                    className="hc-ln"
+                    key={i}
+                    style={{ animationDelay: `${0.35 + i * 0.13}s` }}
+                  >
+                    {line}
+                  </span>
+                ))}
+              </div>
+            )}
           </div>
           <div className="hc-id">
             <span className="hc-ava">
