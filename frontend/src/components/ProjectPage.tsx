@@ -31,9 +31,9 @@ const caseConfig: Record<string, CaseConfig> = {
     lede: "ExpertEx is an AI creative platform for online stores. Paste a Shopify, Amazon or Etsy product or store link — or upload a photo — and it generates product photography, try-ons, UGC videos, video ads and full campaigns, ready to publish.",
     features: ["Product photos & try-on from a link or upload","UGC videos, reels and video ads with AI avatars","Voiceovers in 50+ languages","Expertex Agent — full campaigns from one product","Storyboard studio, templates and hooks","Image, video and voice app suites","Team collaboration with brand consistency"],
     frames: [
-      { src: "/images/expertex-app-storyboard.svg", bar: "app.expertex.ai/storyboard-studio", caption: "Storyboard Studio — one product photo into a full ad storyboard", alt: "app.expertex.ai — Storyboard Studio screenshot" },
+      { src: "/images/expertex-app-brand-dna.svg", bar: "app.expertex.ai/brand-dna", caption: "Brand DNA — your brand, in every generation", alt: "app.expertex.ai — Brand DNA screenshot" },
       { src: "/images/expertex-app-create-video.svg", bar: "app.expertex.ai/video/create-video", caption: "Create Video — references, prompt and model settings", alt: "app.expertex.ai — Create Video screenshot" },
-      { src: "/images/expertex-app-reel.svg", bar: "app.expertex.ai/reel-studio", caption: "Reel & Short Studio — video content that stops the scroll", alt: "app.expertex.ai — Reel & Short Studio screenshot" },
+      { src: "/images/expertex-app-mcp.svg", bar: "app.expertex.ai/mcp", caption: "MCP — turn Claude into your creative studio", alt: "app.expertex.ai — MCP Claude connector screenshot" },
     ],
     cards: ["/images/expertex-mobile-1.svg","/images/expertex-mobile-2.svg","/images/expertex-mobile-3.svg"],
     cardAlt: "expertex.ai responsive mobile view screenshot",
