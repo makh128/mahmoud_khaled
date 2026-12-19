@@ -3224,3 +3224,20 @@ html { background: #1c1d20; }
 
 /* crisp media: high-res sources, never upscale-blur */
 .case-hero-frame img,.case-laptop-screen img,.case-laptop-screen video,.case-dark-block img,.case-fullbleed img,.case-card img{image-rendering:auto}
+
+/* no zoom/crop: screenshots shown whole in every slot */
+.case-hero-frame{aspect-ratio:16/9;background:#0b1517}
+.case-hero-frame img,.case-hero-frame .project-visual{height:100%;object-fit:contain;transform:none}
+.case-laptop-screen{aspect-ratio:2360/1536}
+.case-laptop-screen img,.case-laptop-screen video,.case-laptop-screen .project-visual{object-fit:contain;background:#0b1517}
+.case-dark-block{aspect-ratio:2360/1390}
+.case-dark-block img,.case-dark-block .project-visual{object-fit:contain}
+.case-fullbleed{aspect-ratio:16/9}
+.case-fullbleed img,.case-fullbleed .project-visual{object-fit:contain}
+.case-card{aspect-ratio:1170/2532}
+.case-card img,.case-card video,.case-card .project-visual{object-fit:contain}
+.case-next-thumb{background:#1c1d20}
+.case-next-thumb img,.case-next-thumb .project-visual{object-fit:contain}
+.project-visual.has-image img{object-fit:contain}
+.preview-inset img,.work-visual img{object-fit:contain;background:#0b1517}
+@media(max-width:760px){.case-card{aspect-ratio:1170/2532}}
