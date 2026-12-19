@@ -5,13 +5,12 @@ import { TransitionLink } from "../router.tsx";
 import { LineReveal } from "./ui.tsx";
 import { HoverPreview, makeCursorFollower } from "./HoverPreview.tsx";
 
-type Filter = "all" | "web" | "mobile";
+type Filter = "all" | "web";
 type View = "list" | "grid";
 
 const filters: { id: Filter; label: string }[] = [
   { id: "all", label: "All" },
   { id: "web", label: "Web" },
-  { id: "mobile", label: "Mobile" },
 ];
 
 /**
@@ -55,9 +54,6 @@ export default function WorkPage() {
     all: allProjects.length,
     web: allProjects.filter((p) => projectMeta[p.name].category === "web")
       .length,
-    mobile: allProjects.filter(
-      (p) => projectMeta[p.name].category === "mobile"
-    ).length,
   };
   const visible = allProjects.filter(
     (p) => filter === "all" || projectMeta[p.name].category === filter

@@ -50,7 +50,7 @@ onMouseEnter={() => setHovered(i)}
         <div className="more-work-wrap">
           <TransitionLink to="/work" label="Work" className="more-work-pill">
             <span>
-              More work<sup>6</sup>
+              More work<sup>{featured.length}</sup>
             </span>
           </TransitionLink>
         </div>

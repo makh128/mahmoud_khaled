@@ -17,31 +17,57 @@ import { LineReveal, Magnetic, Reveal } from "./ui.tsx";
  * labeled placeholders until screenshots are provided.
  */
 
-const expertexMedia = {
-  hero: "/images/expertex-hero.svg",
-  laptop: "/images/expertex-ugc.svg",
-  dark: "/images/expertex-app-storyboard.svg",
-  fullBleed: "/images/expertex-app-create-video.svg",
-  brandDna: "/images/expertex-app-brand-dna.svg",
-  laptop2: "/images/expertex-app-reel.svg",
-  cards: [
-    "/images/expertex-mobile-1.svg",
-    "/images/expertex-mobile-2.svg",
-    "/images/expertex-mobile-3.svg",
-  ],
-};
-
-const expertexInfo = {
-  lede: "ExpertEx is an AI creative platform for online stores. Paste a Shopify, Amazon or Etsy product or store link — or upload a photo — and it generates product photography, try-ons, UGC videos, video ads and full campaigns, ready to publish.",
-  features: [
-    "Product photos & try-on from a link or upload",
-    "UGC videos, reels and video ads with AI avatars",
-    "Voiceovers in 50+ languages",
-    "Expertex Agent — full campaigns from one product",
-    "Storyboard studio, 100+ templates, 200+ hooks",
-    "18 image apps, 11 video apps, 5 voice apps",
-    "Team collaboration with brand consistency",
-  ],
+interface CaseFrame { src: string; bar: string; caption: string; alt: string; }
+interface CaseConfig {
+  hero: string; video: string; poster: string; videoLabel: string;
+  lede: string; features: string[]; frames: CaseFrame[]; cards: string[];
+  cardAlt: string; appNote?: React.ReactNode;
+}
+const caseConfig: Record<string, CaseConfig> = {
+  expertex: {
+    hero: "/images/expertex-hero.svg",
+    video: "/videos/expertex-scroll.b64.txt", poster: "/images/expertex-hero.svg",
+    videoLabel: "Video scrolling through the expertex.ai website",
+    lede: "ExpertEx is an AI creative platform for online stores. Paste a Shopify, Amazon or Etsy product or store link — or upload a photo — and it generates product photography, try-ons, UGC videos, video ads and full campaigns, ready to publish.",
+    features: ["Product photos & try-on from a link or upload","UGC videos, reels and video ads with AI avatars","Voiceovers in 50+ languages","Expertex Agent — full campaigns from one product","Storyboard studio, templates and hooks","Image, video and voice app suites","Team collaboration with brand consistency"],
+    frames: [
+      { src: "/images/expertex-app-storyboard.svg", bar: "app.expertex.ai/storyboard-studio", caption: "Storyboard Studio — one product photo into a full ad storyboard", alt: "app.expertex.ai — Storyboard Studio screenshot" },
+      { src: "/images/expertex-app-create-video.svg", bar: "app.expertex.ai/video/create-video", caption: "Create Video — references, prompt and model settings", alt: "app.expertex.ai — Create Video screenshot" },
+      { src: "/images/expertex-app-brand-dna.svg", bar: "app.expertex.ai/brand-dna", caption: "Brand DNA — your brand in every generation", alt: "app.expertex.ai — Brand DNA screenshot" },
+      { src: "/images/expertex-app-reel.svg", bar: "app.expertex.ai/reel-studio", caption: "Reel & Short Studio — video content that stops the scroll", alt: "app.expertex.ai — Reel & Short Studio screenshot" },
+    ],
+    cards: ["/images/expertex-mobile-1.svg","/images/expertex-mobile-2.svg","/images/expertex-mobile-3.svg"],
+    cardAlt: "expertex.ai responsive mobile view screenshot",
+  },
+  esos: {
+    hero: "/images/esos-hero.svg",
+    video: "/videos/esos-scroll.b64.txt", poster: "/images/esos-hero.svg",
+    videoLabel: "Video scrolling through the esos.ai website",
+    lede: "Esos lets you vibe-code a physical AI business: prompt the device, the store and the whole business in one sentence, start from a ready template, and get paid through your own store.",
+    features: ["Prompt a device, its store and the whole business","Store templates filled with real data, products and colours","Content edited via chat or Settings — never code","Only one store published live at a time","Three subscription plans with Stripe checkout","Subscription management inside Settings","Console and landing in one unified theme"],
+    frames: [
+      { src: "/images/esos-app-templates.svg", bar: "esos.ai — Templates", caption: "Templates — start from one, Esos builds your own copy", alt: "Esos templates screenshot" },
+      { src: "/images/esos-app-plans.svg", bar: "esos.ai — Subscription plans", caption: "Subscription plans — Starter, Growth and Pro", alt: "Esos subscription plans screenshot" },
+      { src: "/images/esos-app-home.svg", bar: "esos.ai — Agent", caption: "Agent home — describe a product, set a price, ask a question", alt: "Esos agent home screenshot" },
+      { src: "/images/esos-section2.svg", bar: "esos.ai — Devices", caption: "Devices — what will you build?", alt: "esos.ai devices section screenshot" },
+    ],
+    cards: ["/images/esos-mobile-1.svg","/images/esos-mobile-2.svg","/images/esos-mobile-3.svg"],
+    cardAlt: "esos.ai responsive mobile view screenshot",
+  },
+  zimam: {
+    hero: "/images/zimam-hero.svg",
+    video: "/videos/zimam-scroll.b64.txt", poster: "/images/zimam-hero.svg",
+    videoLabel: "Video scrolling through the zimam.store website",
+    lede: "Zimam is an Egyptian web design and development company. Clients see a free demo of their site before paying anything, then revisions, launch on their own domain and ongoing support.",
+    features: ["Free demo before any payment","Company sites, e-commerce stores and landing pages","Hotel, clinic and restaurant sites with booking requests","Personal portfolios and website redesigns","Arabic RTL with an English toggle","Lead form that sends requests via WhatsApp","Full ownership of site, domain and content"],
+    frames: [
+      { src: "/images/zimam-section2.svg", bar: "zimam.store — Services", caption: "Services — any website you need, we build it", alt: "zimam.store services section screenshot" },
+      { src: "/images/zimam-section3.svg", bar: "zimam.store — Free demo", caption: "Free demo in four steps, before anything is paid", alt: "zimam.store free demo section screenshot" },
+      { src: "/images/zimam-section4.svg", bar: "zimam.store — Contact", caption: "Contact — request a free demo via WhatsApp", alt: "zimam.store contact section screenshot" },
+    ],
+    cards: ["/images/zimam-mobile-1.svg","/images/zimam-mobile-2.svg","/images/zimam-mobile-3.svg"],
+    cardAlt: "zimam.store responsive mobile view screenshot",
+  },
 };
 
 /**
@@ -50,12 +76,12 @@ const expertexInfo = {
  * go through the GitHub snapshot push); it is fetched lazily on this page
  * only and played from a Blob URL.
  */
-function ExpertExScrollVideo() {
+function ScrollVideo({ cfg }: { cfg: CaseConfig }) {
   const [src, setSrc] = useState<string>();
   useEffect(() => {
     let url: string | undefined;
     let cancelled = false;
-    fetch("/videos/expertex-scroll.b64.txt")
+    fetch(cfg.video)
       .then((r) => r.text())
       .then((b64) => {
         if (cancelled) return;
@@ -70,16 +96,16 @@ function ExpertExScrollVideo() {
       cancelled = true;
       if (url) URL.revokeObjectURL(url);
     };
-  }, []);
+  }, [cfg.video]);
   return (
     <video
       src={src}
-      poster="/images/expertex-hero.svg"
+      poster={cfg.poster}
       autoPlay
       muted
       loop
       playsInline
-      aria-label="Video scrolling through the expertex.ai website"
+      aria-label={cfg.videoLabel}
     />
   );
 }
@@ -103,14 +129,9 @@ export default function ProjectPage({ project }: { project: Project }) {
   const m = projectMeta[project.name];
   const next = nextProject(project);
   const nextMeta = projectMeta[next.name];
-  const isExpertEx = m.slug === "expertex";
+  const cfg = caseConfig[m.slug];
   const stack = project.features.find((f) => f.title === "Tech Stack");
-  const story = project.features.filter((f) => f.title !== "Tech Stack");
-  const liveUrl = isExpertEx
-    ? "https://expertex.ai"
-    : m.slug === "lintari"
-      ? undefined
-      : project.url;
+    const liveUrl = project.url;
   const rootRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -140,16 +161,15 @@ export default function ProjectPage({ project }: { project: Project }) {
     };
   }, []);
 
-  const media = (kind: string, alt: string) =>
-    isExpertEx ? (
-      <img
-        src={expertexMedia[kind as keyof typeof expertexMedia] as string}
-        alt={alt}
-        loading="lazy"
-      />
-    ) : (
-      <ProjectVisual project={project} large />
-    );
+  const frame = (f: CaseFrame, dark = false) => (
+    <figure className={`case-feature ${dark ? "case-feature--dark" : ""}`}>
+      <div className="case-browser">
+        <div className="case-browser-bar"><i /><i /><i /><span>{f.bar}</span></div>
+        <img src={f.src} alt={f.alt} loading="lazy" />
+      </div>
+      <figcaption>{f.caption}</figcaption>
+    </figure>
+  );
 
   return (
     <article className="case-page" ref={rootRef}>
@@ -186,7 +206,7 @@ export default function ProjectPage({ project }: { project: Project }) {
 
       <section className="case-hero-media">
         <div className="case-hero-frame">
-          {media("hero", "expertex.ai homepage screenshot")}
+          <img src={cfg.hero} alt={`${m.short} homepage screenshot`} loading="lazy" />
         </div>
         {liveUrl && (
           <div className="case-live"><Magnetic>
@@ -205,25 +225,18 @@ export default function ProjectPage({ project }: { project: Project }) {
       <section className="case-sage">
         <Reveal>
           <Laptop label={`${m.short} in a laptop mockup`}>
-            {isExpertEx ? (
-              <ExpertExScrollVideo />
-            ) : (
-              <ProjectVisual project={project} large />
-            )}
+<ScrollVideo cfg={cfg} />
           </Laptop>
         </Reveal>
 
         <Reveal>
           <div className="case-features">
-            <h2>{isExpertEx ? "What it does" : "Highlights"}</h2>
+            <h2>What it does</h2>
             <p className="case-desc">
-              {isExpertEx ? expertexInfo.lede : project.description}
+              {cfg.lede}
             </p>
             <ul>
-              {(isExpertEx
-                ? expertexInfo.features
-                : story.map((f) => f.title)
-              ).map((item, i) => (
+{cfg.features.map((item, i) => (
                 <li key={item}>
                   <span>{String(i + 1).padStart(2, "0")}</span>
                   {item}
@@ -236,82 +249,31 @@ export default function ProjectPage({ project }: { project: Project }) {
                 {stack.details[0].replace(/\.$/, "")}
               </p>
             )}
-            {isExpertEx && (
-              <p className="case-app-link">
-                The product lives at{" "}
-                <a href="https://expertex.ai" target="_blank" rel="noopener noreferrer">
-                  expertex.ai
-                </a>{" "}
-                and the app at{" "}
-                <a
-                  href="https://www.app.expertex.ai/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  app.expertex.ai
-                </a>
-                .
-              </p>
-            )}
+            <p className="case-app-link">
+              Live at{" "}
+              <a href={project.url} target="_blank" rel="noopener noreferrer">
+                {project.url.replace(/^https:\/\/(www\.)?/, "").replace(/\/$/, "")}
+              </a>
+              .
+            </p>
           </div>
         </Reveal>
 
-        <Reveal>
-          {isExpertEx ? (
-            <figure className="case-feature">
-              <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/storyboard-studio</span></div>{media("dark", "app.expertex.ai — Storyboard Studio screenshot")}</div>
-              <figcaption>Storyboard Studio — one product photo into a full ad storyboard</figcaption>
-            </figure>
-          ) : (
-            <div className="case-dark-block">{media("dark", "")}</div>
-          )}
-        </Reveal>
+        <Reveal>{frame(cfg.frames[0])}</Reveal>
       </section>
 
-      <section className={isExpertEx ? "case-fullbleed case-fullbleed--inset" : "case-fullbleed"}>
-        {isExpertEx ? (
-          <figure className="case-feature case-feature--dark">
-            <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/video/create-video</span></div>{media("fullBleed", "app.expertex.ai — Create Video screenshot")}</div>
-            <figcaption>Create Video — references, prompt and model settings</figcaption>
-          </figure>
-        ) : (
-          media("fullBleed", "")
-        )}
+      <section className="case-fullbleed case-fullbleed--inset">
+        {frame(cfg.frames[1], true)}
       </section>
 
       <section className="case-sage">
-        {isExpertEx && (
-          <Reveal>
-            <figure className="case-feature">
-              <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/brand-dna</span></div>{media("brandDna", "app.expertex.ai — Brand DNA screenshot")}</div>
-              <figcaption>Brand DNA — your brand in every generation</figcaption>
-            </figure>
-          </Reveal>
-        )}
-        <Reveal>
-          {isExpertEx ? (
-            <figure className="case-feature">
-              <div className="case-browser"><div className="case-browser-bar"><i/><i/><i/><span>app.expertex.ai/reel-studio</span></div>{media("laptop2", "app.expertex.ai — Reel & Short Studio screenshot")}</div>
-              <figcaption>Reel &amp; Short Studio — video content that stops the scroll</figcaption>
-            </figure>
-          ) : (
-            <Laptop label={`${m.short} campaign visual in a laptop mockup`}>
-              {media("laptop2", "")}
-            </Laptop>
-          )}
-        </Reveal>
+        {cfg.frames.slice(2).map((f) => (
+          <Reveal key={f.src}>{frame(f)}</Reveal>
+        ))}
         <div className="case-cards">
           {[0, 1, 2].map((i) => (
             <Reveal key={i} delay={i * 120} className={`case-card case-card--${i}`}>
-              {isExpertEx ? (
-                <img
-                  src={expertexMedia.cards[i]}
-                  alt="expertex.ai responsive mobile view screenshot"
-                  loading="lazy"
-                />
-              ) : (
-                <ProjectVisual project={project} />
-              )}
+<img src={cfg.cards[i]} alt={cfg.cardAlt} loading="lazy" />
             </Reveal>
           ))}
         </div>

@@ -15,80 +15,16 @@ export interface ProjectMeta {
 }
 
 export const projectMeta: Record<string, ProjectMeta> = {
-  "Hakeem (حكيم) - Mobile App": {
-    slug: "hakeem",
-    short: "Hakeem",
-    role: "Mobile App — Expo",
-    hue: "linear-gradient(135deg,#3a2f14,#141517 70%)",
-    category: "mobile",
-    services: "Mobile Development",
-    location: "Cairo, Egypt",
-    panel: "#dfe8dd",
-  },
-  ExpertEx: {
-    slug: "expertex",
-    short: "ExpertEx",
-    role: "AI Platform — Web",
-    hue: "linear-gradient(135deg,#2c2410,#141517 70%)",
-    category: "web",
-    services: "Web Development",
-    location: "Cairo, Egypt",
-    panel: "#dfe3ea",
-    image:
-      "/images/expertex-hero.svg",
-  },
-  Campanya: {
-    slug: "campanya",
-    short: "Campanya",
-    role: "SaaS Dashboard — Web",
-    hue: "linear-gradient(135deg,#33270f,#141517 70%)",
-    category: "web",
-    services: "Web Development",
-    location: "Cairo, Egypt",
-    panel: "#f0e4d8",
-  },
-  "ExpertEx Cut - Browser Video Editor": {
-    slug: "expertex-cut",
-    short: "ExpertEx Cut",
-    role: "Browser Video Editor",
-    hue: "linear-gradient(135deg,#26200f,#141517 70%)",
-    category: "web",
-    services: "Web Development",
-    location: "Cairo, Egypt",
-    panel: "#e8dfe3",
-  },
-  Lintari: {
-    slug: "lintari",
-    short: "Lintari",
-    role: "AI Brand Monitoring — Web",
-    hue: "linear-gradient(135deg,#14262a,#141517 70%)",
-    category: "web",
-    services: "Web Development",
-    location: "Cairo, Egypt",
-    panel: "#dde8e6",
-  },
-  "ExpertEx Admin Dashboard": {
-    slug: "expertex-admin",
-    short: "ExpertEx Admin",
-    role: "Admin Dashboard — Web",
-    hue: "linear-gradient(135deg,#232323,#141517 70%)",
-    category: "web",
-    services: "Web Development",
-    location: "Cairo, Egypt",
-    panel: "#e6e6e2",
-  },
+  ExpertEx: { slug: "expertex", short: "ExpertEx", role: "AI Platform — Web & Mobile", hue: "linear-gradient(135deg,#2c2410,#141517 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#dfe3ea", image: "/images/expertex-hero.svg" },
+  Esos: { slug: "esos", short: "Esos", role: "AI Business Platform — Web", hue: "linear-gradient(135deg,#33200f,#141517 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#f0e2d8", image: "/images/esos-hero.svg" },
+  Zimam: { slug: "zimam", short: "Zimam", role: "Web Design Company — Web", hue: "linear-gradient(135deg,#1d2a10,#141517 70%)", category: "web", services: "Web Development", location: "Cairo, Egypt", panel: "#e2ecd8", image: "/images/zimam-hero.svg" },
 };
 
-/** The four strongest pieces, in presentation order (home page). */
-const featuredNames = [
-  "Hakeem (حكيم) - Mobile App",
-  "ExpertEx",
-  "Campanya",
-  "ExpertEx Cut - Browser Video Editor",
-];
+/** Same three projects as the CV, home + /work. */
+const featuredNames = ["ExpertEx", "Esos", "Zimam"];
 
 /** Every real project, in presentation order (/work page). */
-const allNames = [...featuredNames, "Lintari", "ExpertEx Admin Dashboard"];
+const allNames = [...featuredNames];
 
 export const featured: Project[] = featuredNames
   .map((name) => ProjectsData.find((p) => p.name === name))
@@ -119,7 +55,7 @@ export function ProjectVisual({
   if (m.image) {
     return (
       <div className={`project-visual has-image ${large ? "is-large" : ""}`}>
-        <img src={m.image} alt={`${m.short} — AI-generated product photography`} loading="lazy" />
+        <img src={m.image} alt={`${m.short} website screenshot`} loading="lazy" />
       </div>
     );
   }
