@@ -20,8 +20,9 @@ import { LineReveal, Magnetic, Reveal } from "./ui.tsx";
 const expertexMedia = {
   hero: "/images/expertex-hero.svg",
   laptop: "/images/expertex-ugc.svg",
-  dark: "/images/expertex-app-studio.svg",
-  fullBleed: "/images/expertex-app-video.svg",
+  dark: "/images/expertex-app-storyboard.svg",
+  fullBleed: "/images/expertex-app-create-video.svg",
+  brandDna: "/images/expertex-app-brand-dna.svg",
   laptop2: "/images/expertex-app-reel.svg",
   cards: [
     "/images/expertex-mobile-1.svg",
@@ -256,17 +257,37 @@ export default function ProjectPage({ project }: { project: Project }) {
         </Reveal>
 
         <Reveal>
-          <div className="case-dark-block">
-            {media("dark", "app.expertex.ai — Image Studio screenshot")}
-          </div>
+          {isExpertEx ? (
+            <figure className="case-feature">
+              {media("dark", "app.expertex.ai — Storyboard Studio screenshot")}
+              <figcaption>Storyboard Studio — one product photo into a full ad storyboard</figcaption>
+            </figure>
+          ) : (
+            <div className="case-dark-block">{media("dark", "")}</div>
+          )}
         </Reveal>
       </section>
 
       <section className={isExpertEx ? "case-fullbleed case-fullbleed--inset" : "case-fullbleed"}>
-        {media("fullBleed", "app.expertex.ai — Video Studio apps screenshot")}
+        {isExpertEx ? (
+          <figure className="case-feature case-feature--dark">
+            {media("fullBleed", "app.expertex.ai — Create Video screenshot")}
+            <figcaption>Create Video — references, prompt and model settings</figcaption>
+          </figure>
+        ) : (
+          media("fullBleed", "")
+        )}
       </section>
 
       <section className="case-sage">
+        {isExpertEx && (
+          <Reveal>
+            <figure className="case-feature">
+              {media("brandDna", "app.expertex.ai — Brand DNA screenshot")}
+              <figcaption>Brand DNA — your brand in every generation</figcaption>
+            </figure>
+          </Reveal>
+        )}
         <Reveal>
           <Laptop label={`${m.short} campaign visual in a laptop mockup`}>
             {media("laptop2", "app.expertex.ai — Reel & Short Studio screenshot")}

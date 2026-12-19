@@ -3241,3 +3241,10 @@ html { background: #1c1d20; }
 .project-visual.has-image img{object-fit:contain}
 .preview-inset img,.work-visual img{object-fit:contain;background:#0b1517}
 @media(max-width:760px){.case-card{aspect-ratio:1170/2532}}
+
+/* ExpertEx feature screenshots: shown whole, small caption under each */
+.case-feature{margin:0 auto;width:min(56rem,100%);display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.case-feature img{width:100%;height:auto;object-fit:contain;display:block;border-radius:.8rem;background:#0b1517}
+.case-feature figcaption{font-size:.95rem;font-weight:400;color:rgba(28,29,32,.62);text-align:center}
+.case-feature--dark figcaption{color:rgba(255,255,255,.62)}
+.case-fullbleed--inset .case-feature img{width:100%}
